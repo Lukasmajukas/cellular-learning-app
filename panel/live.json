@@ -6,9 +6,10 @@
     "last": "T77 on Dec 1 (the pass mark for tests, in a robot run); T75 and T76 were finished earlier the same day"
   },
   "light": "green",
-  "working": "T77 is done: ordinary lessons still always open the next one, but a unit's checkpoint and the final exam now need about 7 of 10 right the first time. Miss it and the screen says so kindly, with \"Try again\" as the main button; nothing is lost. For you, most useful first: (1) install the newest `Cell-Learning-Setup.exe` once from the Releases page, so your PC gets the updater (T81); (2) when you like, the optional Cloudflare steps in `docs/updates.md` (T81); (3) say `Do task T74` in a chat when you want to see icon drafts; (4) paste the robot's hourly message into the launcher chat (T60); (5) T78 (a Test out quiz per unit) and T79 (check the review timing) are ready, and T68 and T69 too; T78 or T79 is the next one a robot run can take. The redesign is PAUSED (type `Resume the redesign` to turn it back on).",
+  "working": "T78 is done: every unit that isn't done has a small \"Test out\" button. It starts a 10-question no-hints quiz from that unit; pass it (about 7 of 10 right the first time) and the whole unit counts as done and the next one opens; miss it and nothing is lost. (T77, the pass mark for checkpoints and the final exam, is done too.) For you, most useful first: (1) install the newest `Cell-Learning-Setup.exe` once from the Releases page, so your PC gets the updater (T81); (2) when you like, the optional Cloudflare steps in `docs/updates.md` (T81); (3) say `Do task T74` in a chat when you want to see icon drafts; (4) paste the robot's hourly message into the launcher chat (T60); (5) T79 (check the review timing) is ready for a robot run, and T68 and T69 are ready for a chat you start. The redesign is PAUSED (type `Resume the redesign` to turn it back on).",
   "limit": {
     "state": "fine",
     "resets": "on Dec 1 the limit shows as allowed and no paid extra usage is being used"
-  }
+  },
+  "last": "T78 on Dec 1 (a Test out quiz per unit, in a robot run); T77, T75 and T76 were finished earlier the same day"
 }

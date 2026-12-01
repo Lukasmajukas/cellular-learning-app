@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { c, mono } from '../theme';
 import type { TokenKey } from '../theme/tokens';
 import { Icon } from '../Icon';
+import { Button } from './Button';
 import { ON_AIR, useCalm, useEntrance } from '../theme/motion';
 
 // A unit's banner on the path map (redesign R05, DESIGN.md section 6): a glowing bar on the left, a small "UNIT 3" label,
@@ -17,8 +18,9 @@ const TONE: Record<'done' | 'open' | 'locked', { bar: TokenKey; label: TokenKey;
 };
 export type BannerMoment = 'done' | 'opened';
 
-export function UnitBanner({ number, title, status, done, total, testId, moment }:
-  { number: number; title: string; status: keyof typeof TONE; done: number; total: number; testId?: string; moment?: BannerMoment }) {
+// T78: `testOut` adds a quiet "Test out" button under the name (a unit that isn't done yet): a short quiz that can skip the unit.
+export function UnitBanner({ number, title, status, done, total, testId, moment, testOut }:
+  { number: number; title: string; status: keyof typeof TONE; done: number; total: number; testId?: string; moment?: BannerMoment; testOut?: { testId: string; onClick: () => void } }) {
   const t = TONE[status], calm = useCalm(), on = useEntrance(), show = calm ? undefined : moment;
   const bar = { position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, pointerEvents: 'none' } as const;
   return (
@@ -39,6 +41,8 @@ export function UnitBanner({ number, title, status, done, total, testId, moment 
             <Icon name="check" size={14} /><span>done</span></motion.span>}
         </div>
         <h2 style={{ margin: '2px 0 0', fontSize: 23, color: c[t.title] }}>{title}</h2>
+        {testOut && <Button kind="quiet" icon="target" data-testid={testOut.testId} onClick={testOut.onClick} aria-label={`Test out of unit ${number}: ${title}`}
+          style={{ marginTop: 8, minHeight: 44, padding: '6px 14px', fontSize: 14 }}>Test out</Button>}
       </div>
       <span aria-label={`${done} of ${total} lessons done`} style={{ ...mono, fontSize: 14, color: c.textMuted, whiteSpace: 'nowrap', paddingBottom: 3 }}>{done} / {total}</span>
     </div>

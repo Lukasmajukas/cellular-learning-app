@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import { SAMPLE_PATH, SAMPLE_TEST_PATH, allLessons, lessonStatus } from './path';
 import { PathMap } from './PathMap';
 import { LessonPlayer, type LessonResult } from './LessonPlayer';
-import { finishLesson, finishReview } from './finish';
+import { finishLesson, finishReview, finishTestOut } from './finish';
+import { buildTestOut, testOutId, testOutUnitId } from './testout';
 import { buildReview, dueCount, reviewOutlook, REVIEW_ID } from './dailyReview';
 import { liveStreak, dayKey, doneToday, repairable, repairStreak } from './gamify';
 import { SettingsScreen } from './SettingsScreen';
@@ -60,6 +61,8 @@ function App() {
   // True right after a lesson's first finish: the path plays "coming on air" then, so the top bar waits for it (R07).
   const [handOver, setHandOver] = useState(false);
   const loaded = useRef(false);
+  // T78: the seed of the "Test out" quiz being played (set when it starts, so every redraw shows the same questions).
+  const testSeed = useRef(0);
   // R21: the progress file couldn't be opened (the error's words), and whether the start screen has had its moment.
   const [failed, setFailed] = useState<string | null>(null);
   const [up, setUp] = useState(false);
@@ -111,7 +114,9 @@ function App() {
   const first = allLessons(PATH)[0];
 
   const pending = pendingChanges(s, CHANGES), card = pending[0];
-  const lesson = playing === REVIEW_ID ? buildReview(PATH, s.reviews, Date.now()) ?? undefined : allLessons(PATH).find(l => l.id === playing);
+  const testUnit = PATH.find(u => u.id === testOutUnitId(playing));
+  const lesson = playing === REVIEW_ID ? buildReview(PATH, s.reviews, Date.now()) ?? undefined
+    : testUnit ? buildTestOut(testUnit, testSeed.current) ?? undefined : allLessons(PATH).find(l => l.id === playing);
   const due = dueCount(PATH, s.reviews, Date.now());
   const now = new Date(), done = doneToday(s.game, now), goal = s.settings.dailyGoal, repair = repairable(s.game, now);
 
@@ -127,7 +132,8 @@ function App() {
     : <>
         {repair > 0 && <div style={{ maxWidth: COLUMN, margin: '0 auto', padding: '12px 20px 0', boxSizing: 'border-box' }}>
           <RepairCard days={repair} onRepair={() => { setHandOver(false); setState(p => p && { ...p, game: repairStreak(p.game, new Date()) }); }} /></div>}
-        <PathMap units={PATH} progress={s.progress} onStart={setPlaying} due={due} onReview={startReview} />
+        <PathMap units={PATH} progress={s.progress} onStart={setPlaying} due={due} onReview={startReview}
+          onTestOut={unitId => { testSeed.current = Date.now(); setPlaying(testOutId(unitId)); }} />
       </>;
 
   // A lesson fills the window and rises from below; leaving it, it sinks and the frame fades back in.
@@ -143,8 +149,8 @@ function App() {
         {lesson ? (
           <motion.div key={`lesson-${lesson.id}`} data-testid="lesson-screen" {...screenGlide('lesson', calm)}>
             <LessonPlayer key={lesson.id} lesson={lesson} onQuit={() => setPlaying(null)}
-              onFinish={r => { setHandOver(lesson.id !== REVIEW_ID && r.passed !== false && !s.progress[lesson.id]);
-                setState(p => p && (lesson.id === REVIEW_ID ? finishReview(p, r) : finishLesson(p, lesson.id, r))); setPlaying(null); }} />
+              onFinish={r => { setHandOver(lesson.id !== REVIEW_ID && !testUnit && r.passed !== false && !s.progress[lesson.id]);
+                setState(p => p && (lesson.id === REVIEW_ID ? finishReview(p, r) : testUnit ? finishTestOut(p, testUnit, r) : finishLesson(p, lesson.id, r))); setPlaying(null); }} />
           </motion.div>
         ) : !welcomed ? (
           <motion.div key="welcome" {...screenGlide('lesson', calm)}>

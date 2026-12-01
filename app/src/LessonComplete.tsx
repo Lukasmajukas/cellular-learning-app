@@ -35,7 +35,8 @@ const useNarrow = () => useSyncExternalStore(watchNarrow, () => matchMedia(NARRO
 // T77: `test` is given for a checkpoint or the final exam: whether you passed and how many right it needed. A test you
 // didn't pass says so in plain words ("Not quite there yet"), has no burst, no stars and a quieter Beacon, and its main
 // button is "Try again" ("Back to the path" becomes the quiet one). Everything else on the screen is as before.
-export type TestResult = { passed: boolean; need: number };
+// T78: `skip` is true for a unit's "Test out" quiz: passing it counts the whole unit as done.
+export type TestResult = { passed: boolean; need: number; skip?: boolean };
 export function LessonComplete({ stars, right, total, fixed, xp, bars, seed = '', test, onFinish, onAgain }:
   { stars: number; right: number; total: number; fixed: number; xp: number; bars: number; seed?: string; test?: TestResult; onFinish: () => void; onAgain: () => void }) {
   const failed = !!test && !test.passed;
@@ -108,8 +109,12 @@ export function LessonComplete({ stars, right, total, fixed, xp, bars, seed = ''
       </p>
       {test && <p data-testid="test-note" data-passed={test.passed} style={{ margin: '8px 0 0', color: failed ? c.text : c.textMuted, lineHeight: 1.4 }}>
         {failed
-          ? `This is a test. You need ${test.need} of ${total} right the first time to open what comes next. You got ${right}. Nothing is lost, so try again whenever you like.`
-          : `This is a test. You needed ${test.need} of ${total}, and you got ${right}.`}</p>}
+          ? test.skip
+            ? `This is a test. You need ${test.need} of ${total} right the first time to count this whole unit as done. You got ${right}. Nothing is lost, so try again whenever you like, or play the lessons one by one.`
+            : `This is a test. You need ${test.need} of ${total} right the first time to open what comes next. You got ${right}. Nothing is lost, so try again whenever you like.`
+          : test.skip
+            ? `This is a test. You needed ${test.need} of ${total}, and you got ${right}. The whole unit counts as done. Replay any lesson to earn more stars.`
+            : `This is a test. You needed ${test.need} of ${total}, and you got ${right}.`}</p>}
       {/* The two numbers side by side: XP counting up like a meter, and the signal bars filling from the bottom. */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, margin: gap.cards, textAlign: 'left' }}>
         <Card title="XP earned" style={{ padding: '12px 16px 14px' }}>

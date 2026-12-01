@@ -8,6 +8,7 @@ import { play } from './sound';
 import { usePress, Pill, TabHead, UnitBanner, LessonNode, NODE_SIZE, NODE_BOX, NODE_RING } from './ui';
 import type { Moment } from './ui/LessonNode';
 import { TAB_BAR_HEIGHT } from './ui/AppShell';
+import { canTestOut } from './testout';
 
 // The path map (redesign R05, look A "Night Signal"): unit banners, and lesson circles zig-zagging down the screen with
 // their names beside them, joined by a dotted signal line. Towers "come on air" (light up) as lessons get finished.
@@ -23,7 +24,8 @@ const nameOffset = (s: Status) => (s === 'current' ? NODE_RING : NODE_SIZE[s]) /
 // difference is what just came on air. The first time the path appears after the app starts there's nothing to compare.
 let lastShown: Progress | null = null;
 
-export function PathMap({ units, progress, onStart, due = 0, onReview }: { units: Unit[]; progress: Progress; onStart: (lessonId: string) => void; due?: number; onReview?: () => void }) {
+// `onTestOut` (T78): starts a unit's "Test out" quiz; each unit that isn't done shows a button for it.
+export function PathMap({ units, progress, onStart, due = 0, onReview, onTestOut }: { units: Unit[]; progress: Progress; onStart: (lessonId: string) => void; due?: number; onReview?: () => void; onTestOut?: (unitId: string) => void }) {
   const total = allLessons(units).length;
   const root = useRef<HTMLDivElement>(null);
   const focus = focusLessonId(units, progress);
@@ -74,7 +76,8 @@ export function PathMap({ units, progress, onStart, due = 0, onReview }: { units
         <section key={u.id} data-testid={`unit-${u.id}`} style={{ marginTop: 32 }}>
           <UnitBanner testId={`banner-${u.id}`} number={n + 1} title={u.title} status={unitStatus(units, progress, u.id)}
             done={u.lessons.filter(l => progress[l.id] !== undefined).length} total={u.lessons.length}
-            moment={moment?.unitDone === u.id ? 'done' : moment?.unitOpened === u.id ? 'opened' : undefined} />
+            moment={moment?.unitDone === u.id ? 'done' : moment?.unitOpened === u.id ? 'opened' : undefined}
+            testOut={onTestOut && canTestOut(units, progress, u.id) ? { testId: `testout-${u.id}`, onClick: () => onTestOut(u.id) } : undefined} />
           <Lessons unit={u} units={units} progress={progress} onStart={onStart} moment={moment} focus={focus} />
         </section>
       ))}

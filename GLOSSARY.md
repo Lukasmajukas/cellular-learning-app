@@ -175,6 +175,7 @@ Claude adds new words here whenever they come up.
 | **Stability** | In FSRS, the number of days until you'd forget a question about 1 time in 10. |
 | **Grade (in reviews)** | How one review answer is scored for the memory schedule. This app uses two: wrong ("Again") and right ("Good"). The plan once had four (Again, Hard, Good, Easy). |
 | **Pass mark** | How many answers you must get right to move on. Only checkpoints and the final exam have one (about 7 of 10, built in T77); ordinary lessons always open the next. Miss it and you just try again, nothing is lost. |
+| **Test out** | A short quiz that lets you skip a whole unit. Ten questions from the unit, no hints. Pass it (about 7 of 10 right the first time) and the unit counts as done, so the next one opens. Miss it and nothing is lost. It's like a placement test at the start of a class: if you already know the stuff, you move up. |
 | **Test (lesson)** | A unit's checkpoint, or the final exam. The one kind of lesson with a pass mark. In the code, a lesson with `test: true`. |
 | **Test out** | A short quiz that lets you skip a unit you already know. Pass it and the whole unit counts as done. |
 | **Personal best** | Your own record, like your longest streak or your best day of XP. It only competes with you. |
