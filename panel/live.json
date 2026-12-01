@@ -3,10 +3,10 @@
   "robot": {
     "on": true,
     "next": "at about half past every hour. The redesign part is PAUSED at your request (Nov 10); the robot's other jobs carry on",
-    "last": "T76 on Dec 1 (the app's self-update, built by a chat that stopped at the 5-hour limit, was checked and finished by a robot run)"
+    "last": "T75 on Dec 1 (the progress bar's dented tip is fixed, in a robot run); T76 (the app's self-update) was finished earlier the same day"
   },
   "light": "green",
-  "working": "T76 is done: the app updates itself on Windows. For you, most useful first: (1) install the newest `Cell-Learning-Setup.exe` once from the Releases page, so your PC gets the updater (T81); (2) when you like, the optional Cloudflare steps in `docs/updates.md` (T81); (3) say `Do task T74` in a chat when you want to see icon drafts; (4) paste the robot's hourly message into the launcher chat (T60); (5) T77 (a pass mark for tests), T78 (a Test out quiz per unit) and T79 (check the review timing) are ready, and T68 and T69 too. The progress bar's dented tip (T75) may be picked up by a robot run. The redesign is PAUSED (type `Resume the redesign` to turn it back on).",
+  "working": "T75 is done: the progress bar's tip is round now (no dark bite), on all three bars. T76 is done too: the app updates itself on Windows. For you, most useful first: (1) install the newest `Cell-Learning-Setup.exe` once from the Releases page, so your PC gets the updater (T81); (2) when you like, the optional Cloudflare steps in `docs/updates.md` (T81); (3) say `Do task T74` in a chat when you want to see icon drafts; (4) paste the robot's hourly message into the launcher chat (T60); (5) T77 (a pass mark for tests), T78 (a Test out quiz per unit) and T79 (check the review timing) are ready, and T68 and T69 too; T79 is the next one a robot run can take. The redesign is PAUSED (type `Resume the redesign` to turn it back on).",
   "limit": {
     "state": "fine",
     "resets": "on Dec 1 the limit shows as allowed and no paid extra usage is being used"
