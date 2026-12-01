@@ -3,10 +3,10 @@
   "robot": {
     "on": true,
     "next": "at about half past every hour. The redesign part is PAUSED at your request (Nov 10); the robot's other jobs carry on",
-    "last": "T72 on Dec 1 (your five small choices from Nov 15 are now saved as rules; a robot run finished the pull request that was never merged)"
+    "last": "T76 on Dec 1 (the app's self-update, built by a chat that stopped at the 5-hour limit, was checked and finished by a robot run)"
   },
   "light": "green",
-  "working": "T67 is closed: you proved on your PC that the app answers the installer (the green picture is gone, the app opens by itself, and the Start-menu entry is called Cell Learning). Still to do: the app's own icon (T74, Claude draws a draft from Beacon and shows you first) and the progress bar's dented tip (T75, a robot run may pick it up). A second chat is building the app's self-update (T76) at the same time, as you chose. For you, most useful first: (1) say `Do task T74` in a chat when you want to see icon drafts; (2) paste the robot's hourly message into the launcher chat (T60); (3) T72 is saved, so T77 (a pass mark for tests), T78 (a Test out quiz per unit) and T79 (check the review timing) are ready: start them with `Do task T77` and so on. You said OK to T68 and T69: start them with `Do task T68` and `Do task T69`. The redesign is PAUSED (type `Resume the redesign` to turn it back on).",
+  "working": "T76 is done: the app updates itself on Windows. For you, most useful first: (1) install the newest `Cell-Learning-Setup.exe` once from the Releases page, so your PC gets the updater (T81); (2) when you like, the optional Cloudflare steps in `docs/updates.md` (T81); (3) say `Do task T74` in a chat when you want to see icon drafts; (4) paste the robot's hourly message into the launcher chat (T60); (5) T77 (a pass mark for tests), T78 (a Test out quiz per unit) and T79 (check the review timing) are ready, and T68 and T69 too. The progress bar's dented tip (T75) may be picked up by a robot run. The redesign is PAUSED (type `Resume the redesign` to turn it back on).",
   "limit": {
     "state": "fine",
     "resets": "on Dec 1 the limit shows as allowed and no paid extra usage is being used"
