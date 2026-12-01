@@ -3,13 +3,13 @@
   "robot": {
     "on": true,
     "next": "at about half past every hour. The redesign part is PAUSED at your request (Nov 10); the robot's other jobs carry on",
-    "last": "T77 on Dec 1 (the pass mark for tests, in a robot run); T75 and T76 were finished earlier the same day"
+    "last": "T79 on Dec 1 (checking the review timing against the real library, in a robot run); T78, T77, T75 and T76 were finished earlier the same day"
   },
   "light": "green",
-  "working": "T78 is done: every unit that isn't done has a small \"Test out\" button. It starts a 10-question no-hints quiz from that unit; pass it (about 7 of 10 right the first time) and the whole unit counts as done and the next one opens; miss it and nothing is lost. (T77, the pass mark for checkpoints and the final exam, is done too.) For you, most useful first: (1) install the newest `Cell-Learning-Setup.exe` once from the Releases page, so your PC gets the updater (T81); (2) when you like, the optional Cloudflare steps in `docs/updates.md` (T81); (3) say `Do task T74` in a chat when you want to see icon drafts; (4) paste the robot's hourly message into the launcher chat (T60); (5) T79 (check the review timing) is ready for a robot run, and T68 and T69 are ready for a chat you start. The redesign is PAUSED (type `Resume the redesign` to turn it back on).",
+  "working": "T79 is done: the app's review-timing formula was a hand-made copy, so a new test now gives the same answers to it and to the real library (ts-fsrs). They didn't match (new questions came back too late: 23 days instead of 4), so the copy was fixed; 540 made-up cases and five whole runs now match. (T78, the Test out per unit, was finished earlier the same day.)",
   "limit": {
     "state": "fine",
     "resets": "on Dec 1 the limit shows as allowed and no paid extra usage is being used"
   },
-  "last": "T78 on Dec 1 (a Test out quiz per unit, in a robot run); T77, T75 and T76 were finished earlier the same day"
+  "last": "T79 on Dec 1 (the review timing checked against the real library and fixed, in a robot run); T78, T77, T75 and T76 were finished earlier the same day"
 }
