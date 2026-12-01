@@ -42,7 +42,7 @@ export function UnitBanner({ number, title, status, done, total, testId, moment,
         </div>
         <h2 style={{ margin: '2px 0 0', fontSize: 23, color: c[t.title] }}>{title}</h2>
         {testOut && <Button kind="quiet" icon="target" data-testid={testOut.testId} onClick={testOut.onClick} aria-label={`Test out of unit ${number}: ${title}`}
-          style={{ marginTop: 8, minHeight: 44, padding: '6px 14px', fontSize: 14 }}>Test out</Button>}
+          style={{ margin: '8px 0 5px 4px', minHeight: 44, padding: '6px 14px', fontSize: 14 }}>Test out</Button>}
       </div>
       <span aria-label={`${done} of ${total} lessons done`} style={{ ...mono, fontSize: 14, color: c.textMuted, whiteSpace: 'nowrap', paddingBottom: 3 }}>{done} / {total}</span>
     </div>
