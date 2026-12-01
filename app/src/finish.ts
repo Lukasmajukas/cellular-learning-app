@@ -15,5 +15,8 @@ export // Saves a finished lesson: stars, review schedule for every question ask
 function finishLesson(p: SaveState, lessonId: string, r: LessonResult, now = new Date()): SaveState {
   const reviews = { ...p.reviews };
   for (const x of r.results) reviews[x.id] = review(reviews[x.id], x.ok, now.getTime());
-  return { ...p, progress: recordResult(p.progress, lessonId, r.stars), reviews, game: recordDay(p.game, r.xp, now) };
+  // A test that wasn't passed (T77) still keeps what you practised (review dates, streak, XP), but isn't marked finished,
+  // so the next lesson stays closed and you can try again.
+  const progress = r.passed === false ? p.progress : recordResult(p.progress, lessonId, r.stars);
+  return { ...p, progress, reviews, game: recordDay(p.game, r.xp, now) };
 }

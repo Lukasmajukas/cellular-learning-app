@@ -32,8 +32,13 @@ const NARROW = '(max-width: 400px)';
 const watchNarrow = (on: () => void) => { const m = matchMedia(NARROW); m.addEventListener('change', on); return () => m.removeEventListener('change', on); };
 const useNarrow = () => useSyncExternalStore(watchNarrow, () => matchMedia(NARROW).matches);
 
-export function LessonComplete({ stars, right, total, fixed, xp, bars, seed = '', onFinish, onAgain }:
-  { stars: number; right: number; total: number; fixed: number; xp: number; bars: number; seed?: string; onFinish: () => void; onAgain: () => void }) {
+// T77: `test` is given for a checkpoint or the final exam: whether you passed and how many right it needed. A test you
+// didn't pass says so in plain words ("Not quite there yet"), has no burst, no stars and a quieter Beacon, and its main
+// button is "Try again" ("Back to the path" becomes the quiet one). Everything else on the screen is as before.
+export type TestResult = { passed: boolean; need: number };
+export function LessonComplete({ stars, right, total, fixed, xp, bars, seed = '', test, onFinish, onAgain }:
+  { stars: number; right: number; total: number; fixed: number; xp: number; bars: number; seed?: string; test?: TestResult; onFinish: () => void; onAgain: () => void }) {
+  const failed = !!test && !test.passed;
   const calm = useCalm();
   const narrow = useNarrow();
   // The bubble pops in at COMPLETE.says when the screen appears. If the window crosses 400 px later, it moves (a new spot is a
@@ -42,7 +47,7 @@ export function LessonComplete({ stars, right, total, fixed, xp, bars, seed = ''
   const [was, setWas] = useState(narrow), [moved, setMoved] = useState(false);
   if (narrow !== was) { setWas(narrow); setMoved(true); }
   const saysDelay = calm || moved ? 0 : COMPLETE.says;
-  const says = beaconLine(completeMoment(stars, fixed), seed);
+  const says = beaconLine(completeMoment(stars, fixed, !failed), seed);
   // The bubble under the title adds about 55 px, so on a narrow window the gaps around it shrink by about 32 px: the whole
   // screen still fits a 360 x 640 window without scrolling (I61). Wider windows keep the gaps they had.
   const gap = narrow ? { top: 0, title: 8, first: 6, cards: '12px 0 14px' } : { top: 8, title: 10, first: 10, cards: '18px 0 20px' };
@@ -66,21 +71,22 @@ export function LessonComplete({ stars, right, total, fixed, xp, bars, seed = ''
   }, [calm]); // eslint-disable-line react-hooks/exhaustive-deps -- once, when the screen appears
   // R19: the lesson-complete sound, as Beacon grows in and the burst goes out (also with Reduce motion: sound isn't
   // movement). Not if you leave before it starts.
-  useEffect(() => play('complete', COMPLETE.sound), []);
+  useEffect(() => play(failed ? 'notQuite' : 'complete', COMPLETE.sound), []); // eslint-disable-line react-hooks/exhaustive-deps
   // Before it moves, a piece that will animate starts at its "from" look (set here, so the first paint is right).
   const from = (k: keyof typeof COMPLETE & ('growKeys' | 'starKeys' | 'barKeys')) => (calm ? {} : { transform: COMPLETE[k].transform[0] });
   return (
     <div ref={root} data-testid="complete" style={{ textAlign: 'center', position: 'relative' }}>
       <div style={{ position: 'relative', width: BIG, margin: `${gap.top}px auto 0` }}>
-        <SignalBurst x={HEAD.x} y={HEAD.y} />
+        {!failed && <SignalBurst x={HEAD.x} y={HEAD.y} />}
         <div data-grow style={{ position: 'relative', zIndex: 1, transformOrigin: '50% 60%', ...from('growKeys') }}>
-          <Beacon face="cheering" size={BIG} />
+          <Beacon face={failed ? 'thinking' : 'cheering'} size={BIG} />
         </div>
         {!narrow && <SpeechBubble data-testid="beacon-says" delay={saysDelay}
           style={{ position: 'absolute', left: HEAD.x + SAYS_GAP, bottom: BEACON_HEIGHT(BIG) - HEAD.y - 16, zIndex: 2, width: 'max-content', maxWidth: SAYS_MAX, boxSizing: 'border-box', fontSize: 14, textWrap: 'balance' }}>
           {says}</SpeechBubble>}
       </div>
-      <h2 data-testid="done" style={{ fontSize: 28, lineHeight: 1.25, fontWeight: 700, margin: `4px 0 ${gap.title}px`, position: 'relative', zIndex: 1 }}>Lesson complete!</h2>
+      <h2 data-testid="done" style={{ fontSize: 28, lineHeight: 1.25, fontWeight: 700, margin: `4px 0 ${gap.title}px`, position: 'relative', zIndex: 1 }}>
+        {failed ? 'Not quite there yet' : test ? 'Test passed!' : 'Lesson complete!'}</h2>
       {narrow && <SpeechBubble data-testid="beacon-says" point="up" delay={saysDelay}
         style={{ margin: '2px 0 10px', zIndex: 1, maxWidth: '100%', boxSizing: 'border-box', fontSize: 14, textWrap: 'balance' }}>
         {says}</SpeechBubble>}
@@ -100,6 +106,10 @@ export function LessonComplete({ stars, right, total, fixed, xp, bars, seed = ''
         {fixed > 0 && <span title={`${fixed} missed ${fixed === 1 ? 'question' : 'questions'} right on the comeback`}>
           <Pill data-testid="fixed" icon="check" style={{ fontSize: 13, fontWeight: 500, padding: '0 8px' }}>{fixed} fixed</Pill></span>}
       </p>
+      {test && <p data-testid="test-note" data-passed={test.passed} style={{ margin: '8px 0 0', color: failed ? c.text : c.textMuted, lineHeight: 1.4 }}>
+        {failed
+          ? `This is a test. You need ${test.need} of ${total} right the first time to open what comes next. You got ${right}. Nothing is lost, so try again whenever you like.`
+          : `This is a test. You needed ${test.need} of ${total}, and you got ${right}.`}</p>}
       {/* The two numbers side by side: XP counting up like a meter, and the signal bars filling from the bottom. */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, margin: gap.cards, textAlign: 'left' }}>
         <Card title="XP earned" style={{ padding: '12px 16px 14px' }}>
@@ -117,8 +127,13 @@ export function LessonComplete({ stars, right, total, fixed, xp, bars, seed = ''
           </div>
         </Card>
       </div>
-      <Button full big kind="onAir" data-testid="finish" data-primary aria-keyshortcuts="Enter" onClick={onFinish}>Back to the path</Button>
-      <Button full kind="quiet" icon="restart" data-testid="again" onClick={onAgain} style={{ marginTop: 10 }}>Again</Button>
+      {failed ? <>
+        <Button full big kind="onAir" icon="restart" data-testid="again" data-primary aria-keyshortcuts="Enter" onClick={onAgain}>Try again</Button>
+        <Button full kind="quiet" data-testid="finish" onClick={onFinish} style={{ marginTop: 10 }}>Back to the path</Button>
+      </> : <>
+        <Button full big kind="onAir" data-testid="finish" data-primary aria-keyshortcuts="Enter" onClick={onFinish}>Back to the path</Button>
+        <Button full kind="quiet" icon="restart" data-testid="again" onClick={onAgain} style={{ marginTop: 10 }}>Again</Button>
+      </>}
     </div>
   );
 }

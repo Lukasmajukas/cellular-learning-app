@@ -4,7 +4,8 @@ import { SAMPLE_ITEMS } from './lesson';
 import { typesDemoItems, picturesDemoItems } from './sampleLessons';
 import type { Item } from './questions';
 
-export type Lesson = { id: string; title: string; questions: Item[] };
+// `test`: a checkpoint or the final exam. It needs the pass mark (src/lesson.ts, T77) to open what comes next.
+export type Lesson = { id: string; title: string; questions: Item[]; test?: boolean };
 export type Unit = { id: string; title: string; lessons: Lesson[] };
 // lesson id -> best stars earned (1 to 3). A lesson not in the list has not been finished.
 export type Progress = Record<string, number>;
@@ -21,6 +22,16 @@ export const SAMPLE_PATH: Unit[] = [
     { id: 'u2-l2', title: 'Sample lesson 5', questions: SAMPLE_ITEMS },
     { id: 'u2-l3', title: 'New question types (from the bands file)', questions: typesDemoItems() },
     { id: 'u2-l4', title: 'Picture questions (a drawing)', questions: picturesDemoItems() },
+  ] },
+];
+
+// Tests only (CELL_SAMPLE_PATH=test): an ordinary lesson, a test lesson and an ordinary lesson after it (T77). The three sample
+// questions' right answers are 0, 1, 1, so "all three right" passes the test (the pass mark of 3 questions is 3) and anything less misses it.
+export const SAMPLE_TEST_PATH: Unit[] = [
+  { id: 'ut', title: 'Sample unit with a test', lessons: [
+    { id: 'ut-l1', title: 'Sample lesson before the test', questions: SAMPLE_ITEMS },
+    { id: 'ut-test', title: 'Sample test', questions: SAMPLE_ITEMS, test: true },
+    { id: 'ut-l3', title: 'Sample lesson after the test', questions: SAMPLE_ITEMS },
   ] },
 ];
 

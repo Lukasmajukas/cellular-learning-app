@@ -109,6 +109,7 @@ Each unit follows the same steps: a labelled example, an easy two-choice questio
 - A **streak** ("uptime") that one lesson or one review keeps alive. It freezes by itself if you miss a day, and you get 48 hours to repair a break.
 - A daily goal you choose, separate from the streak.
 - Mastery shown as **signal bars** (0 to 5) on each lesson.
+- **A pass mark for tests only (built 2026-12-01, T77; the owner's choice in T72):** ordinary lessons always open the next one. A unit's checkpoint and the final exam need about 7 of 10 right the first time (whole numbers, rounded up: 10 of 14, 11 of 15, and so on) to open what comes next. Miss it and the result screen says so kindly (no stars, "Try again" as the main button); nothing is lost and there is no penalty. XP, the streak and review dates still count.
 - A **spectrum heatmap**: the band chart coloured by how well you remember each band.
 - Mastery badges and personal bests.
 - Short sounds, made by code (no sound files to licence), with an off switch.

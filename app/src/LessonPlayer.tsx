@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useIsPresent } from 'motion/react';
 import { c, mono } from './theme';
 import { Icon } from './Icon';
-import { stars } from './lesson';
+import { outcome } from './lesson';
 import type { Lesson } from './path';
 import { beep } from './sound';
 import { Beacon, BEACON_SIZE } from './ui/Beacon';
@@ -19,7 +19,8 @@ import { useKeys, pressFor } from './keys';
 
 const PAD = 20, ROW_H = 44;   // the lesson's padding at the top and bottom, and its top row's height
 
-export type LessonResult = { stars: number; xp: number; results: { id: string; ok: boolean }[] };
+// `passed`: false only for a test (checkpoint or final exam) that missed the pass mark (T77); left out means passed.
+export type LessonResult = { stars: number; xp: number; results: { id: string; ok: boolean }[]; passed?: boolean };
 
 // Plays one lesson. Calls onFinish with the result when the player taps "Back to the path".
 // The question screen (redesign R09, look A): a top row (leave, progress bar, "5 / 12"), Beacon at the left with a
@@ -54,7 +55,8 @@ export function LessonPlayer({ lesson, onFinish, onQuit }: { lesson: Lesson; onF
   };
   const perfect = right === total;
   const xp = xpFor(right, retriesRight, perfect);
-  const result = (): LessonResult => ({ stars: stars(right, total), xp, results: [...run.firstRight.map(id => ({ id, ok: true })), ...run.firstMissed.map(id => ({ id, ok: false }))] });
+  const test = !!lesson.test, out = outcome(test, right, total);
+  const result = (): LessonResult => ({ stars: out.stars, passed: out.passed, xp, results: [...run.firstRight.map(id => ({ id, ok: true })), ...run.firstMissed.map(id => ({ id, ok: false }))] });
   const restart = () => { setRun(startRun(lesson.questions)); setRes(null); setRetriesRight(0); setInRow(0); };
   // Send the result only once, even if "Back to the path" is pressed twice while the lesson glides away.
   const sent = useRef(false);
@@ -99,10 +101,11 @@ export function LessonPlayer({ lesson, onFinish, onQuit }: { lesson: Lesson; onF
               style={{ ...mono, fontSize: 13, color: c.textMuted, fontVariantNumeric: 'tabular-nums', minWidth: 44, textAlign: 'right' }}>{count.text}</span>
           </motion.div>
         ) : (
-          <motion.div key="name" data-testid="done-head" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: ROW_H, color: c.onAir }}
+          <motion.div key="name" data-testid="done-head" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: ROW_H, color: out.passed ? c.onAir : c.signal }}
             initial={{ opacity: 0 }} animate={{ opacity: 1, transition: QUICK_FADE }}>
-            <Icon name="check" size={16} />
-            <SectionLabel tone="onAir" data-testid="done-title" style={{ margin: 0 }}>{lesson.title}</SectionLabel>
+            {/* A test you didn't pass (T77) is not "finished": no tick, and blue instead of green. */}
+            {out.passed && <Icon name="check" size={16} />}
+            <SectionLabel tone={out.passed ? 'onAir' : 'signal'} data-testid="done-title" style={{ margin: 0 }}>{lesson.title}</SectionLabel>
           </motion.div>
         )}
       </AnimatePresence>
@@ -154,7 +157,7 @@ export function LessonPlayer({ lesson, onFinish, onQuit }: { lesson: Lesson; onF
           // 370 px empty under it), and starts at the top when there isn't.
           <motion.div key="end" data-testid="end" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: QUICK_FADE }}
             style={{ minHeight: `calc(100vh - ${2 * PAD + ROW_H}px)`, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <LessonComplete stars={stars(right, total)} right={right} total={total} fixed={retriesRight} xp={xp} seed={lesson.id}
+            <LessonComplete stars={out.stars} right={right} total={total} fixed={retriesRight} xp={xp} seed={lesson.id} test={test ? { passed: out.passed, need: out.need } : undefined}
               bars={signalBars(right, total)} onFinish={finish} onAgain={restart} />
           </motion.div>
         )}

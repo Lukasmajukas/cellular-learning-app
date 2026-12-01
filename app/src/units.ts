@@ -11,5 +11,6 @@ export const DATA: Data = { ...BASE, photos: (lessons as unknown as { photos?: P
 type Raw = { photos?: PhotoRow[]; units: { id: string; title: string; lessons: { id: string; title: string; questions: Def[] }[] }[] };
 export const REAL_PATH: Unit[] = (lessons as unknown as Raw).units.map(u => ({
   id: u.id, title: u.title,
-  lessons: u.lessons.map(l => ({ id: l.id, title: l.title, questions: resolveLesson(l.questions, DATA) })),
+  // A unit's checkpoint is its file ending in -check.yaml (content/tools/build_lessons.py), so its id ends in "-check" (T77).
+  lessons: u.lessons.map(l => ({ id: l.id, title: l.title, questions: resolveLesson(l.questions, DATA), test: l.id.endsWith('-check') })),
 }));
