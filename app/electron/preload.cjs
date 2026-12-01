@@ -28,6 +28,8 @@ contextBridge.exposeInMainWorld('cellApi', {
   testCrash: process.env.CELL_TEST_CRASH === '1',
   // Automatic tests set CELL_SAMPLE_PATH=1 to get the five sample lessons instead of the real ones.
   useSamplePath: process.env.CELL_SAMPLE_PATH === '1',
+  // ... CELL_SAMPLE_PATH=test gets a tiny path with one test lesson in the middle (T77, tests/passmark.spec.ts).
+  sampleTestPath: process.env.CELL_SAMPLE_PATH === 'test',
   // ... and CELL_TEST_CHANGES (a JSON list) to show "This changed" cards, because the real list stays empty until a fact changes.
   testChanges: process.env.CELL_TEST_CHANGES ? JSON.parse(process.env.CELL_TEST_CHANGES) : undefined,
 });

@@ -59,6 +59,8 @@ export const BEACON_LINES = {
   strong: ['Strong signal. Nicely done!', 'Great work on that one.', 'Most of them first time. Nice!'],
   done: ['You finished it. That counts!', 'Every lesson makes the signal stronger.', 'Done! It sticks better each time.'],
   fixedAll: ['You fixed the tricky ones!', 'Missed, then fixed. That’s learning!', 'You came back and got it!'],
+  // A test you didn't pass yet (T77): kind, never guilt, and it says trying again is fine.
+  retry: ['So close. Try it again!', 'Not yet. You can do this.', 'Practice makes it stick. Go again!'],
 } as const;
 export type Moment = keyof typeof BEACON_LINES;
 
@@ -87,7 +89,8 @@ export function beaconMoment({ index, kind, answered, inRow, comeback }:
 
 // What Beacon says on the lesson-complete screen (R18): fixing a missed one on its comeback is worth a word of its own
 // (unless every one was right the first time); otherwise the line goes with the stars.
-export function completeMoment(stars: number, fixed: number): Moment {
+export function completeMoment(stars: number, fixed: number, passed = true): Moment {
+  if (!passed) return 'retry';
   if (stars >= 3) return 'perfect';
   if (fixed > 0) return 'fixedAll';
   return stars === 2 ? 'strong' : 'done';

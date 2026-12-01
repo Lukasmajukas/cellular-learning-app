@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { SAMPLE_PATH, allLessons, lessonStatus } from './path';
+import { SAMPLE_PATH, SAMPLE_TEST_PATH, allLessons, lessonStatus } from './path';
 import { PathMap } from './PathMap';
 import { LessonPlayer, type LessonResult } from './LessonPlayer';
 import { finishLesson, finishReview } from './finish';
@@ -36,14 +36,14 @@ import { BOOT, endStartScreen, holdLeft } from './startup';
 import { useUpdate, restartIntoUpdate } from './updates';
 
 // The real lessons, unless an automatic test asks for the samples (see electron/preload.cjs); the same for "This changed" cards.
-const TEST = (window as unknown as { cellApi?: { useSamplePath?: boolean; testChanges?: Change[]; look?: Look; testCrash?: boolean } }).cellApi;
+const TEST = (window as unknown as { cellApi?: { useSamplePath?: boolean; sampleTestPath?: boolean; testChanges?: Change[]; look?: Look; testCrash?: boolean } }).cellApi;
 // Automatic tests only (R21, CELL_TEST_CRASH): trip over once, to show the "something went wrong" screen.
 let tripped = false;
 // The saved look, before the first paint (R20: the main process reads it from the save file before the window opens),
 // so the window never flashes the other look. In a plain browser (no app around it) it's Night.
 applyLook(TEST?.look === 'day' ? 'day' : 'night');
 const CHANGES = TEST?.testChanges ?? (rawChanges as { changes: Change[] }).changes;
-const PATH = TEST?.useSamplePath ? SAMPLE_PATH : REAL_PATH;
+const PATH = TEST?.sampleTestPath ? SAMPLE_TEST_PATH : TEST?.useSamplePath ? SAMPLE_PATH : REAL_PATH;
 const order = (t: TabId) => TABS.findIndex(x => x.id === t);
 // The heatmap's bands come from the real lessons' fact tags (each question lists the bands it asks about).
 const RAW_UNITS = (rawLessons as unknown as { units: RawUnit[] }).units;
@@ -143,7 +143,7 @@ function App() {
         {lesson ? (
           <motion.div key={`lesson-${lesson.id}`} data-testid="lesson-screen" {...screenGlide('lesson', calm)}>
             <LessonPlayer key={lesson.id} lesson={lesson} onQuit={() => setPlaying(null)}
-              onFinish={r => { setHandOver(lesson.id !== REVIEW_ID && !s.progress[lesson.id]);
+              onFinish={r => { setHandOver(lesson.id !== REVIEW_ID && r.passed !== false && !s.progress[lesson.id]);
                 setState(p => p && (lesson.id === REVIEW_ID ? finishReview(p, r) : finishLesson(p, lesson.id, r))); setPlaying(null); }} />
           </motion.div>
         ) : !welcomed ? (
