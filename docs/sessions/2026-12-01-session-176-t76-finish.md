@@ -9,7 +9,7 @@ Two weeks ago a chat built most of "the app updates itself". It stopped when you
 ## What was done
 - Took over #177: its chat (`get_session`) had stopped with "You've hit your 5-hour limit", so it counted as 🟡 right away (WORKFLOW A2). The only other open pull request was #177 itself.
 - Merged its branch into this one. Two list conflicts (TASKS.md, DECISIONS.md) were fixed by keeping both sides; the old T72 row stayed in Done, and the newer T74 row (with the T76 notes) was kept.
-- Checked in the cloud: type check clean; 326 unit tests pass; the content checker passes (253 facts, 27 photos, 635 questions); the 15 click tests for update, Settings, blocks and contrast pass, and the full click-test run is noted below. The click tests need `xvfb-run -a` in the cloud (no screen otherwise).
+- Checked in the cloud: type check clean; 326 unit tests pass; the content checker passes (253 facts, 27 photos, 635 questions); the 15 click tests for update, Settings, blocks and contrast pass, and the full click-test run passes too (137 of 137, 18 minutes). The click tests need `xvfb-run -a` in the cloud (no screen otherwise).
 - Windows: the real install-and-update test and the click tests run on GitHub's Windows computer in the pull request's build (result in "Notes").
 - Added a Done row for T76 and the owner's row T81, a diary line, refreshed `panel/live.json` and rebuilt `panel/index.html` (panel not republished: robot run). Nothing asked for approval; nothing was blocked.
 
