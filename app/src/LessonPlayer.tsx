@@ -14,6 +14,7 @@ import { xpFor, signalBars } from './gamify';
 import { Button, IconButton, ProgressBar, BottomSheet, SpeechBubble, SectionLabel, Card, Pill } from './ui';
 import { SPRING, QUICK_FADE, FEEDBACK, useCalm, questionGlide } from './theme/motion';
 import { LessonComplete } from './LessonComplete';
+import { TESTOUT_PREFIX } from './testout';
 import { KIND_LABEL, questionCount, beaconLine, beaconMoment } from './questionScreen';
 import { useKeys, pressFor } from './keys';
 
@@ -157,7 +158,7 @@ export function LessonPlayer({ lesson, onFinish, onQuit }: { lesson: Lesson; onF
           // 370 px empty under it), and starts at the top when there isn't.
           <motion.div key="end" data-testid="end" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: QUICK_FADE }}
             style={{ minHeight: `calc(100vh - ${2 * PAD + ROW_H}px)`, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <LessonComplete stars={out.stars} right={right} total={total} fixed={retriesRight} xp={xp} seed={lesson.id} test={test ? { passed: out.passed, need: out.need } : undefined}
+            <LessonComplete stars={out.stars} right={right} total={total} fixed={retriesRight} xp={xp} seed={lesson.id} test={test ? { passed: out.passed, need: out.need, skip: lesson.id.startsWith(TESTOUT_PREFIX) } : undefined}
               bars={signalBars(right, total)} onFinish={finish} onAgain={restart} />
           </motion.div>
         )}
