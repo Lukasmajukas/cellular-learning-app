@@ -10,7 +10,7 @@ Wikimedia answered today, so I added two more pictures of small cells (the littl
 - Added `small-cell-pole-04` (McKinney TX street pole, CC0, by Ranch9613; the bottom 475 px cropped away because two number plates showed) and `small-cell-pole-05` (Minneapolis lamp post, CC BY-SA 2.0, by Tony Webster) to `app/public/photos/` and `content/photos/credits.yaml`. Licences read from Commons' own data today.
 - Rebuilt `content/lessons.json`.
 - Checks: content checker OK (29 photos), 54 content tests, 378 app unit tests pass. No click tests run (no screen changed).
-- Nothing asked for approval; nothing was blocked. Panel not republished (robot run); `panel/live.json` not changed.
+- Nothing asked for approval; nothing was blocked. `panel/live.json` and `panel/index.html` updated; panel not republished (robot run).
 
 ## What's next
 - Optional leftovers for T26: Flickr photos, fake-tree-02 (still 429 before; not tried today).
