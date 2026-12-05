@@ -1,6 +1,6 @@
 # Photo credits (T26, PARTIAL). Licences read from each file's own Commons data on 2026-11-01.
 # 'looked at by eye' in a note = a robot opened the picture and saw no faces or readable plates.
-# Downloaded so far (2026-11-02): 17 of 18 into app/public/photos/ (webp, max 1200 px). Still to download: site-fake-tree-02 (429 on Commons). site-fake-tree-03 and site-monopole-01 are small originals (232x350, 157x306), fine for a quick look but low detail.
+# Dec 5 2026: two more small-cell photos added (small-cell-pole-04, -05). Downloaded so far (2026-11-02): 17 of 18 into app/public/photos/ (webp, max 1200 px). Still to download: site-fake-tree-02 (429 on Commons). site-fake-tree-03 and site-monopole-01 are small originals (232x350, 157x306), fine for a quick look but low detail.
 # 'file' is the file name (or the planned name where not yet downloaded). Picked from titles + licence data;
 # a person or the next task must look at each picture before a lesson uses it (check no faces, no readable plates).
 
@@ -130,6 +130,24 @@
   date_checked: 2026-11-01
   ai_made: false
   note: "Small cells (unit 6); looked at by eye: no faces or plates; NOTE it actually shows antennas and radios on a ROOFTOP in downtown Minneapolis, not city poles, so use it as a rooftop example"
+- id: small-cell-pole-04
+  file: small-cell-pole-04.webp
+  source_url: https://commons.wikimedia.org/wiki/File:Small_Cell_Lake_Forest_Dr_McKinney,_Texas.jpg
+  title: "Small Cell Lake Forest Dr McKinney, Texas.jpg"
+  author: "Ranch9613"
+  licence: CC0
+  date_checked: 2026-12-05
+  ai_made: false
+  note: "A slim brown street pole with two radio boxes at the top, McKinney TX (unit 6, small cells); looked at by eye: car number plates were visible at the bottom right; FIXED 2026-12-05: the bottom 475 px are cropped off (file is the cropped copy, 1280x1800; original 1280x2275 thumbnail). No faces."
+- id: small-cell-pole-05
+  file: small-cell-pole-05.webp
+  source_url: https://commons.wikimedia.org/wiki/File:Small_Lamp_Post_Cellular_Antennas_in_Downtown_Minneapolis_(39901018892).jpg
+  title: "Small Lamp Post Cellular Antennas in Downtown Minneapolis (39901018892).jpg"
+  author: "Tony Webster from Minneapolis, Minnesota, United States"
+  licence: CC BY-SA
+  date_checked: 2026-12-05
+  ai_made: false
+  note: "(CC BY-SA 2.0) Antennas and a radio box fixed to a street lamp post, downtown Minneapolis (unit 6, small cells); a clear small-cell-on-a-lamp-post example; looked at by eye, no faces or plates; from Flickr via Commons; file is a 1280x834 copy"
 - id: site-5g-equipment-01
   file: site-5g-equipment-01.webp
   source_url: https://commons.wikimedia.org/wiki/File:Cellular_5G_Equipment_-_Cell_Tower_Antennas.jpg
