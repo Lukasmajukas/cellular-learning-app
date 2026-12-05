@@ -33,6 +33,20 @@ questions:
     choices: [B13, B71, B66]
     answer: 1
     why: 68800 is inside the B71 range (68586 to 68935).
+  - id: u10-scr-chan-05
+    kind: choice
+    facts: [cellid:lte:earfcn-b48]
+    prompt: A practice screen shows channel 56000. Which band is that?
+    choices: [B41, B48, B30]
+    answer: 1
+    why: 56000 is inside the B48 range ({cellid:lte:earfcn-b48.n_low} to {cellid:lte:earfcn-b48.n_high}).
+  - id: u10-scr-chan-06
+    kind: choice
+    facts: [cellid:lte:earfcn-b14]
+    prompt: A practice screen shows channel 5300. Which band is that?
+    choices: [B13, B14, B17]
+    answer: 1
+    why: 5300 is inside the B14 range ({cellid:lte:earfcn-b14.n_low} to {cellid:lte:earfcn-b14.n_high}).
   - id: u10-scr-enb-01
     kind: number
     facts: [cellid:lte:eci]

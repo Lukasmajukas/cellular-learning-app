@@ -36,6 +36,26 @@ questions:
     clue: the PCI box
     target: {x: 0.30, y: 0.35, w: 0.40, h: 0.1375}
     why: The PCI box is the middle one. It does not tell you the site or the band.
+  - id: u9-scr-learn-02
+    kind: learn
+    title: PCI in 4G and in 5G
+    facts: [cellid:lte:pci, cellid:nr:pci]
+    text: >
+      {cellid:lte:pci.text} {cellid:nr:pci.text} So 5G has a longer list of numbers to hand out than 4G.
+  - id: u9-scr-pci-02
+    kind: choice
+    facts: [cellid:lte:pci, cellid:nr:pci]
+    prompt: A 5G screen shows PCI 800. Could an LTE (4G) cell show that same PCI?
+    choices: ["No, LTE PCIs stop lower", "Yes, any PCI works in 4G and 5G"]
+    answer: 0
+    why: LTE PCIs run from {cellid:lte:pci.pci_low} to {cellid:lte:pci.pci_high}. 5G PCIs run from {cellid:nr:pci.pci_low} to {cellid:nr:pci.pci_high}. So 800 can only be 5G.
+  - id: u9-scr-pci-03
+    kind: number
+    facts: [cellid:nr:pci]
+    prompt: What is the biggest PCI a 5G cell can have?
+    answer_from: cellid:nr:pci.pci_high
+    tolerance_mhz: 0
+    why: 5G PCIs run from {cellid:nr:pci.pci_low} to {cellid:nr:pci.pci_high}.
   - id: u9-scr-scn-01
     kind: scenario
     facts: [cellid:lte:eci, cellid:lte:earfcn-b66, cellid:lte:pci]

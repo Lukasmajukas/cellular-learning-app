@@ -407,3 +407,65 @@ class OfficialBands(unittest.TestCase):
         n77 = next(b for b in bands["bands"] if b["id"] == "n77")
         self.assertIn("restricted to 3450-3550 MHz and 3700-3980 MHz", n77["official_notes"])
         self.assertEqual({r["id"] for r in bands["frequency_ranges"]}, {"FR1", "FR2", "FR2-1", "FR2-2"})
+
+
+class NewFactDrills(unittest.TestCase):
+    """T82 (2026-12-05): the made-up drill numbers in the new lesson questions must agree with the checked data."""
+    CONTENT = Path(__file__).resolve().parents[1]
+
+    def setUp(self):
+        j = lambda n: json.loads((self.CONTENT / n).read_text(encoding="utf-8"))
+        self.bands, self.cellids = j("bands.json"), j("cell-ids.json")
+        self.band = {b["id"]: b for b in self.bands["bands"]}
+        self.ranges = {r["id"]: r for r in self.bands["frequency_ranges"]}
+        self.earfcn = {r["values"]["band"]: (r["values"]["n_low"], r["values"]["n_high"])
+                       for r in self.cellids["cell_ids"] if r["id"].startswith("lte:earfcn-b") and "values" in r}
+        self.q = {q["id"]: q for _, q in cc.collect_questions(self.CONTENT)}
+
+    def test_every_channel_drill_names_the_band_that_holds_the_number(self):
+        import re
+        seen = 0
+        for qid, q in self.q.items():
+            m = re.search(r"channel(?: number)? (\d+)\. Which band is that", q.get("prompt", ""))
+            if not m:
+                continue
+            n = int(m.group(1))
+            inside = [c for c in q["choices"] if c in self.earfcn and self.earfcn[c][0] <= n <= self.earfcn[c][1]]
+            self.assertEqual(inside, [q["choices"][q["answer"]]], f"{qid}: channel {n} must sit in exactly the answer band")
+            seen += 1
+        self.assertGreaterEqual(seen, 20)   # the 12 old drills plus the T82 ones
+
+    def test_the_new_channel_ranges_are_all_asked_somewhere(self):
+        asked = set()
+        for q in self.q.values():
+            for f in q.get("facts", []):
+                if f.startswith("cellid:lte:earfcn-b") and q["kind"] == "choice":
+                    asked.add(f.split("-")[-1].upper())
+        self.assertTrue({"B2", "B4", "B5", "B14", "B17", "B25", "B30", "B41", "B48"} <= asked, asked)
+
+    def test_n77_us_limit_numbers_match_the_official_note(self):
+        import re
+        n77 = self.band["n77"]
+        note = re.search(r"restricted to (\d+)-(\d+) MHz and (\d+)-(\d+) MHz", n77["official_notes"])
+        v = n77["values"]
+        self.assertEqual([v["us_low1_mhz"], v["us_high1_mhz"], v["us_low2_mhz"], v["us_high2_mhz"]], [int(x) for x in note.groups()])
+
+    def test_the_n77_gap_question_is_right(self):
+        v = self.band["n77"]["values"]
+        self.assertTrue(v["us_high1_mhz"] < 3600 < v["us_low2_mhz"])                       # 3600 is in the gap
+        self.assertEqual((v["us_high1_mhz"], v["us_low2_mhz"]), (self.band["B48"]["dl_low_mhz"], self.band["B48"]["dl_high_mhz"]))
+        q = self.q["u3-mid-n77us-01"]
+        self.assertTrue(q["choices"][q["answer"]].startswith("No"))
+
+    def test_the_fr2_question_is_right(self):
+        self.assertLess(self.band["n260"]["dl_high_mhz"], self.ranges["FR2-1"]["high_mhz"])
+        self.assertEqual(self.ranges["FR2-1"]["high_mhz"], self.ranges["FR2-2"]["low_mhz"])
+        q = self.q["u1-fr-split-01"]
+        self.assertEqual(q["choices"][q["answer"]], "FR2-1")
+
+    def test_the_pci_question_is_right(self):
+        lte = next(r for r in self.cellids["cell_ids"] if r["id"] == "lte:pci")["values"]
+        nr = next(r for r in self.cellids["cell_ids"] if r["id"] == "nr:pci")["values"]
+        self.assertTrue(lte["pci_high"] < 800 <= nr["pci_high"])
+        self.assertTrue(self.q["u9-scr-pci-02"]["choices"][self.q["u9-scr-pci-02"]["answer"]].startswith("No"))
+        self.assertEqual(self.q["u9-scr-pci-03"]["answer_from"], "cellid:nr:pci.pci_high")
