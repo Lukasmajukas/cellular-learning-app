@@ -1182,6 +1182,22 @@
        "why": "FR2 is the mmWave zone. The bands file tags n260 as {band:n260.kind}."
       },
       {
+       "id": "u1-fr-split-01",
+       "kind": "choice",
+       "facts": [
+        "band:n260",
+        "range:FR2-1",
+        "range:FR2-2"
+       ],
+       "prompt": "n260 runs {band:n260.dl_low_mhz} to {band:n260.dl_high_mhz} MHz. mmWave (FR2) has two parts. FR2-1 ends at {range:FR2-1.high_mhz} MHz, and FR2-2 starts there and goes higher. Which part holds n260?",
+       "choices": [
+        "FR2-1",
+        "FR2-2"
+       ],
+       "answer": 0,
+       "why": "n260 tops out at {band:n260.dl_high_mhz} MHz, below {range:FR2-1.high_mhz}. So it sits in FR2-1, which covers {range:FR2-1.text}. FR2-2 covers {range:FR2-2.text}."
+      },
+      {
        "id": "u1-order-01",
        "kind": "order",
        "facts": [
@@ -2901,6 +2917,31 @@
         "n41",
         "n77"
        ]
+      },
+      {
+       "id": "u3-mid-n77us-learn-01",
+       "kind": "learn",
+       "title": "A fence around n77 in the US",
+       "facts": [
+        "band:n77",
+        "band:B48"
+       ],
+       "text": "n77 is a huge box: {band:n77.dl_low_mhz} to {band:n77.dl_high_mhz} MHz. For the US, the official rule book (3GPP) puts a fence around it. Only {band:n77.us_low1_mhz} to {band:n77.us_high1_mhz} MHz and {band:n77.us_low2_mhz} to {band:n77.us_high2_mhz} MHz count. The gap between the two pieces, {band:n77.us_high1_mhz} to {band:n77.us_low2_mhz} MHz, is the space of a different band, B48 ({band:B48.dl_low_mhz} to {band:B48.dl_high_mhz} MHz).\n"
+      },
+      {
+       "id": "u3-mid-n77us-01",
+       "kind": "choice",
+       "facts": [
+        "band:n77",
+        "band:B48"
+       ],
+       "prompt": "A phone in the US reports n77 at 3600 MHz. Is 3600 inside the US part of n77?",
+       "choices": [
+        "No, it falls in the gap",
+        "Yes, n77 runs the whole way"
+       ],
+       "answer": 0,
+       "why": "The US pieces are {band:n77.us_low1_mhz} to {band:n77.us_high1_mhz} MHz and {band:n77.us_low2_mhz} to {band:n77.us_high2_mhz} MHz. 3600 sits between them, in B48's space."
       },
       {
        "id": "u3-pcs-box-01",
@@ -9541,6 +9582,78 @@
        "why": "5100 is inside B12, which runs from {cellid:lte:earfcn-b12.n_low} to {cellid:lte:earfcn-b12.n_high}."
       },
       {
+       "id": "u9-ear-learn-03",
+       "kind": "learn",
+       "title": "Four big US bands",
+       "facts": [
+        "cellid:lte:earfcn-b2",
+        "cellid:lte:earfcn-b25",
+        "cellid:lte:earfcn-b4",
+        "cellid:lte:earfcn-b5"
+       ],
+       "text": "{cellid:lte:earfcn-b2.text} {cellid:lte:earfcn-b25.text} {cellid:lte:earfcn-b4.text} {cellid:lte:earfcn-b5.text} B2 and B25 use almost the same radio waves, yet their channel numbers are far apart. That makes the number a safe way to tell them apart.\n"
+      },
+      {
+       "id": "u9-ear-band-06",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:earfcn-b2"
+       ],
+       "prompt": "A phone shows channel number 1000. Which band is that?",
+       "choices": [
+        "B25",
+        "B2",
+        "B4"
+       ],
+       "answer": 1,
+       "why": "1000 is inside B2, which runs from {cellid:lte:earfcn-b2.n_low} to {cellid:lte:earfcn-b2.n_high}."
+      },
+      {
+       "id": "u9-ear-band-07",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:earfcn-b5"
+       ],
+       "prompt": "A phone shows channel number 2500. Which band is that?",
+       "choices": [
+        "B4",
+        "B5",
+        "B2"
+       ],
+       "answer": 1,
+       "why": "2500 is inside B5, which runs from {cellid:lte:earfcn-b5.n_low} to {cellid:lte:earfcn-b5.n_high}."
+      },
+      {
+       "id": "u9-ear-band-08",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:earfcn-b25"
+       ],
+       "prompt": "A phone shows channel number 8300. Which band is that?",
+       "choices": [
+        "B2",
+        "B25",
+        "B4"
+       ],
+       "answer": 1,
+       "why": "8300 is inside B25, which runs from {cellid:lte:earfcn-b25.n_low} to {cellid:lte:earfcn-b25.n_high}."
+      },
+      {
+       "id": "u9-ear-same-01",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:earfcn-b2",
+        "cellid:lte:earfcn-b25"
+       ],
+       "prompt": "B2 and B25 use almost the same radio waves. Can one channel number belong to both bands?",
+       "choices": [
+        "No, each band has its own channel numbers",
+        "Yes, the same waves mean the same numbers"
+       ],
+       "answer": 0,
+       "why": "B2 uses {cellid:lte:earfcn-b2.n_low} to {cellid:lte:earfcn-b2.n_high}. B25 uses {cellid:lte:earfcn-b25.n_low} to {cellid:lte:earfcn-b25.n_high}. No number is in both."
+      },
+      {
        "id": "u9-ear-mhz-01",
        "kind": "number",
        "facts": [
@@ -9700,6 +9813,42 @@
         "h": 0.1375
        },
        "why": "The PCI box is the middle one. It does not tell you the site or the band."
+      },
+      {
+       "id": "u9-scr-learn-02",
+       "kind": "learn",
+       "title": "PCI in 4G and in 5G",
+       "facts": [
+        "cellid:lte:pci",
+        "cellid:nr:pci"
+       ],
+       "text": "{cellid:lte:pci.text} {cellid:nr:pci.text} So 5G has a longer list of numbers to hand out than 4G.\n"
+      },
+      {
+       "id": "u9-scr-pci-02",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:pci",
+        "cellid:nr:pci"
+       ],
+       "prompt": "A 5G screen shows PCI 800. Could an LTE (4G) cell show that same PCI?",
+       "choices": [
+        "No, LTE PCIs stop lower",
+        "Yes, any PCI works in 4G and 5G"
+       ],
+       "answer": 0,
+       "why": "LTE PCIs run from {cellid:lte:pci.pci_low} to {cellid:lte:pci.pci_high}. 5G PCIs run from {cellid:nr:pci.pci_low} to {cellid:nr:pci.pci_high}. So 800 can only be 5G."
+      },
+      {
+       "id": "u9-scr-pci-03",
+       "kind": "number",
+       "facts": [
+        "cellid:nr:pci"
+       ],
+       "prompt": "What is the biggest PCI a 5G cell can have?",
+       "answer_from": "cellid:nr:pci.pci_high",
+       "tolerance_mhz": 0,
+       "why": "5G PCIs run from {cellid:nr:pci.pci_low} to {cellid:nr:pci.pci_high}."
       },
       {
        "id": "u9-scr-scn-01",
@@ -10208,6 +10357,79 @@
        "why": "5230 is inside the B13 range (5180 to 5279)."
       },
       {
+       "id": "u10-chan-learn-01",
+       "kind": "learn",
+       "title": "More channel ranges for your kit",
+       "facts": [
+        "cellid:lte:earfcn-b14",
+        "cellid:lte:earfcn-b17",
+        "cellid:lte:earfcn-b30",
+        "cellid:lte:earfcn-b41",
+        "cellid:lte:earfcn-b48"
+       ],
+       "text": "{cellid:lte:earfcn-b14.text} {cellid:lte:earfcn-b17.text} {cellid:lte:earfcn-b30.text} {cellid:lte:earfcn-b41.text} {cellid:lte:earfcn-b48.text}\n"
+      },
+      {
+       "id": "u10-chan-04",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:earfcn-b41"
+       ],
+       "prompt": "A phone screen shows channel 40500. Which band is that?",
+       "choices": [
+        "B30",
+        "B41",
+        "B48"
+       ],
+       "answer": 1,
+       "why": "40500 is inside the B41 range ({cellid:lte:earfcn-b41.n_low} to {cellid:lte:earfcn-b41.n_high})."
+      },
+      {
+       "id": "u10-chan-05",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:earfcn-b17"
+       ],
+       "prompt": "A phone screen shows channel 5800. Which band is that?",
+       "choices": [
+        "B13",
+        "B14",
+        "B17"
+       ],
+       "answer": 2,
+       "why": "5800 is inside the B17 range ({cellid:lte:earfcn-b17.n_low} to {cellid:lte:earfcn-b17.n_high})."
+      },
+      {
+       "id": "u10-chan-06",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:earfcn-b30"
+       ],
+       "prompt": "A phone screen shows channel 9800. Which band is that?",
+       "choices": [
+        "B30",
+        "B66",
+        "B5"
+       ],
+       "answer": 0,
+       "why": "9800 is inside the B30 range ({cellid:lte:earfcn-b30.n_low} to {cellid:lte:earfcn-b30.n_high})."
+      },
+      {
+       "id": "u10-chan-07",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:earfcn-b4"
+       ],
+       "prompt": "A phone screen shows channel 2100. Which band is that?",
+       "choices": [
+        "B5",
+        "B4",
+        "B2"
+       ],
+       "answer": 1,
+       "why": "2100 is inside the B4 range ({cellid:lte:earfcn-b4.n_low} to {cellid:lte:earfcn-b4.n_high})."
+      },
+      {
        "id": "u10-photo-01",
        "kind": "photo-choice",
        "facts": [
@@ -10564,6 +10786,36 @@
        ],
        "answer": 1,
        "why": "68800 is inside the B71 range (68586 to 68935)."
+      },
+      {
+       "id": "u10-scr-chan-05",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:earfcn-b48"
+       ],
+       "prompt": "A practice screen shows channel 56000. Which band is that?",
+       "choices": [
+        "B41",
+        "B48",
+        "B30"
+       ],
+       "answer": 1,
+       "why": "56000 is inside the B48 range ({cellid:lte:earfcn-b48.n_low} to {cellid:lte:earfcn-b48.n_high})."
+      },
+      {
+       "id": "u10-scr-chan-06",
+       "kind": "choice",
+       "facts": [
+        "cellid:lte:earfcn-b14"
+       ],
+       "prompt": "A practice screen shows channel 5300. Which band is that?",
+       "choices": [
+        "B13",
+        "B14",
+        "B17"
+       ],
+       "answer": 1,
+       "why": "5300 is inside the B14 range ({cellid:lte:earfcn-b14.n_low} to {cellid:lte:earfcn-b14.n_high})."
       },
       {
        "id": "u10-scr-enb-01",

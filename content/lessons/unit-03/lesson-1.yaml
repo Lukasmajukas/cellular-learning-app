@@ -21,6 +21,20 @@ questions:
       n41 and n77 are mid band too. They are big 5G-only "capacity" bands, so they get their own unit later (unit 4).
       This unit covers the older mid bands from 4G days: PCS, AWS and WCS.
     show: [n41, n77]
+  - id: u3-mid-n77us-learn-01
+    kind: learn
+    title: A fence around n77 in the US
+    facts: [band:n77, band:B48]
+    text: >
+      n77 is a huge box: {band:n77.dl_low_mhz} to {band:n77.dl_high_mhz} MHz. For the US, the official rule book (3GPP) puts a fence around it. Only {band:n77.us_low1_mhz} to {band:n77.us_high1_mhz} MHz and {band:n77.us_low2_mhz} to {band:n77.us_high2_mhz} MHz count.
+      The gap between the two pieces, {band:n77.us_high1_mhz} to {band:n77.us_low2_mhz} MHz, is the space of a different band, B48 ({band:B48.dl_low_mhz} to {band:B48.dl_high_mhz} MHz).
+  - id: u3-mid-n77us-01
+    kind: choice
+    facts: [band:n77, band:B48]
+    prompt: A phone in the US reports n77 at 3600 MHz. Is 3600 inside the US part of n77?
+    choices: ["No, it falls in the gap", "Yes, n77 runs the whole way"]
+    answer: 0
+    why: The US pieces are {band:n77.us_low1_mhz} to {band:n77.us_high1_mhz} MHz and {band:n77.us_low2_mhz} to {band:n77.us_high2_mhz} MHz. 3600 sits between them, in B48's space.
   - id: u3-pcs-box-01
     kind: choice
     facts: [band:B2, band:B25]

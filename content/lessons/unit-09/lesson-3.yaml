@@ -43,6 +43,41 @@ questions:
     choices: [B12, B13, B66, B71]
     answer: 0
     why: 5100 is inside B12, which runs from {cellid:lte:earfcn-b12.n_low} to {cellid:lte:earfcn-b12.n_high}.
+  - id: u9-ear-learn-03
+    kind: learn
+    title: Four big US bands
+    facts: [cellid:lte:earfcn-b2, cellid:lte:earfcn-b25, cellid:lte:earfcn-b4, cellid:lte:earfcn-b5]
+    text: >
+      {cellid:lte:earfcn-b2.text} {cellid:lte:earfcn-b25.text} {cellid:lte:earfcn-b4.text} {cellid:lte:earfcn-b5.text}
+      B2 and B25 use almost the same radio waves, yet their channel numbers are far apart. That makes the number a safe way to tell them apart.
+  - id: u9-ear-band-06
+    kind: choice
+    facts: [cellid:lte:earfcn-b2]
+    prompt: A phone shows channel number 1000. Which band is that?
+    choices: [B25, B2, B4]
+    answer: 1
+    why: 1000 is inside B2, which runs from {cellid:lte:earfcn-b2.n_low} to {cellid:lte:earfcn-b2.n_high}.
+  - id: u9-ear-band-07
+    kind: choice
+    facts: [cellid:lte:earfcn-b5]
+    prompt: A phone shows channel number 2500. Which band is that?
+    choices: [B4, B5, B2]
+    answer: 1
+    why: 2500 is inside B5, which runs from {cellid:lte:earfcn-b5.n_low} to {cellid:lte:earfcn-b5.n_high}.
+  - id: u9-ear-band-08
+    kind: choice
+    facts: [cellid:lte:earfcn-b25]
+    prompt: A phone shows channel number 8300. Which band is that?
+    choices: [B2, B25, B4]
+    answer: 1
+    why: 8300 is inside B25, which runs from {cellid:lte:earfcn-b25.n_low} to {cellid:lte:earfcn-b25.n_high}.
+  - id: u9-ear-same-01
+    kind: choice
+    facts: [cellid:lte:earfcn-b2, cellid:lte:earfcn-b25]
+    prompt: B2 and B25 use almost the same radio waves. Can one channel number belong to both bands?
+    choices: ["No, each band has its own channel numbers", "Yes, the same waves mean the same numbers"]
+    answer: 0
+    why: B2 uses {cellid:lte:earfcn-b2.n_low} to {cellid:lte:earfcn-b2.n_high}. B25 uses {cellid:lte:earfcn-b25.n_low} to {cellid:lte:earfcn-b25.n_high}. No number is in both.
   - id: u9-ear-mhz-01
     kind: number
     facts: [cellid:lte:earfcn-formula, cellid:lte:earfcn-b66]

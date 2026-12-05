@@ -1604,7 +1604,13 @@
    "us_active_claim": true,
    "wikipedia_check": "verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19) and ETSI-verified (us_bands.md: ETSI TS 138 101-1 V15.14.0, V16.5.0, V15.24.0)",
    "wikipedia_source": "Wikipedia '5G NR frequency bands', oldid 1382980478, pp.2-4 (transcribes 3GPP TS 38.101-1 V19.3.1)",
-   "official_notes": "TS 38.101-1 Table 5.2-1 note 12: in the USA this band is restricted to 3450-3550 MHz and 3700-3980 MHz (Canada: 3450-3650 and 3650-3980 MHz)."
+   "official_notes": "TS 38.101-1 Table 5.2-1 note 12: in the USA this band is restricted to 3450-3550 MHz and 3700-3980 MHz (Canada: 3450-3650 and 3650-3980 MHz).",
+   "values": {
+    "us_low1_mhz": 3450,
+    "us_high1_mhz": 3550,
+    "us_low2_mhz": 3700,
+    "us_high2_mhz": 3980
+   }
   },
   {
    "id": "n78",

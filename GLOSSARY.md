@@ -121,7 +121,7 @@ Claude adds new words here whenever they come up.
 | **ECI** | The big LTE cell number. It hides two smaller numbers: the tower (eNB) and the cell. ECI = eNB × 256 + cell. |
 | **NCI** | The big 5G cell number. It hides the tower (gNB) and the cell, but the screen does not say where the split is. |
 | **Sector** | One direction a site's antennas face, about a third of a circle. Each band on a sector is its own cell. |
-| **PCI** | A short number that helps phones tell nearby cells apart. It's not unique. |
+| **PCI** | A short number that helps phones tell nearby cells apart. It's not unique. In 4G it runs from 0 to 503; in 5G from 0 to 1007. |
 | **EARFCN / NR-ARFCN** | A channel number that points to one exact frequency. |
 | **MCC / MNC (carrier code)** | Two short numbers every cell broadcasts, like a license plate for the phone company. 310/260 means T-Mobile, 311/480 means Verizon. |
 | **HNI** | "Home network ID": the country number and carrier number stuck together, like 310-260. |

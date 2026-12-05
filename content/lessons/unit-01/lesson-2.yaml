@@ -62,6 +62,13 @@ questions:
     choices: [FR1, FR2]
     answer: 1
     why: FR2 is the mmWave zone. The bands file tags n260 as {band:n260.kind}.
+  - id: u1-fr-split-01
+    kind: choice
+    facts: [band:n260, range:FR2-1, range:FR2-2]
+    prompt: n260 runs {band:n260.dl_low_mhz} to {band:n260.dl_high_mhz} MHz. mmWave (FR2) has two parts. FR2-1 ends at {range:FR2-1.high_mhz} MHz, and FR2-2 starts there and goes higher. Which part holds n260?
+    choices: [FR2-1, FR2-2]
+    answer: 0
+    why: n260 tops out at {band:n260.dl_high_mhz} MHz, below {range:FR2-1.high_mhz}. So it sits in FR2-1, which covers {range:FR2-1.text}. FR2-2 covers {range:FR2-2.text}.
   - id: u1-order-01
     kind: order
     facts: [band:B71, band:B2, band:n77, band:n260]

@@ -73,6 +73,40 @@ questions:
     choices: [B12, B71, B13]
     answer: 2
     why: 5230 is inside the B13 range (5180 to 5279).
+  - id: u10-chan-learn-01
+    kind: learn
+    title: More channel ranges for your kit
+    facts: [cellid:lte:earfcn-b14, cellid:lte:earfcn-b17, cellid:lte:earfcn-b30, cellid:lte:earfcn-b41, cellid:lte:earfcn-b48]
+    text: >
+      {cellid:lte:earfcn-b14.text} {cellid:lte:earfcn-b17.text} {cellid:lte:earfcn-b30.text} {cellid:lte:earfcn-b41.text} {cellid:lte:earfcn-b48.text}
+  - id: u10-chan-04
+    kind: choice
+    facts: [cellid:lte:earfcn-b41]
+    prompt: A phone screen shows channel 40500. Which band is that?
+    choices: [B30, B41, B48]
+    answer: 1
+    why: 40500 is inside the B41 range ({cellid:lte:earfcn-b41.n_low} to {cellid:lte:earfcn-b41.n_high}).
+  - id: u10-chan-05
+    kind: choice
+    facts: [cellid:lte:earfcn-b17]
+    prompt: A phone screen shows channel 5800. Which band is that?
+    choices: [B13, B14, B17]
+    answer: 2
+    why: 5800 is inside the B17 range ({cellid:lte:earfcn-b17.n_low} to {cellid:lte:earfcn-b17.n_high}).
+  - id: u10-chan-06
+    kind: choice
+    facts: [cellid:lte:earfcn-b30]
+    prompt: A phone screen shows channel 9800. Which band is that?
+    choices: [B30, B66, B5]
+    answer: 0
+    why: 9800 is inside the B30 range ({cellid:lte:earfcn-b30.n_low} to {cellid:lte:earfcn-b30.n_high}).
+  - id: u10-chan-07
+    kind: choice
+    facts: [cellid:lte:earfcn-b4]
+    prompt: A phone screen shows channel 2100. Which band is that?
+    choices: [B5, B4, B2]
+    answer: 1
+    why: 2100 is inside the B4 range ({cellid:lte:earfcn-b4.n_low} to {cellid:lte:earfcn-b4.n_high}).
   - id: u10-photo-01
     kind: photo-choice
     facts: [site:type:stealth]

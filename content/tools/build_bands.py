@@ -210,6 +210,9 @@ for d in defs:
     d["source"] = f"3GPP TS {o['spec']} V{sp['version']} ({sp['etsi_date']}), Table {o['table']}, {sp['url']}"
     d["as_of"] = T07
     d["official_notes"] = OFFICIAL["notes"].get(d["id"], "")
+    if d["id"] == "n77":
+        # T82: the US limit from the note above, as numbers a lesson can fill in (a unit test checks they match the note's text).
+        d["values"] = {"us_low1_mhz": 3450, "us_high1_mhz": 3550, "us_low2_mhz": 3700, "us_high2_mhz": 3980}
     if d["id"] in BW_FIX:
         d["channel_bandwidths_mhz"] = BW_FIX[d["id"]]
 # T33: FR1/FR2 edges. T07 (2026-12-05): now read from the official table, 3GPP TS 38.101-1 Table 5.1-1, which also splits FR2 in two.

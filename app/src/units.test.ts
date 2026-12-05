@@ -271,3 +271,31 @@ describe('unit 10 content (final challenge)', () => {
     expect(JSON.stringify(qs)).not.toMatch(/\{(site|band|carrier_use|cellid|change):/);
   });
 });
+
+describe('T82: the newly checked facts in lessons', () => {
+  const all = () => allLessons(REAL_PATH).flatMap(l => l.questions) as any[];
+  const get = (id: string) => { const q = all().find(x => x.id === id); expect(q, id).toBeTruthy(); return q; };
+  it('fills the US fence around n77 and the two halves of mmWave from the data files', () => {
+    expect(get('u3-mid-n77us-learn-01').text).toContain('3450 to 3550 MHz and 3700 to 3980 MHz');
+    expect(get('u3-mid-n77us-learn-01').text).toContain('B48 (3550 to 3700 MHz)');
+    expect(get('u3-mid-n77us-01').choices[get('u3-mid-n77us-01').answer]).toMatch(/^No/);
+    const fr = get('u1-fr-split-01');
+    expect(fr.prompt).toContain('FR2-1 ends at 52600 MHz');
+    expect(fr.choices[fr.answer]).toBe('FR2-1');
+    expect(fr.why).toContain('24.25 to 52.6 GHz');
+  });
+  it('the 5G PCI range sits next to 4G\'s, and the number question wants 1007 exactly', () => {
+    expect(get('u9-scr-learn-02').text).toMatch(/0 to 503/);
+    expect(get('u9-scr-learn-02').text).toMatch(/0 to 1007/);
+    const n = get('u9-scr-pci-03');
+    expect([n.kind, n.answer, n.tolerance]).toEqual(['number', 1007, 0]);
+  });
+  it('asks every newly checked channel range as "which band is that?" with no placeholder left over', () => {
+    const ids = ['u9-ear-band-06', 'u9-ear-band-07', 'u9-ear-band-08', 'u9-ear-same-01', 'u10-chan-04', 'u10-chan-05', 'u10-chan-06', 'u10-chan-07', 'u10-scr-chan-05', 'u10-scr-chan-06', 'u9-ear-learn-03', 'u10-chan-learn-01'];
+    const words = (q: any) => [q.title, q.text, q.prompt, q.why, ...(q.choices ?? [])].filter(Boolean).join(' ');
+    ids.forEach(id => expect(words(get(id)), id).not.toMatch(/[{}]/));
+    const answers = ['u9-ear-band-06', 'u9-ear-band-07', 'u9-ear-band-08', 'u10-chan-04', 'u10-chan-05', 'u10-chan-06', 'u10-chan-07', 'u10-scr-chan-05', 'u10-scr-chan-06'].map(id => { const q = get(id); return q.choices[q.answer]; });
+    expect(answers).toEqual(['B2', 'B5', 'B25', 'B41', 'B17', 'B30', 'B4', 'B48', 'B14']);
+    expect(get('u10-chan-learn-01').text).toContain('55240 to 56739');
+  });
+});

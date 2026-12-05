@@ -38,6 +38,10 @@ describe('templates', () => {
     const extra = { ...DATA, cell_ids: [{ id: 'lte:earfcn-b66', values: { n_low: 66436 } }], hardware: [{ id: 'ports:panel-length', values: { len_a: '1.3 m' } }] };
     expect(fill('{cellid:lte:earfcn-b66.n_low} {hardware:ports:panel-length.len_a}', extra)).toBe('66436 1.3 m');
     expect(() => fill('{code:999-999.shows_as}', DATA)).toThrow(/No such fact/);
+    // T82: the two halves of mmWave and the US fence around n77 are filled from the data files too.
+    expect(fill('{range:FR2-1.high_mhz} {range:FR2-2.text}', DATA)).toBe('52600 52.6 to 71 GHz');
+    expect(fill('{band:n77.us_low1_mhz}-{band:n77.us_high1_mhz} {band:n77.us_low2_mhz}-{band:n77.us_high2_mhz}', DATA)).toBe('3450-3550 3700-3980');
+    expect(() => fill('{range:FR9.text}', DATA)).toThrow(/No such fact/);
   });
   it('fails loudly on a missing band, field or bad reference', () => {
     expect(() => fill('{band:B999.dl_low_mhz}', DATA)).toThrow(/No such fact/);
