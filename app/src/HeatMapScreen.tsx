@@ -7,6 +7,8 @@ import { c, COLUMN, RADIUS, mono } from './theme';
 import { Icon } from './Icon';
 import { BottomSheet, Beacon, BEACON_SIZE, Button, Card, SectionLabel, TabHead, usePress } from './ui';
 import { HEAT, popInDelay, useCalm, PRESS_BIG } from './theme/motion';
+import { Records } from './Records';
+import type { Badge } from './badges';
 
 // The Heatmap tab, "band memory" (redesign R14). Every band the lessons teach is a tile on a dark panel, grouped low /
 // mid / mmWave. A tile glows brighter the better you remember its band (green = strong, gold = okay, red = fading), and
@@ -27,8 +29,10 @@ const seen = new Map<string, Level>();
 export type LessonLink = BandLesson & { status: Status | 'missing' };
 
 // onPath (R21): the empty look's "Go to your first lesson" button.
-export function HeatMap({ cells, lessonsOf, onStart, onPath }:
-  { cells: Cell[]; lessonsOf: (band: string) => LessonLink[]; onStart: (lessonId: string) => void; onPath?: () => void }) {
+// records (T54): your personal bests and badges, a small card at the bottom.
+export type RecordsData = { bestStreak: number; bestDayXp: number; badges: Badge[] };
+export function HeatMap({ cells, lessonsOf, onStart, onPath, records }:
+  { cells: Cell[]; lessonsOf: (band: string) => LessonLink[]; onStart: (lessonId: string) => void; onPath?: () => void; records?: RecordsData }) {
   const calm = useCalm();
   const root = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<string | null>(null);
@@ -87,6 +91,7 @@ export function HeatMap({ cells, lessonsOf, onStart, onPath }:
           </section>
         );
       })}
+      {records && <Records {...records} />}
       <BottomSheet open={!!band} tone="info" icon="waves" testId="heat-sheet" onClose={close}
         title={band && <span style={mono}>{band.id}</span>}>
         {band && <BandDetail cell={band} lessons={lessonsOf(band.id)} onStart={onStart} />}

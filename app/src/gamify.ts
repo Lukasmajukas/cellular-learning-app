@@ -1,9 +1,15 @@
 // Streak (days in a row), XP (points) and signal bars (how well a lesson went).
 // freezes: spare "days off" (earn 1 every 7 streak days, keep at most 2). doneToday: lessons/reviews finished today (for the goal bar).
 // lost/lostDay: the streak you had before a break, so you can repair it for 48 hours.
-export type Game = { streak: number; lastDay: string; xp: number; xpToday: number; xpDay: string; doneToday: number; doneDay: string; freezes: number; lost: number; lostDay: string };
+// bestStreak / bestDayXp (T54): your personal bests. Optional, because a save from before T54 has none: read them with
+// `bestStreak(g)` and `bestDayXp(g)`, which also count today's numbers and the streak you lost, so an old save starts with the right ones.
+export type Game = { streak: number; lastDay: string; xp: number; xpToday: number; xpDay: string; doneToday: number; doneDay: string; freezes: number; lost: number; lostDay: string;
+  bestStreak?: number; bestDayXp?: number };
 export const EMPTY_GAME: Game = { streak: 0, lastDay: '', xp: 0, xpToday: 0, xpDay: '', doneToday: 0, doneDay: '', freezes: 0, lost: 0, lostDay: '' };
 export const MAX_FREEZES = 2;
+// Personal bests: the longest streak (days in a row) and the most XP in one day. Never go down.
+export const bestStreak = (g: Game) => Math.max(g.bestStreak ?? 0, g.streak, g.lost);
+export const bestDayXp = (g: Game) => Math.max(g.bestDayXp ?? 0, g.xpDay ? g.xpToday : 0);
 export const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const dayNum = (k: string) => { const [y, m, d] = k.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86_400_000); };
 
@@ -19,8 +25,10 @@ export function recordDay(g: Game, xp: number, now: Date): Game {
   let freezes = g.freezes - (frozen ? 1 : 0);
   if (streak > g.streak && streak % 7 === 0) freezes = Math.min(MAX_FREEZES, freezes + 1);
   const lost = broken && g.streak > 1 ? { lost: g.streak, lostDay: g.lastDay } : { lost: g.lost, lostDay: g.lostDay };
-  return { ...g, ...lost, streak, freezes, lastDay: today, xp: g.xp + xp, xpDay: today, xpToday: (g.xpDay === today ? g.xpToday : 0) + xp,
-    doneDay: today, doneToday: (g.doneDay === today ? g.doneToday : 0) + 1 };
+  const xpToday = (g.xpDay === today ? g.xpToday : 0) + xp;
+  return { ...g, ...lost, streak, freezes, lastDay: today, xp: g.xp + xp, xpDay: today, xpToday,
+    doneDay: today, doneToday: (g.doneDay === today ? g.doneToday : 0) + 1,
+    bestStreak: Math.max(bestStreak(g), streak), bestDayXp: Math.max(bestDayXp(g), xpToday) };
 }
 // Lessons/reviews finished today.
 export const doneToday = (g: Game, now: Date) => (g.doneDay === dayKey(now) ? g.doneToday : 0);
