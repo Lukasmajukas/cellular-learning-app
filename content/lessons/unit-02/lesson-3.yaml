@@ -14,11 +14,11 @@ questions:
     show: [B12, B13, B14]
   - id: u2-upper700-learn-02
     kind: learn
-    title: Not checked yet
-    facts: [band:B13, band:B14]
+    title: Who uses B13 and B14
+    facts: [band:B13, band:B14, carrier_use:B13/verizon, carrier_use:B14/att]
     text: >
-      People often link B13 with Verizon and B14 with FirstNet (the network for first responders, run with AT&T).
-      We have not checked that against a proper source yet, so the app will show it here but never quiz you on it.
+      Verizon lists B13 on its own pages (device datasheets). B14 is different: FirstNet, the network for first responders that runs on AT&T,
+      says on its own page "Band 14 is spectrum set aside specifically for FirstNet".
     show: [B13, B14]
   - id: u2-b13b14-higher-01
     kind: choice
@@ -87,3 +87,17 @@ questions:
     choices: [FDD, TDD]
     answer: 0
     why: Upside-down or not, B14 has two lanes, so it is FDD.
+  - id: u2-b14-firstnet-01
+    kind: choice
+    facts: [carrier_use:B14/att]
+    prompt: Which band is set aside specifically for FirstNet, the first responders' network?
+    choices: [B14, B13, B12]
+    answer: 0
+    why: FirstNet's own page says "Band 14 is spectrum set aside specifically for FirstNet". FirstNet runs on AT&T's network.
+  - id: u2-b13-verizon-01
+    kind: choice
+    facts: [carrier_use:B13/verizon, carrier_use:B14/att]
+    prompt: B13 or B14, which one does Verizon list on its own pages?
+    choices: [B13, B14]
+    answer: 0
+    why: Verizon's pages list B13. B14 is the band set aside for FirstNet, which runs on AT&T's network.

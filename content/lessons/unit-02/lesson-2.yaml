@@ -20,6 +20,14 @@ questions:
       B29 only has a downlink ({band:B29.dl_low_mhz} to {band:B29.dl_high_mhz} MHz) and no uplink.
       It is a booster lane: it adds download speed but your phone cannot send on it.
     show: [B29]
+  - id: u2-b12-who-learn-01
+    kind: learn
+    title: Who uses B12
+    facts: [carrier_use:B12/tmobile, carrier_use:B12/att]
+    text: >
+      T-Mobile's own network page lists B12 under "Extended Range 4G LTE". AT&T's own rules for devices (a 2023 document) say a device must support B12 to work on its network.
+      B17, the smallest box inside B12, is not checked yet, so the app will not quiz you on who uses it.
+    show: [B12]
   - id: u2-box-small-01
     kind: choice
     facts: [band:B12, band:B17, band:B85]
@@ -102,3 +110,13 @@ questions:
     choices: [B29, B12, B17]
     answer: 0
     why: Only B29 is downlink-only ({band:B29.duplex}).
+  - id: u2-b12-carriers-01
+    kind: choice
+    facts: [carrier_use:B12/tmobile, carrier_use:B12/att]
+    prompt: Which carriers use B12, the 700 MHz band?
+    choices:
+      - "Only T-Mobile"
+      - "Only AT&T"
+      - "Both T-Mobile and AT&T"
+    answer: 2
+    why: T-Mobile's own network page lists B12, and AT&T's own device rules (2023) require it. Other carriers may use B12 too, but we have not checked that yet.

@@ -224,7 +224,7 @@ About 15 items, no learn cards, no hints: 3 tier, 3 FDD/TDD, 3 upside-down, 2 tw
 | Sales: who bought Array's (ex-UScellular) 700 MHz in 2026? | choice (3) | change:2, change:3 | | AT&T (Jan) and T-Mobile (May): "both" |
 | Mixed: B71 or B12, which sits lower? | choice (2) | band:B71, band:B12 | | B71 |
 
-After T47: "Which carriers use B12/B17?" (AT&T's B/C blocks, T-Mobile's A block) once those rows are checked.
+After T47 (done in T83 for B12 only, `u2-b12-carriers-01`; B17 stays unchecked).
 
 ### Lesson 3 · 700 MHz, upper part: B13 and B14 (`unit02-l3`)
 | Item | Type | Facts | Label | What it teaches or asks |
@@ -239,7 +239,7 @@ After T47: "Which carriers use B12/B17?" (AT&T's B/C blocks, T-Mobile's A block)
 | Match: B12/B13/B14/B29 ↔ normal / upside-down / upside-down / downlink-only | match (4) | those bands | | |
 | Mixed: FDD or TDD, B14? | choice (2) | band:B14 | | FDD |
 
-After T47: "Which carrier is known for B13?" and "Which network is B14 built for?" (FirstNet).
+After T47: done in T83 (`u2-b14-firstnet-01`, `u2-b13-verizon-01`; the grey card now reads "Who uses B13 and B14").
 
 ### Lesson 4 · 850 MHz: B5, n5 and B26 (`unit02-l4`)
 | Item | Type | Facts | Label | What it teaches or asks |
@@ -254,7 +254,7 @@ After T47: "Which carrier is known for B13?" and "Which network is B14 built for
 | Order the low bands: B71, B12, B13, B5 | order | those bands | | |
 | Mixed: tier of B26 | choice (3) | band:B26 | | Low |
 
-After T47: AT&T and Verizon on B5/n5. (n5 Cellcom is CURRENT, but Cellcom is a small Wisconsin carrier; keep it for unit 5, "who uses what".)
+After T47: done in T83 (`u2-b5-carriers-01`, `u2-n5-carriers-01`; AT&T's 4G B5 stays unchecked). (n5 Cellcom is CURRENT, but Cellcom is a small Wisconsin carrier; keep it for unit 5, "who uses what".)
 
 ### Checkpoint · Low-band certification (`unit02-check`)
 About 15 items, no hints: match the band to its nickname (600/700/850) ×2 sets; 3 nesting questions; 3 upside-down or downlink-only; 2 type the band number; 2 carrier items (n71 T-Mobile; AT&T 600 MHz "coming"); 1 history (B26); 2 mixed from unit 1 (FDD/TDD, tier).
@@ -279,7 +279,7 @@ About 15 items, no hints: match the band to its nickname (600/700/850) ×2 sets;
 | Mixed: B5 or B2, which reaches farther? **[concept]** plus band:B5, band:B2 | choice (2) | band:B5, band:B2 | | B5 (low band) |
 | Sale (Aug 2025): part of UScellular's spectrum, including PCS (B2/B25) and AWS (B66), went to which company? | choice (3) | change:0, change:2, change:5 | | T-Mobile. Wrong choices: AT&T and Verizon, which bought from Array later (2026). This uses only the buyers from change:2 and change:5, not change:5's disputed band list. |
 
-After T47: "Who uses B2/B25?" (all three big carriers, per the research, once checked).
+After T47: done in T83 for B2 (card in L1, question `u3-mixed-pcs-carriers-01` in L4, because L1 was already at 4.7 minutes); B25 stays unchecked for every carrier but T-Mobile's n25 (U3 L2).
 
 ### Lesson 2 · AWS 1700/2100: B4, B66 and n66 (`unit03-l2`)
 | Item | Type | Facts | Label | What it teaches or asks |
@@ -294,7 +294,7 @@ After T47: "Who uses B2/B25?" (all three big carriers, per the research, once ch
 | Boost and n66 | choice (3) | carrier_use:n66/boost | history | "Used to run 5G on it; traffic moved to AT&T by Nov 2025" |
 | Mixed: order B71, B12, B2, B66 | order | those bands | | |
 
-After T47: AT&T, Verizon and T-Mobile on B66/n66.
+After T47: done in T83 for B66 (`u3-aws-carriers-01`) and T-Mobile's n25 grouping (`u3-aws-tmo-01`); T-Mobile n66 and AT&T B66 stay unchecked.
 
 ### Lesson 3 · WCS 2300 and the AWS leftovers: B30, B70 and n70 (`unit03-l3`)
 | Item | Type | Facts | Label | What it teaches or asks |
@@ -309,7 +309,7 @@ After T47: AT&T, Verizon and T-Mobile on B66/n66.
 | Which sits highest: B2, B66, B30? | choice (3) | those bands | | B30 |
 | Mixed: upside-down or normal, B30? | choice (2) | band:B30 | | Normal |
 
-After T47: AT&T on B30.
+After T47: still waiting. AT&T's B30 row is UNVERIFIED (T47).
 
 ### Lesson 4 · Twins and nesting boxes, all mixed (`unit03-l4`)
 The interleaving lesson: low and mid families together, no new facts.
@@ -329,7 +329,7 @@ About 15 items, no hints: 3 nesting, 2 twins, 3 "which band" spot-the-clue items
 
 ## 7. Every fact units 1–3 use, and how
 
-> **Update 2026-12-05 (T47):** the carrier rows in the last-but-one table row below are no longer all UNVERIFIED. T-Mobile B12/B5/B4/B66/B71/n2/n25/n258, Verizon B2/B5/B13/B48/B66/n2/n5/n66 and AT&T B2/B4/B12/B14/n5/n260 are CURRENT (as of 2026-12-05); still UNVERIFIED: AT&T B5/B17/B29/B30/B66, Verizon B4, T-Mobile B2/B25/B41/n66, all C Spire and Cellcom rows. See `docs/research/notes/carrier_pages_check_2026-12-05.md`. Task T83 writes the lesson changes.
+> **Update 2026-12-05 (T47):** the carrier rows in the last-but-one table row below are no longer all UNVERIFIED. T-Mobile B12/B5/B4/B66/B71/n2/n25/n258, Verizon B2/B5/B13/B48/B66/n2/n5/n66 and AT&T B2/B4/B12/B14/n5/n260 are CURRENT (as of 2026-12-05); still UNVERIFIED: AT&T B5/B17/B29/B30/B66, Verizon B4, T-Mobile B2/B25/B41/n66, all C Spire and Cellcom rows. See `docs/research/notes/carrier_pages_check_2026-12-05.md`. **T83 (2026-12-05) wrote the lesson changes:** 12 new steps, listed in the table below. Still not written, because their rows are UNVERIFIED: AT&T B5/B17/B29/B30/B66, Verizon B4, T-Mobile B2/B25/B41/n66, and C Spire and Cellcom (apart from n5 Cellcom).
 
 | Fact reference | Status today | Used as |
 |---|---|---|
@@ -342,7 +342,8 @@ About 15 items, no hints: 3 nesting, 2 twins, 3 "which band" spot-the-clue items
 | change:5 (Array → Verizon) | CURRENT, but its note says sources disagree on the exact bands | Only its buyer and date are used (U3 L1, to prove a wrong choice wrong), never its band list |
 | change:1, change:9 | PENDING | `label: coming` (U3 L3) |
 | change:8 (Grain → SpaceX, B26) | UNVERIFIED | Not shown |
-| carrier_use B13/verizon, B14/att, B12/att, B17/att, B12/tmobile, B5/*, n5/att, n5/verizon, B2/*, n2/*, B25/*, n25/tmobile, B4/*, B66/*, n66/verizon, n66/tmobile, B30/att, B71/cspire, n71/cspire, B12/cspire | UNVERIFIED | Grey "not checked yet" lines on learn cards only. **T47** checks them. |
+| carrier_use:B12/tmobile, B12/att, B13/verizon, B14/att, B5/tmobile, B5/verizon, n5/verizon, n5/att, B2/att, B2/verizon, B66/tmobile, B66/verizon, B4/tmobile, B4/att, n66/verizon, n25/tmobile, B71/tmobile | CURRENT (2026-12-05, T47) | Normal questions and learn cards, written in T83: U2 L1 (B71 T-Mobile, in the n71 card), U2 L2 (B12), U2 L3 (B13, B14), U2 L4 (B5, n5), U3 L1 (B2 card), U3 L2 (AWS card, B66, n25 "Ultra Capacity"), U3 L4 (B2 question). Wrong choices are never chosen from an unchecked row; "Only X / Only Y / Both" questions are used instead. |
+| carrier_use B17/att, B5/att, B29/att, B30/att, B66/att, B4/verizon, B2/tmobile, B25/tmobile, n66/tmobile, B71/cspire, n71/cspire, B12/cspire | UNVERIFIED | Not used in any lesson. Waiting for a current AT&T page (T47). |
 | carrier_use:n5/cellcom | CURRENT | Saved for unit 5 |
 | FR1 / FR2 edges | verified in `band_verification.md`, not yet in `bands.json` | T33 adds `frequency_ranges` rows; until then, teach FR1/FR2 through `kind` only |
 

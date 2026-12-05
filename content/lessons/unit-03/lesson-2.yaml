@@ -20,6 +20,14 @@ questions:
       B66's downlink runs {band:B66.dl_low_mhz} to {band:B66.dl_high_mhz} MHz, but the top slice of it can only be used for downloads.
       That means the downlink is wider than the uplink ({band:B66.ul_low_mhz} to {band:B66.ul_high_mhz} MHz).
     show: [B66]
+  - id: u3-aws-who-learn-01
+    kind: learn
+    title: Who uses AWS
+    facts: [carrier_use:B4/tmobile, carrier_use:B66/tmobile, carrier_use:B66/verizon, carrier_use:B4/att, carrier_use:n66/verizon]
+    text: >
+      T-Mobile's own network page lists both B4 and B66 under "4G LTE". Verizon's pages list B66 and its 5G twin n66.
+      AT&T's own device rules (2023) say B4 is required. The other AWS rows (Verizon's B4, AT&T's B66, T-Mobile's n66) are not checked yet.
+    show: [B4, B66]
   - id: u3-aws-box-01
     kind: choice
     facts: [band:B4, band:B66]
@@ -96,3 +104,20 @@ questions:
     bands: [B71, B12, B2, B66]
     sort_by: dl_low_mhz
     why: Sorted by where each downlink starts, in MHz.
+  - id: u3-aws-carriers-01
+    kind: choice
+    facts: [carrier_use:B66/tmobile, carrier_use:B66/verizon]
+    prompt: Which carriers list B66, the big AWS box, on their own pages?
+    choices:
+      - "Only T-Mobile"
+      - "Only Verizon"
+      - "Both T-Mobile and Verizon"
+    answer: 2
+    why: T-Mobile's network page lists B66 under 4G LTE, and Verizon's pages list it too. Other carriers may use B66 as well, but we have not checked that yet.
+  - id: u3-aws-tmo-01
+    kind: choice
+    facts: [carrier_use:n25/tmobile, carrier_use:n71/tmobile]
+    prompt: On T-Mobile's network page, which 5G group lists n25, the PCS twin from lesson 1?
+    choices: ["Ultra Capacity 5G", "Extended Range 5G"]
+    answer: 0
+    why: T-Mobile's page lists n2 and n25 (1900 MHz) under Ultra Capacity 5G. Extended Range 5G is n71, the low band.
