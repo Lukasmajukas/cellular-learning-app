@@ -3,13 +3,13 @@
   "robot": {
     "on": true,
     "next": "at about half past every hour. The redesign part is PAUSED at your request (Nov 10); the robot's other jobs carry on",
-    "last": "T82 on Dec 5 (the newly checked facts are now in lessons, in a robot run); T07 on Dec 5; T79, T78, T77, T75 and T76 were finished on Dec 1"
+    "last": "T47 on Dec 5 (22 more carrier band facts checked against the carriers' own pages, in a robot run); T82 and T07 on Dec 5; T79, T78, T77, T75 and T76 on Dec 1"
   },
   "light": "green",
-  "working": "T82 is done: the facts checked in T07 are now in lessons. Channel numbers for nine more US bands each have a card and questions, 5G's PCI range sits next to 4G's, unit 3 explains the US fence around n77, and unit 1 has one question on the two halves of mmWave. 18 new questions; every lesson still takes 3 to 5 minutes; all tests pass. Little is left that the robot can do alone (only the photo downloads of T26, which Wikimedia often refuses from the cloud). Most open rows need you: T47 (official carrier page links), T60, T68 to T71, T74 and T81.",
+  "working": "T47 is mostly done: the carriers' own web pages answer now, so 22 more carrier rows (T-Mobile, Verizon, AT&T) are checked and trusted (38 of 68, was 16). AT&T's other bands and the C Spire and Cellcom rows still need a current AT&T page from you. Next for the robot: T83 (put those facts into lessons). Other open rows that need you: T60, T68 to T71, T74 and T81.",
   "limit": {
     "state": "fine",
     "resets": "on Dec 5 the limit shows as allowed and no paid extra usage is being used"
   },
-  "last": "T82 on Dec 5 (the newly checked facts are now in lessons, in a robot run); T07 on Dec 5; T79, T78, T77, T75 and T76 were finished on Dec 1"
+  "last": "T47 on Dec 5 (22 more carrier band facts checked against the carriers' own pages, in a robot run); T82 and T07 on Dec 5; T79, T78, T77, T75 and T76 on Dec 1"
 }

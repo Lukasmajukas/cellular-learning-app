@@ -118,6 +118,51 @@ EXTRA = [  # B11: C Spire on LTE B25 and B41 (Wikipedia deployments table, Q3)
  ("LTE","B25","C Spire","CURRENT","U","listed only in Wikipedia's deployments table"),
  ("LTE","B41","C Spire","CURRENT","U","listed only in Wikipedia's deployments table"),
 ]
+
+# --- T47 (2026-12-05, robot run): carrier rows checked against the carriers' OWN pages ---
+T47 = "2026-12-05"
+TMO_SRC = "T-Mobile support page 'T-Mobile network', section 'List of T-Mobile networks and supported frequencies' (https://www.t-mobile.com/support/coverage/t-mobile-network), read on 2026-12-05"
+VZ_SRC = ("Verizon Business Internet Gateway (XC46BE) datasheet, line 'VZW Bands - US Domestic' (https://www.verizon.com/business/resources/userguides/verizon-business-internet-gateway-router_xc46be224t-datasheet-specs.pdf) "
+          "and Verizon's TCL LINKZONE 5G UW page, 'Network' list (https://www.verizon.com/business/shop/products/devices/mobile-hotspots/tcl-linkzone-5g-uw), both read on 2026-12-05")
+ATT_SRC = ("AT&T 'Radiated Performance Requirements for IoT Devices' v1.8, dated 2023-04-16, still hosted on att.com on 2026-12-05 "
+           "(https://iotdevices.att.com/Uploaded_Docs/antenna_document_20230502104841646.pdf): 'All ... LTE devices are required to support LTE Bands 2, 4, and 12 ... "
+           "If 5G is supported then the 5G Bands, n2, n5, n66 are required ... where [FR2] is supported band n260 must be enabled'")
+FN_SRC = "FirstNet page 'Dedicated connectivity' (https://www.firstnet.com/dedicated-connectivity.html): 'Band 14 is spectrum set aside specifically for FirstNet', read on 2026-12-05"
+def _tmo(note): return dict(status="CURRENT", evidence="carrier's own page (live)", source=TMO_SRC, note=note, as_of=T47)
+def _vz(note):  return dict(status="CURRENT", evidence="carrier's own datasheets (two Verizon pages; device specs, not a network page)", source=VZ_SRC, note=note, as_of=T47)
+def _att(note): return dict(status="CURRENT", evidence="carrier's own requirements document (2023; band is 'required')", source=ATT_SRC, note=note, as_of=T47)
+OFFICIAL = {
+ ("LTE","B12/B17/B85","T-Mobile"): _tmo("page lists Band 12 (700 MHz) under 'Extended Range 4G LTE'; B17 is not listed"),
+ ("LTE","B5","T-Mobile"):  _tmo("page lists Band 5 (850 MHz) under 4G LTE; it does not say where"),
+ ("LTE","B4/B66","T-Mobile"): _tmo("page lists Band 4 (1700/2100 MHz) and Band 66 under 4G LTE"),
+ ("LTE","B71","T-Mobile"): _tmo("page lists Band 71 (600 MHz) under 'Extended Range 4G LTE'"),
+ ("NR","n2","T-Mobile"):   _tmo("page lists 'Band n2 / n25 (1900MHz)' under Ultra Capacity 5G"),
+ ("NR","n25","T-Mobile"):  _tmo("page lists 'Band n2 / n25 (1900MHz)' under Ultra Capacity 5G"),
+ ("NR","n258","T-Mobile"): _tmo("page lists Band n258 (24 GHz) under Ultra Capacity 5G"),
+ ("LTE","B2","Verizon"):   _vz("both pages list LTE B2; plus Array PCS licences (Jun 2026; band mix disputed)"),
+ ("LTE","B5","Verizon"):   _vz("both pages list LTE B5"),
+ ("LTE","B13","Verizon"):  _vz("both pages list LTE B13"),
+ ("LTE","B48","Verizon"):  _vz("both pages list LTE B48 (CBRS)"),
+ ("NR","n2","Verizon"):    _vz("both pages list n2"),
+ ("NR","n5","Verizon"):    _vz("both pages list n5"),
+ ("NR","n66","Verizon"):   _vz("both pages list n66"),
+ ("LTE","B2","AT&T"):      _att("LTE Band 2 is 'required' for AT&T's network"),
+ ("LTE","B4/B66","AT&T"):  _att("LTE Band 4 is 'required'; B66 is only in the document's test table, so B66 stays UNVERIFIED"),
+ ("LTE","B12/B17/B85","AT&T"): _att("LTE Band 12 is 'required'; B17 is only in the document's test table, so B17 stays UNVERIFIED; plus Array 700 (Jan 2026)"),
+ ("LTE","B14","AT&T"):     dict(status="CURRENT", evidence="carrier's own page (live)", source=FN_SRC, note="FirstNet public-safety spectrum on AT&T's network (20 MHz at 700 MHz)", as_of=T47),
+ ("NR","n5","AT&T"):       _att("5G band n5 is 'required'"),
+ ("NR","n260","AT&T"):     _att("FR2 band n260 'must be enabled' where mmWave is supported (settles the old source conflict)"),
+}
+# Bands inside a grouped row that the document does NOT back stay UNVERIFIED (kept with a note).
+OFFICIAL_ONLY = {  # (row key) -> the split band numbers the page really covers
+ ("LTE","B4/B66","T-Mobile"): {"B4","B66"},
+ ("LTE","B12/B17/B85","T-Mobile"): {"B12"},
+ ("LTE","B12/B17/B85","AT&T"): {"B12"},
+ ("LTE","B4/B66","AT&T"): {"B4"},
+}
+# Verizon: B66 is on both pages, B4 on only one, so the grouped Verizon row upgrades B66 only.
+OFFICIAL[("LTE","B4/B66","Verizon")] = _vz("both pages list LTE B66; B4 is on one page only, so B4 stays UNVERIFIED")
+OFFICIAL_ONLY[("LTE","B4/B66","Verizon")] = {"B66"}
 EVID = {"S":"cited source","W":"weak source","U":"unverified background knowledge"}
 use = []
 for t,b,c,cl,ev,n in C + EXTRA:
@@ -128,10 +173,15 @@ for t,b,c,cl,ev,n in C + EXTRA:
         o.update(evidence="consistent with Wikipedia deployments table (undated)", source=WPDEP)
     o.update(OVERRIDE.get(k, {}))
     for bb in SPLIT.get(b, [b]):
-        note = o["note"]
+        o2 = dict(o)
+        if k in OFFICIAL and bb in OFFICIAL_ONLY.get(k, {bb}):
+            o2.update(OFFICIAL[k])
+        elif k in OFFICIAL:   # a grouped band the carrier's page does not name: stays as it was, with a note
+            o2["note"] = (o["note"] + " | T47: the carrier's page does not name this band").strip(" |")
+        note = o2["note"]
         if b in SPLIT: note = (note + f" (research grouped this as {b})").strip()
-        use.append({"tech":t,"band":bb,"group":GROUP.get(bb,""),"carrier_id":_ID[c],"carrier":CARRIERS[_ID[c]],"claim":o["claim"],"status":o["status"],
-                    "evidence":o["evidence"],"note":note,"weak_note":o["weak_note"],"as_of":AS_OF,"source":o["source"]})
+        use.append({"tech":t,"band":bb,"group":GROUP.get(bb,""),"carrier_id":_ID[c],"carrier":CARRIERS[_ID[c]],"claim":o["claim"],"status":o2["status"],
+                    "evidence":o2["evidence"],"note":note,"weak_note":o2["weak_note"],"as_of":o2.get("as_of", AS_OF),"source":o2["source"]})
 # Boost on "B4/B66" was HISTORICAL for B66/n66 only: keep the B66 row, drop the B4 one. C Spire's note said "B4": keep B4 only.
 use = [u for u in use if not (u["carrier_id"]=="boost" and u["band"]=="B4")]
 use = [u for u in use if not (u["carrier_id"]=="cspire" and u["band"]=="B66")]
@@ -230,7 +280,7 @@ open("content/bands.json","a").write("\n")
 
 o = ["# US bands data file: DRAFT v2","",
  f"**As of:** carrier rows {AS_OF}; band rows {T07} · **Built by:** the robot, tasks T06, T43 and T07 · **Made by:** `python3 content/tools/build_bands.py` (don't edit by hand; edit the script or the research notes)","",
- f"**Status of the file:** the band numbers and frequencies (section 1) and the frequency ranges (section 4) were compared with the official 3GPP documents on {T07} (task T07, ETSI's copies of Release 19): all {len(defs)} bands match. A check program repeats it: `python3 content/tools/check_bands_3gpp.py`. Which carrier uses which band (section 2) is still DRAFT: it comes from search-result summaries and is mostly UNVERIFIED (task T47).","",
+ f"**Status of the file:** the band numbers and frequencies (section 1) and the frequency ranges (section 4) were compared with the official 3GPP documents on {T07} (task T07, ETSI's copies of Release 19): all {len(defs)} bands match. A check program repeats it: `python3 content/tools/check_bands_3gpp.py`. Which carrier uses which band (section 2) is partly checked: on {T47} (task T47) a robot run read the carriers' own pages (T-Mobile's network page, Verizon's datasheets, FirstNet's page, AT&T's IoT requirements document) and made the rows they name CURRENT; the rest still come from search-result summaries and stay UNVERIFIED (AT&T B5, B17, B29, B30, B66 and n66 have no current official page yet; att.com blocks the robot).","",
  "**What this is (simple words):** A table of every phone band the research found that matters in the US: its band number, the frequencies it uses, and which companies use it. Every row says how sure we are, when we checked, and where the fact came from. The app reads `bands.json`; this page is the same data for people.","",
  "**Status words:** CURRENT (in use now) · HISTORICAL (used before, not now) · PENDING (a sale or change is in progress) · PLANNED (not built yet) · UNVERIFIED (a claim nobody has checked; the app must never quiz on it).","",
  "## 1. Band definitions (frequencies)","",

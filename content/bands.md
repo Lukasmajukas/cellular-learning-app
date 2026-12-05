@@ -2,7 +2,7 @@
 
 **As of:** carrier rows 2026-10-31; band rows 2026-12-05 · **Built by:** the robot, tasks T06, T43 and T07 · **Made by:** `python3 content/tools/build_bands.py` (don't edit by hand; edit the script or the research notes)
 
-**Status of the file:** the band numbers and frequencies (section 1) and the frequency ranges (section 4) were compared with the official 3GPP documents on 2026-12-05 (task T07, ETSI's copies of Release 19): all 83 bands match. A check program repeats it: `python3 content/tools/check_bands_3gpp.py`. Which carrier uses which band (section 2) is still DRAFT: it comes from search-result summaries and is mostly UNVERIFIED (task T47).
+**Status of the file:** the band numbers and frequencies (section 1) and the frequency ranges (section 4) were compared with the official 3GPP documents on 2026-12-05 (task T07, ETSI's copies of Release 19): all 83 bands match. A check program repeats it: `python3 content/tools/check_bands_3gpp.py`. Which carrier uses which band (section 2) is partly checked: on 2026-12-05 (task T47) a robot run read the carriers' own pages (T-Mobile's network page, Verizon's datasheets, FirstNet's page, AT&T's IoT requirements document) and made the rows they name CURRENT; the rest still come from search-result summaries and stay UNVERIFIED (AT&T B5, B17, B29, B30, B66 and n66 have no current official page yet; att.com blocks the robot).
 
 **What this is (simple words):** A table of every phone band the research found that matters in the US: its band number, the frequencies it uses, and which companies use it. Every row says how sure we are, when we checked, and where the fact came from. The app reads `bands.json`; this page is the same data for people.
 
@@ -128,29 +128,29 @@ Source for every row: docs/research/notes/us_bands.md, carrier x band matrix (bu
 
 | Band | Carrier | Claim | Status | Evidence | Note |
 |---|---|---|---|---|---|
-| B2 | AT&T | CURRENT | UNVERIFIED | unverified background knowledge | capacity layer |
-| B2 | Verizon | CURRENT | UNVERIFIED | unverified background knowledge | capacity layer; plus Array PCS licences (Jun 2026; band mix disputed) |
+| B2 | AT&T | CURRENT | CURRENT | carrier's own requirements document (2023; band is 'required') | LTE Band 2 is 'required' for AT&T's network |
+| B2 | Verizon | CURRENT | CURRENT | carrier's own datasheets (two Verizon pages; device specs, not a network page) | both pages list LTE B2; plus Array PCS licences (Jun 2026; band mix disputed) |
 | B2 | T-Mobile | CURRENT | UNVERIFIED | weak source | as B2/B25 |
 | B2 | C Spire | CURRENT | UNVERIFIED | weak source |  |
-| B4 | AT&T | CURRENT | UNVERIFIED | unverified background knowledge | main capacity layer (research grouped this as B4/B66) |
-| B66 | AT&T | CURRENT | UNVERIFIED | unverified background knowledge | main capacity layer (research grouped this as B4/B66) |
-| B4 | Verizon | CURRENT | UNVERIFIED | unverified background knowledge | main capacity layer (research grouped this as B4/B66) |
-| B66 | Verizon | CURRENT | UNVERIFIED | unverified background knowledge | main capacity layer (research grouped this as B4/B66) |
-| B4 | T-Mobile | CURRENT | UNVERIFIED | weak source | (research grouped this as B4/B66) |
-| B66 | T-Mobile | CURRENT | UNVERIFIED | weak source | (research grouped this as B4/B66) |
+| B4 | AT&T | CURRENT | CURRENT | carrier's own requirements document (2023; band is 'required') | LTE Band 4 is 'required'; B66 is only in the document's test table, so B66 stays UNVERIFIED (research grouped this as B4/B66) |
+| B66 | AT&T | CURRENT | UNVERIFIED | unverified background knowledge | main capacity layer | T47: the carrier's page does not name this band (research grouped this as B4/B66) |
+| B4 | Verizon | CURRENT | UNVERIFIED | unverified background knowledge | main capacity layer | T47: the carrier's page does not name this band (research grouped this as B4/B66) |
+| B66 | Verizon | CURRENT | CURRENT | carrier's own datasheets (two Verizon pages; device specs, not a network page) | both pages list LTE B66; B4 is on one page only, so B4 stays UNVERIFIED (research grouped this as B4/B66) |
+| B4 | T-Mobile | CURRENT | CURRENT | carrier's own page (live) | page lists Band 4 (1700/2100 MHz) and Band 66 under 4G LTE (research grouped this as B4/B66) |
+| B66 | T-Mobile | CURRENT | CURRENT | carrier's own page (live) | page lists Band 4 (1700/2100 MHz) and Band 66 under 4G LTE (research grouped this as B4/B66) |
 | B66 | Dish / Boost (EchoStar) | HISTORICAL | UNVERIFIED | unverified background knowledge | own network wound down; LTE use on this band not shown by the source (research grouped this as B4/B66) |
 | B4 | C Spire | CURRENT | UNVERIFIED | weak source | B4 (research grouped this as B4/B66) |
 | B5 | AT&T | CURRENT | UNVERIFIED | unverified background knowledge | coverage layer |
-| B5 | Verizon | CURRENT | UNVERIFIED | unverified background knowledge | coverage layer |
-| B5 | T-Mobile | CURRENT | UNVERIFIED | unverified background knowledge | former UScellular markets only |
+| B5 | Verizon | CURRENT | CURRENT | carrier's own datasheets (two Verizon pages; device specs, not a network page) | both pages list LTE B5 |
+| B5 | T-Mobile | CURRENT | CURRENT | carrier's own page (live) | page lists Band 5 (850 MHz) under 4G LTE; it does not say where |
 | B5 | Cellcom (Nsight) | CURRENT | UNVERIFIED | source names n5, not B5 | source lists 850 MHz as n5 only; LTE B5 is an inference |
-| B12 | AT&T | CURRENT | UNVERIFIED | consistent with Wikipedia deployments table (undated) | B/C blocks, shown as B17 or B12; plus Array 700 (Jan 2026) (research grouped this as B12/B17/B85) |
-| B17 | AT&T | CURRENT | UNVERIFIED | consistent with Wikipedia deployments table (undated) | B/C blocks, shown as B17 or B12; plus Array 700 (Jan 2026) (research grouped this as B12/B17/B85) |
-| B12 | T-Mobile | CURRENT | UNVERIFIED | consistent with Wikipedia deployments table (undated) | A block; plus Array 700 (May 2026) (research grouped this as B12/B17/B85) |
+| B12 | AT&T | CURRENT | CURRENT | carrier's own requirements document (2023; band is 'required') | LTE Band 12 is 'required'; B17 is only in the document's test table, so B17 stays UNVERIFIED; plus Array 700 (Jan 2026) (research grouped this as B12/B17/B85) |
+| B17 | AT&T | CURRENT | UNVERIFIED | consistent with Wikipedia deployments table (undated) | B/C blocks, shown as B17 or B12; plus Array 700 (Jan 2026) | T47: the carrier's page does not name this band (research grouped this as B12/B17/B85) |
+| B12 | T-Mobile | CURRENT | CURRENT | carrier's own page (live) | page lists Band 12 (700 MHz) under 'Extended Range 4G LTE'; B17 is not listed (research grouped this as B12/B17/B85) |
 | B12 | C Spire | CURRENT | UNVERIFIED | weak source | B12 (research grouped this as B12/B17/B85) |
-| B13 | Verizon | CURRENT | UNVERIFIED | consistent with Wikipedia deployments table (undated) | nationwide coverage anchor |
+| B13 | Verizon | CURRENT | CURRENT | carrier's own datasheets (two Verizon pages; device specs, not a network page) | both pages list LTE B13 |
 | B13 | Cellcom (Nsight) | CURRENT | UNVERIFIED | source says access, not use | has access to Verizon 700 MHz (LRA partner); B13 use not confirmed |
-| B14 | AT&T | CURRENT | UNVERIFIED | consistent with Wikipedia deployments table (undated) | FirstNet public safety plus commercial |
+| B14 | AT&T | CURRENT | CURRENT | carrier's own page (live) | FirstNet public-safety spectrum on AT&T's network (20 MHz at 700 MHz) |
 | B25 | T-Mobile | CURRENT | UNVERIFIED | consistent with Wikipedia deployments table (undated) |  |
 | B26 | T-Mobile | HISTORICAL | HISTORICAL | cited source | 800 MHz licences sold, closed 2026-08-10 (the ex-Sprint 800 MHz slice touches B26 and B27) |
 | B29 | AT&T | CURRENT | UNVERIFIED | unverified background knowledge | downlink-only booster |
@@ -160,10 +160,10 @@ Source for every row: docs/research/notes/us_bands.md, carrier x band matrix (bu
 | B46 | AT&T | CURRENT | UNVERIFIED | unverified background knowledge | limited, urban |
 | B46 | Verizon | CURRENT | UNVERIFIED | unverified background knowledge | limited, urban |
 | B46 | T-Mobile | CURRENT | UNVERIFIED | unverified background knowledge | limited, urban |
-| B48 | Verizon | CURRENT | UNVERIFIED | unverified background knowledge | capacity layer (CBRS) |
+| B48 | Verizon | CURRENT | CURRENT | carrier's own datasheets (two Verizon pages; device specs, not a network page) | both pages list LTE B48 (CBRS) |
 | B70 | Dish / Boost (EchoStar) | HISTORICAL | HISTORICAL | cited source | traffic moved to AT&T by 2025-11-15 |
 | B71 | AT&T | PLANNED | PLANNED | cited source | owns ~20 MHz since 2026-07-28; multiyear build |
-| B71 | T-Mobile | CURRENT | UNVERIFIED | consistent with Wikipedia deployments table (undated) | coverage layer; plus Grain 600 (Aug 2026), Array 600 (May 2026) |
+| B71 | T-Mobile | CURRENT | CURRENT | carrier's own page (live) | page lists Band 71 (600 MHz) under 'Extended Range 4G LTE' |
 | B71 | Dish / Boost (EchoStar) | HISTORICAL | HISTORICAL | cited source | licences now AT&T's |
 | B71 | C Spire | CURRENT | UNVERIFIED | consistent with Wikipedia deployments table (undated) | research lists n71; Wikipedia deployments table also lists LTE B71 (undated) |
 | B25 | C Spire | CURRENT | UNVERIFIED | consistent with Wikipedia deployments table (undated) | listed only in Wikipedia's deployments table |
@@ -173,18 +173,18 @@ Source for every row: docs/research/notes/us_bands.md, carrier x band matrix (bu
 
 | Band | Carrier | Claim | Status | Evidence | Note |
 |---|---|---|---|---|---|
-| n2 | Verizon | CURRENT | UNVERIFIED | unverified background knowledge | DSS, 'Nationwide 5G' |
-| n2 | T-Mobile | CURRENT | UNVERIFIED | weak source | some deployments |
+| n2 | Verizon | CURRENT | CURRENT | carrier's own datasheets (two Verizon pages; device specs, not a network page) | both pages list n2 |
+| n2 | T-Mobile | CURRENT | CURRENT | carrier's own page (live) | page lists 'Band n2 / n25 (1900MHz)' under Ultra Capacity 5G |
 | n2 | C Spire | CURRENT | UNVERIFIED | weak source |  |
-| n5 | AT&T | CURRENT | UNVERIFIED | unverified background knowledge | DSS low-band '5G' |
-| n5 | Verizon | CURRENT | UNVERIFIED | weak source | DSS, main low-band |
+| n5 | AT&T | CURRENT | CURRENT | carrier's own requirements document (2023; band is 'required') | 5G band n5 is 'required' |
+| n5 | Verizon | CURRENT | CURRENT | carrier's own datasheets (two Verizon pages; device specs, not a network page) | both pages list n5 |
 | n5 | Cellcom (Nsight) | CURRENT | CURRENT | cited source |  |
 | n12 | C Spire | CURRENT | UNVERIFIED | weak source |  |
-| n25 | T-Mobile | CURRENT | UNVERIFIED | weak source |  |
+| n25 | T-Mobile | CURRENT | CURRENT | carrier's own page (live) | page lists 'Band n2 / n25 (1900MHz)' under Ultra Capacity 5G |
 | n41 | T-Mobile | CURRENT | CURRENT | cited source | 'Ultra Capacity' core |
 | n41 | C Spire | CURRENT | UNVERIFIED | weak source |  |
 | n48 | Private networks / cable (a category, not a carrier) | CURRENT | UNVERIFIED | unverified background knowledge | private 5G and cable offload |
-| n66 | Verizon | CURRENT | UNVERIFIED | unverified background knowledge | DSS |
+| n66 | Verizon | CURRENT | CURRENT | carrier's own datasheets (two Verizon pages; device specs, not a network page) | both pages list n66 |
 | n66 | T-Mobile | CURRENT | UNVERIFIED | unverified background knowledge | some |
 | n66 | Dish / Boost (EchoStar) | HISTORICAL | HISTORICAL | cited source | all 5G Network traffic moved to AT&T by 2025-11-15 |
 | n70 | Dish / Boost (EchoStar) | HISTORICAL | HISTORICAL | cited source | all 5G Network traffic moved to AT&T by 2025-11-15 |
@@ -196,8 +196,8 @@ Source for every row: docs/research/notes/us_bands.md, carrier x band matrix (bu
 | n77 | Verizon | CURRENT | CURRENT | cited source | '5G UW': C-band; mid-band reached 175M+ people (DCD) (weak: ~161 MHz average; weak source, do not quiz) |
 | n77 | T-Mobile | UNCONFIRMED (holds licences) | UNVERIFIED | weak source | ~40 MHz C-band licences; live use unconfirmed |
 | n77 | C Spire | CURRENT | UNVERIFIED | weak source |  |
-| n258 | T-Mobile | CURRENT | UNVERIFIED | weak source | listed only |
-| n260 | AT&T | CURRENT | UNVERIFIED | weak source | mmWave; matrix tag [S, conflicting]: sources disagree on the band, so UNVERIFIED |
+| n258 | T-Mobile | CURRENT | CURRENT | carrier's own page (live) | page lists Band n258 (24 GHz) under Ultra Capacity 5G |
+| n260 | AT&T | CURRENT | CURRENT | carrier's own requirements document (2023; band is 'required') | FR2 band n260 'must be enabled' where mmWave is supported (settles the old source conflict) |
 | n260 | Verizon | CURRENT | CURRENT | cited source | mmWave |
 | n261 | Verizon | CURRENT | CURRENT | cited source | mmWave |
 | n261 | Cellcom (Nsight) | CURRENT | CURRENT | cited source | mmWave |

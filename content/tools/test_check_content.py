@@ -356,6 +356,34 @@ class MadeUpNumbers(unittest.TestCase):
         self.assertGreaterEqual(seen, 6)
 
 
+class CarrierPagesT47(unittest.TestCase):
+    """T47 (2026-12-05): carrier rows made CURRENT from the carriers' own pages, and the ones left UNVERIFIED on purpose."""
+    ROOT = Path(__file__).resolve().parents[2]
+
+    def rows(self):
+        d = json.loads((self.ROOT / "content/bands.json").read_text(encoding="utf-8"))
+        return {(u["band"], u["carrier_id"]): u for u in d["carrier_use"]}
+
+    def test_rows_the_pages_name_are_current_with_a_page_as_source(self):
+        r = self.rows()
+        for key, word in [(("B13", "verizon"), "verizon.com"), (("B5", "verizon"), "verizon.com"), (("n5", "verizon"), "verizon.com"),
+                          (("B12", "tmobile"), "t-mobile.com"), (("n25", "tmobile"), "t-mobile.com"), (("B5", "tmobile"), "t-mobile.com"),
+                          (("B14", "att"), "firstnet.com"), (("B12", "att"), "att.com"), (("n260", "att"), "att.com")]:
+            self.assertEqual(r[key]["status"], "CURRENT", key)
+            self.assertIn(word, r[key]["source"], key)
+            self.assertEqual(r[key]["as_of"], "2026-12-05", key)
+
+    def test_bands_the_pages_do_not_name_stay_unverified(self):
+        r = self.rows()
+        for key in [("B4", "verizon"), ("B17", "att"), ("B66", "att"), ("B5", "att"), ("B30", "att"), ("B17", "tmobile"), ("B25", "tmobile"), ("n66", "tmobile")]:
+            if key in r:
+                self.assertEqual(r[key]["status"], "UNVERIFIED", key)
+
+    def test_nothing_else_in_the_file_was_touched(self):
+        r = self.rows()
+        self.assertEqual(sum(u["status"] != "UNVERIFIED" for u in r.values()), 38)
+
+
 class OfficialBands(unittest.TestCase):
     """T07 (2026-12-05): our band facts against the official 3GPP tables (see check_bands_3gpp.py)."""
     ROOT = Path(__file__).resolve().parents[2]
