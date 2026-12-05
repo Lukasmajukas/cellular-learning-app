@@ -13,6 +13,13 @@ questions:
       B25 ("{band:B25.name}") is a bigger box that holds B2 (it ends at {band:B25.dl_high_mhz} MHz instead of {band:B2.dl_high_mhz}).
       Their 5G twins are n2 and n25.
     show: [B2, B25]
+  - id: u3-pcs-who-learn-01
+    kind: learn
+    title: Who uses PCS
+    facts: [carrier_use:B2/att, carrier_use:B2/verizon]
+    text: >
+      Verizon's pages list B2, and AT&T's own device rules (2023) require it. Other carriers may use B2 too, but we have not checked that yet.
+    show: [B2, B25]
   - id: u3-mid-learn-01
     kind: learn
     title: Two mid bands wait for unit 4

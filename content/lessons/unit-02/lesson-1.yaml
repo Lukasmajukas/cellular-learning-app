@@ -15,10 +15,10 @@ questions:
   - id: u2-n71-learn-01
     kind: learn
     title: Who uses 600 MHz
-    facts: [carrier_use:n71/tmobile, carrier_use:n71/att, change:echostar-att]
+    facts: [carrier_use:n71/tmobile, carrier_use:B71/tmobile, carrier_use:n71/att, change:echostar-att]
     label: coming
     text: >
-      T-Mobile runs n71 today and calls it "Extended Range". AT&T bought 600 MHz from EchoStar (the deal closed {change:echostar-att.date})
+      T-Mobile runs n71 today and calls it "Extended Range". Its own network page lists B71, n71's 4G twin, as "Extended Range 4G LTE" too. AT&T bought 600 MHz from EchoStar (the deal closed {change:echostar-att.date})
       and plans a slow, multi-year build. Other carriers may use 600 MHz too, but we have not checked that yet,
       so the app will not quiz you on it.
     show: [n71]

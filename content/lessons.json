@@ -1911,11 +1911,12 @@
        "title": "Who uses 600 MHz",
        "facts": [
         "carrier_use:n71/tmobile",
+        "carrier_use:B71/tmobile",
         "carrier_use:n71/att",
         "change:echostar-att"
        ],
        "label": "coming",
-       "text": "T-Mobile runs n71 today and calls it \"Extended Range\". AT&T bought 600 MHz from EchoStar (the deal closed {change:echostar-att.date}) and plans a slow, multi-year build. Other carriers may use 600 MHz too, but we have not checked that yet, so the app will not quiz you on it.\n",
+       "text": "T-Mobile runs n71 today and calls it \"Extended Range\". Its own network page lists B71, n71's 4G twin, as \"Extended Range 4G LTE\" too. AT&T bought 600 MHz from EchoStar (the deal closed {change:echostar-att.date}) and plans a slow, multi-year build. Other carriers may use 600 MHz too, but we have not checked that yet, so the app will not quiz you on it.\n",
        "show": [
         "n71"
        ]
@@ -2104,6 +2105,19 @@
        ]
       },
       {
+       "id": "u2-b12-who-learn-01",
+       "kind": "learn",
+       "title": "Who uses B12",
+       "facts": [
+        "carrier_use:B12/tmobile",
+        "carrier_use:B12/att"
+       ],
+       "text": "T-Mobile's own network page lists B12 under \"Extended Range 4G LTE\". AT&T's own rules for devices (a 2023 document) say a device must support B12 to work on its network. B17, the smallest box inside B12, is not checked yet, so the app will not quiz you on who uses it.\n",
+       "show": [
+        "B12"
+       ]
+      },
+      {
        "id": "u2-box-small-01",
        "kind": "choice",
        "facts": [
@@ -2269,6 +2283,22 @@
        ],
        "answer": 0,
        "why": "Only B29 is downlink-only ({band:B29.duplex})."
+      },
+      {
+       "id": "u2-b12-carriers-01",
+       "kind": "choice",
+       "facts": [
+        "carrier_use:B12/tmobile",
+        "carrier_use:B12/att"
+       ],
+       "prompt": "Which carriers use B12, the 700 MHz band?",
+       "choices": [
+        "Only T-Mobile",
+        "Only AT&T",
+        "Both T-Mobile and AT&T"
+       ],
+       "answer": 2,
+       "why": "T-Mobile's own network page lists B12, and AT&T's own device rules (2023) require it. Other carriers may use B12 too, but we have not checked that yet."
       }
      ]
     },
@@ -2295,12 +2325,14 @@
       {
        "id": "u2-upper700-learn-02",
        "kind": "learn",
-       "title": "Not checked yet",
+       "title": "Who uses B13 and B14",
        "facts": [
         "band:B13",
-        "band:B14"
+        "band:B14",
+        "carrier_use:B13/verizon",
+        "carrier_use:B14/att"
        ],
-       "text": "People often link B13 with Verizon and B14 with FirstNet (the network for first responders, run with AT&T). We have not checked that against a proper source yet, so the app will show it here but never quiz you on it.\n",
+       "text": "Verizon lists B13 on its own pages (device datasheets). B14 is different: FirstNet, the network for first responders that runs on AT&T, says on its own page \"Band 14 is spectrum set aside specifically for FirstNet\".\n",
        "show": [
         "B13",
         "B14"
@@ -2457,6 +2489,36 @@
        ],
        "answer": 0,
        "why": "Upside-down or not, B14 has two lanes, so it is FDD."
+      },
+      {
+       "id": "u2-b14-firstnet-01",
+       "kind": "choice",
+       "facts": [
+        "carrier_use:B14/att"
+       ],
+       "prompt": "Which band is set aside specifically for FirstNet, the first responders' network?",
+       "choices": [
+        "B14",
+        "B13",
+        "B12"
+       ],
+       "answer": 0,
+       "why": "FirstNet's own page says \"Band 14 is spectrum set aside specifically for FirstNet\". FirstNet runs on AT&T's network."
+      },
+      {
+       "id": "u2-b13-verizon-01",
+       "kind": "choice",
+       "facts": [
+        "carrier_use:B13/verizon",
+        "carrier_use:B14/att"
+       ],
+       "prompt": "B13 or B14, which one does Verizon list on its own pages?",
+       "choices": [
+        "B13",
+        "B14"
+       ],
+       "answer": 0,
+       "why": "Verizon's pages list B13. B14 is the band set aside for FirstNet, which runs on AT&T's network."
       }
      ]
     },
@@ -2491,6 +2553,22 @@
        "text": "T-Mobile used part of B26 (800 MHz it got from Sprint). It sold those licences to Grain Management; the deal closed {change:tmobile-grain.date}. This is history: T-Mobile no longer holds them.\n",
        "show": [
         "B26"
+       ]
+      },
+      {
+       "id": "u2-b5-who-learn-01",
+       "kind": "learn",
+       "title": "Who uses 850",
+       "facts": [
+        "carrier_use:B5/tmobile",
+        "carrier_use:B5/verizon",
+        "carrier_use:n5/verizon",
+        "carrier_use:n5/att"
+       ],
+       "text": "T-Mobile's own network page lists B5 under plain \"4G LTE\", not \"Extended Range\". Verizon's own pages list both B5 and its 5G twin n5. AT&T's own device rules (a 2023 document) say n5 is required. AT&T's 4G B5 is not checked yet, so the app will not quiz you on it.\n",
+       "show": [
+        "B5",
+        "n5"
        ]
       },
       {
@@ -2618,6 +2696,38 @@
        ],
        "answer": 0,
        "why": "B26's downlink starts at {band:B26.dl_low_mhz} MHz, below 1000 MHz."
+      },
+      {
+       "id": "u2-n5-carriers-01",
+       "kind": "choice",
+       "facts": [
+        "carrier_use:n5/verizon",
+        "carrier_use:n5/att"
+       ],
+       "prompt": "Which carriers' own pages (or rules) list n5, the 5G twin of B5?",
+       "choices": [
+        "Only Verizon",
+        "Only AT&T",
+        "Both Verizon and AT&T"
+       ],
+       "answer": 2,
+       "why": "Verizon's pages list n5, and AT&T's device rules (2023) require it. Other carriers may use n5 too (Cellcom does, but that is a story for unit 5)."
+      },
+      {
+       "id": "u2-b5-carriers-01",
+       "kind": "choice",
+       "facts": [
+        "carrier_use:B5/tmobile",
+        "carrier_use:B5/verizon"
+       ],
+       "prompt": "Which carriers list B5, the 4G 850 MHz band, on their own pages?",
+       "choices": [
+        "Only T-Mobile",
+        "Only Verizon",
+        "Both T-Mobile and Verizon"
+       ],
+       "answer": 2,
+       "why": "T-Mobile's network page lists B5 under 4G LTE, and Verizon's pages list it too. Other carriers may use B5 as well, but we have not checked that yet."
       }
      ]
     },
@@ -2905,6 +3015,20 @@
        ]
       },
       {
+       "id": "u3-pcs-who-learn-01",
+       "kind": "learn",
+       "title": "Who uses PCS",
+       "facts": [
+        "carrier_use:B2/att",
+        "carrier_use:B2/verizon"
+       ],
+       "text": "Verizon's pages list B2, and AT&T's own device rules (2023) require it. Other carriers may use B2 too, but we have not checked that yet.\n",
+       "show": [
+        "B2",
+        "B25"
+       ]
+      },
+      {
        "id": "u3-mid-learn-01",
        "kind": "learn",
        "title": "Two mid bands wait for unit 4",
@@ -3135,6 +3259,23 @@
        ]
       },
       {
+       "id": "u3-aws-who-learn-01",
+       "kind": "learn",
+       "title": "Who uses AWS",
+       "facts": [
+        "carrier_use:B4/tmobile",
+        "carrier_use:B66/tmobile",
+        "carrier_use:B66/verizon",
+        "carrier_use:B4/att",
+        "carrier_use:n66/verizon"
+       ],
+       "text": "T-Mobile's own network page lists both B4 and B66 under \"4G LTE\". Verizon's pages list B66 and its 5G twin n66. AT&T's own device rules (2023) say B4 is required. The other AWS rows (Verizon's B4, AT&T's B66, T-Mobile's n66) are not checked yet.\n",
+       "show": [
+        "B4",
+        "B66"
+       ]
+      },
+      {
        "id": "u3-aws-box-01",
        "kind": "choice",
        "facts": [
@@ -3280,6 +3421,37 @@
        ],
        "sort_by": "dl_low_mhz",
        "why": "Sorted by where each downlink starts, in MHz."
+      },
+      {
+       "id": "u3-aws-carriers-01",
+       "kind": "choice",
+       "facts": [
+        "carrier_use:B66/tmobile",
+        "carrier_use:B66/verizon"
+       ],
+       "prompt": "Which carriers list B66, the big AWS box, on their own pages?",
+       "choices": [
+        "Only T-Mobile",
+        "Only Verizon",
+        "Both T-Mobile and Verizon"
+       ],
+       "answer": 2,
+       "why": "T-Mobile's network page lists B66 under 4G LTE, and Verizon's pages list it too. Other carriers may use B66 as well, but we have not checked that yet."
+      },
+      {
+       "id": "u3-aws-tmo-01",
+       "kind": "choice",
+       "facts": [
+        "carrier_use:n25/tmobile",
+        "carrier_use:n71/tmobile"
+       ],
+       "prompt": "On T-Mobile's network page, which 5G group lists n25, the PCS twin from lesson 1?",
+       "choices": [
+        "Ultra Capacity 5G",
+        "Extended Range 5G"
+       ],
+       "answer": 0,
+       "why": "T-Mobile's page lists n2 and n25 (1900 MHz) under Ultra Capacity 5G. Extended Range 5G is n71, the low band."
       }
      ]
     },
@@ -3654,6 +3826,22 @@
        ],
        "answer": 0,
        "why": "B66 (\"{band:B66.name}\") holds B4."
+      },
+      {
+       "id": "u3-mixed-pcs-carriers-01",
+       "kind": "choice",
+       "facts": [
+        "carrier_use:B2/att",
+        "carrier_use:B2/verizon"
+       ],
+       "prompt": "Which carriers list B2, the 4G PCS band, on their own pages or rules?",
+       "choices": [
+        "Only AT&T",
+        "Only Verizon",
+        "Both AT&T and Verizon"
+       ],
+       "answer": 2,
+       "why": "Verizon's pages list B2, and AT&T's device rules (2023) require it. Other carriers may use B2 too, but we have not checked that yet."
       }
      ]
     },

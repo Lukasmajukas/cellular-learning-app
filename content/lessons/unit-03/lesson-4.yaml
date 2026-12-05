@@ -77,3 +77,13 @@ questions:
     choices: ["66", "30", "25"]
     answer: 0
     why: B66 ("{band:B66.name}") holds B4.
+  - id: u3-mixed-pcs-carriers-01
+    kind: choice
+    facts: [carrier_use:B2/att, carrier_use:B2/verizon]
+    prompt: Which carriers list B2, the 4G PCS band, on their own pages or rules?
+    choices:
+      - "Only AT&T"
+      - "Only Verizon"
+      - "Both AT&T and Verizon"
+    answer: 2
+    why: Verizon's pages list B2, and AT&T's device rules (2023) require it. Other carriers may use B2 too, but we have not checked that yet.

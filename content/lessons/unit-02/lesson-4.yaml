@@ -20,6 +20,14 @@ questions:
       T-Mobile used part of B26 (800 MHz it got from Sprint). It sold those licences to Grain Management;
       the deal closed {change:tmobile-grain.date}. This is history: T-Mobile no longer holds them.
     show: [B26]
+  - id: u2-b5-who-learn-01
+    kind: learn
+    title: Who uses 850
+    facts: [carrier_use:B5/tmobile, carrier_use:B5/verizon, carrier_use:n5/verizon, carrier_use:n5/att]
+    text: >
+      T-Mobile's own network page lists B5 under plain "4G LTE", not "Extended Range". Verizon's own pages list both B5 and its 5G twin n5.
+      AT&T's own device rules (a 2023 document) say n5 is required. AT&T's 4G B5 is not checked yet, so the app will not quiz you on it.
+    show: [B5, n5]
   - id: u2-b5b26-big-01
     kind: choice
     facts: [band:B5, band:B26]
@@ -81,3 +89,23 @@ questions:
     choices: [Low band, Mid band, High band]
     answer: 0
     why: B26's downlink starts at {band:B26.dl_low_mhz} MHz, below 1000 MHz.
+  - id: u2-n5-carriers-01
+    kind: choice
+    facts: [carrier_use:n5/verizon, carrier_use:n5/att]
+    prompt: Which carriers' own pages (or rules) list n5, the 5G twin of B5?
+    choices:
+      - "Only Verizon"
+      - "Only AT&T"
+      - "Both Verizon and AT&T"
+    answer: 2
+    why: Verizon's pages list n5, and AT&T's device rules (2023) require it. Other carriers may use n5 too (Cellcom does, but that is a story for unit 5).
+  - id: u2-b5-carriers-01
+    kind: choice
+    facts: [carrier_use:B5/tmobile, carrier_use:B5/verizon]
+    prompt: Which carriers list B5, the 4G 850 MHz band, on their own pages?
+    choices:
+      - "Only T-Mobile"
+      - "Only Verizon"
+      - "Both T-Mobile and Verizon"
+    answer: 2
+    why: T-Mobile's network page lists B5 under 4G LTE, and Verizon's pages list it too. Other carriers may use B5 as well, but we have not checked that yet.
