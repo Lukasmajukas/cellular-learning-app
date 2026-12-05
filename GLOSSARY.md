@@ -133,6 +133,10 @@ Claude adds new words here whenever they come up.
 | **Resource block** | LTE's small "chunk" of a lane. Phones sometimes report width in chunks: 50 chunks = 10 MHz. |
 | **Path loss** | How much a signal fades as it travels. Higher frequencies fade faster, which is why low band reaches farther. |
 | **3GPP** | The group that writes the official rules for bands. |
+| **ETSI** | A European standards group. It posts free copies of 3GPP's rule books, which is how Claude checked our band numbers against the originals. |
+| **TS (technical specification)** | One of 3GPP's rule books. "TS 36.101" is the one for 4G (LTE) phone radio and "TS 38.101-1" is the one for 5G below 7 GHz. The number after "V" is the edition. |
+| **Release 19** | One yearly edition of all the 3GPP rule books. Newer releases add new bands but rarely change old ones. |
+| **FR2-1 / FR2-2** | The two halves of mmWave: FR2-1 is 24.25 to 52.6 GHz and FR2-2 is 52.6 to 71 GHz. Together they were just called "FR2". |
 | **Spaced repetition (FSRS)** | The app quizzes you right before you'd forget something, so it sticks. |
 | **Streak / XP** | A streak is how many days in a row you practiced. XP is the points you earn for practicing. |
 

@@ -1,0 +1,2792 @@
+{
+ "checked_on": "2026-12-05",
+ "how": "Read from ETSI's free copies of the 3GPP specs (Release 19) by content/tools/extract_3gpp_official.py; compared with content/bands.json and content/cell-ids.json by content/tools/check_bands_3gpp.py",
+ "specs": {
+  "36.101": {
+   "title": "E-UTRA UE radio transmission and reception",
+   "version": "19.6.0",
+   "etsi_date": "2026-08",
+   "url": "https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf"
+  },
+  "36.102": {
+   "title": "E-UTRA satellite access, UE radio",
+   "version": "19.5.0",
+   "etsi_date": "2026-09",
+   "url": "https://www.etsi.org/deliver/etsi_ts/136100_136199/136102/19.05.00_60/ts_136102v190500p.pdf"
+  },
+  "38.101-1": {
+   "title": "NR UE radio, range 1 (FR1)",
+   "version": "19.7.0",
+   "etsi_date": "2026-10",
+   "url": "https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/19.07.00_60/ts_13810101v190700p.pdf"
+  },
+  "38.101-2": {
+   "title": "NR UE radio, range 2 (FR2)",
+   "version": "19.5.0",
+   "etsi_date": "2026-09",
+   "url": "https://www.etsi.org/deliver/etsi_ts/138100_138199/13810102/19.05.00_60/ts_13810102v190500p.pdf"
+  },
+  "38.101-5": {
+   "title": "NR satellite (NTN) UE radio",
+   "version": "19.6.0",
+   "etsi_date": "2026-09",
+   "url": "https://www.etsi.org/deliver/etsi_ts/138100_138199/13810105/19.06.00_60/ts_13810105v190600p.pdf"
+  },
+  "36.211": {
+   "title": "E-UTRA physical channels (PCI)",
+   "version": "19.3.0",
+   "etsi_date": "2026-04",
+   "url": "https://www.etsi.org/deliver/etsi_ts/136200_136299/136211/19.03.00_60/ts_136211v190300p.pdf"
+  },
+  "38.211": {
+   "title": "NR physical channels (PCI)",
+   "version": "19.5.0",
+   "etsi_date": "2026-09",
+   "url": "https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/19.05.00_60/ts_138211v190500p.pdf"
+  },
+  "23.003": {
+   "title": "Numbering, addressing and identification (ECI, NCI)",
+   "version": "19.8.0",
+   "etsi_date": "2026-10",
+   "url": "https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/19.08.00_60/ts_123003v190800p.pdf"
+  },
+  "36.413": {
+   "title": "S1 application protocol (eNB ID)",
+   "version": "19.2.0",
+   "etsi_date": "2026-07",
+   "url": "https://www.etsi.org/deliver/etsi_ts/136400_136499/136413/19.02.00_60/ts_136413v190200p.pdf"
+  },
+  "38.413": {
+   "title": "NG application protocol (gNB ID)",
+   "version": "19.4.0",
+   "etsi_date": "2026-09",
+   "url": "https://www.etsi.org/deliver/etsi_ts/138400_138499/138413/19.04.00_60/ts_138413v190400p.pdf"
+  }
+ },
+ "bands": {
+  "B1": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1920.0,
+    1980.0
+   ],
+   "dl": [
+    2110.0,
+    2170.0
+   ],
+   "duplex": "FDD",
+   "line": "1          1920 MHz       –   1980 MHz           2110 MHz – 2170 MHz                FDD"
+  },
+  "B10": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1710.0,
+    1770.0
+   ],
+   "dl": [
+    2110.0,
+    2170.0
+   ],
+   "duplex": "FDD",
+   "line": "10        1710 MHz     –    1770 MHz       2110 MHz    –   2170 MHz       FDD"
+  },
+  "B103": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    787.0,
+    788.0
+   ],
+   "dl": [
+    757.0,
+    758.0
+   ],
+   "duplex": "FDD",
+   "line": "10318         787 MHz       –    788 MHz              757 MHz – 758 MHz              FDD"
+  },
+  "B106": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    896.0,
+    901.0
+   ],
+   "dl": [
+    935.0,
+    940.0
+   ],
+   "duplex": "FDD",
+   "line": "106          896 MHz       –    901 MHz              935 MHz – 940 MHz              FDD"
+  },
+  "B11": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1427.9,
+    1447.9
+   ],
+   "dl": [
+    1475.9,
+    1495.9
+   ],
+   "duplex": "FDD",
+   "line": "(wrapped row, typed from the printed table)"
+  },
+  "B111": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1800.0,
+    1810.0
+   ],
+   "dl": [
+    1820.0,
+    1830.0
+   ],
+   "duplex": "FDD",
+   "line": "11119        1800 MHz       –    1810 MHz           1820 MHz – 1830 MHz              FDD"
+  },
+  "B12": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    699.0,
+    716.0
+   ],
+   "dl": [
+    729.0,
+    746.0
+   ],
+   "duplex": "FDD",
+   "line": "12          699 MHz   –     716 MHz         729 MHz – 746 MHz             FDD"
+  },
+  "B13": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    777.0,
+    787.0
+   ],
+   "dl": [
+    746.0,
+    756.0
+   ],
+   "duplex": "FDD",
+   "line": "13          777 MHz   –     787 MHz         746 MHz – 756 MHz             FDD"
+  },
+  "B14": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    788.0,
+    798.0
+   ],
+   "dl": [
+    758.0,
+    768.0
+   ],
+   "duplex": "FDD",
+   "line": "14          788 MHz   –     798 MHz         758 MHz – 768 MHz             FDD"
+  },
+  "B17": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    704.0,
+    716.0
+   ],
+   "dl": [
+    734.0,
+    746.0
+   ],
+   "duplex": "FDD",
+   "line": "17          704 MHz   –     716 MHz         734 MHz – 746 MHz             FDD"
+  },
+  "B18": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    815.0,
+    830.0
+   ],
+   "dl": [
+    860.0,
+    875.0
+   ],
+   "duplex": "FDD",
+   "line": "18          815 MHz   –     830 MHz         860 MHz – 875 MHz             FDD"
+  },
+  "B19": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    830.0,
+    845.0
+   ],
+   "dl": [
+    875.0,
+    890.0
+   ],
+   "duplex": "FDD",
+   "line": "19          830 MHz   –     845 MHz         875 MHz – 890 MHz             FDD"
+  },
+  "B2": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1850.0,
+    1910.0
+   ],
+   "dl": [
+    1930.0,
+    1990.0
+   ],
+   "duplex": "FDD",
+   "line": "2          1850 MHz       –   1910 MHz           1930 MHz – 1990 MHz                FDD"
+  },
+  "B20": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    832.0,
+    862.0
+   ],
+   "dl": [
+    791.0,
+    821.0
+   ],
+   "duplex": "FDD",
+   "line": "20          832 MHz   –     862 MHz         791 MHz – 821 MHz             FDD"
+  },
+  "B21": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1447.9,
+    1462.9
+   ],
+   "dl": [
+    1495.9,
+    1510.9
+   ],
+   "duplex": "FDD",
+   "line": "(wrapped row, typed from the printed table)"
+  },
+  "B22": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    3410.0,
+    3490.0
+   ],
+   "dl": [
+    3510.0,
+    3590.0
+   ],
+   "duplex": "FDD",
+   "line": "22         3410 MHz   –     3490 MHz       3510 MHz    –   3590 MHz       FDD"
+  },
+  "B23": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    2000.0,
+    2020.0
+   ],
+   "dl": [
+    2180.0,
+    2200.0
+   ],
+   "duplex": "FDD",
+   "line": "231       2000 MHz    –     2020 MHz       2180 MHz    –   2200 MHz       FDD"
+  },
+  "B24": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1626.5,
+    1660.5
+   ],
+   "dl": [
+    1525.0,
+    1559.0
+   ],
+   "duplex": "FDD",
+   "line": "(wrapped row, typed from the printed table)"
+  },
+  "B249": {
+   "spec": "36.102",
+   "table": "5.2-1",
+   "ul": [
+    1616.0,
+    1626.5
+   ],
+   "dl": [
+    1616.0,
+    1626.5
+   ],
+   "duplex": "TDD",
+   "line": "(typed from the printed table)"
+  },
+  "B25": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1850.0,
+    1915.0
+   ],
+   "dl": [
+    1930.0,
+    1995.0
+   ],
+   "duplex": "FDD",
+   "line": "25        1850 MHz   –     1915 MHz       1930 MHz    –   1995 MHz       FDD"
+  },
+  "B252": {
+   "spec": "36.102",
+   "table": "5.2-1",
+   "ul": [
+    2000.0,
+    2020.0
+   ],
+   "dl": [
+    2180.0,
+    2200.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "B253": {
+   "spec": "36.102",
+   "table": "5.2-1",
+   "ul": [
+    1668.0,
+    1675.0
+   ],
+   "dl": [
+    1518.0,
+    1525.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "B254": {
+   "spec": "36.102",
+   "table": "5.2-1",
+   "ul": [
+    1610.0,
+    1626.5
+   ],
+   "dl": [
+    2483.5,
+    2500.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "B255": {
+   "spec": "36.102",
+   "table": "5.2-1",
+   "ul": [
+    1626.5,
+    1660.5
+   ],
+   "dl": [
+    1525.0,
+    1559.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "B256": {
+   "spec": "36.102",
+   "table": "5.2-1",
+   "ul": [
+    1980.0,
+    2010.0
+   ],
+   "dl": [
+    2170.0,
+    2200.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "B26": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    814.0,
+    849.0
+   ],
+   "dl": [
+    859.0,
+    894.0
+   ],
+   "duplex": "FDD",
+   "line": "26         814 MHz   –     849 MHz          859 MHz   –   894 MHz        FDD"
+  },
+  "B27": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    807.0,
+    824.0
+   ],
+   "dl": [
+    852.0,
+    869.0
+   ],
+   "duplex": "FDD",
+   "line": "27         807 MHz   –     824 MHz          852 MHz   –   869 MHz        FDD"
+  },
+  "B28": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    703.0,
+    748.0
+   ],
+   "dl": [
+    758.0,
+    803.0
+   ],
+   "duplex": "FDD",
+   "line": "28         703 MHz   –     748 MHz          758 MHz   –   803 MHz        FDD"
+  },
+  "B29": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": null,
+   "dl": [
+    717.0,
+    728.0
+   ],
+   "duplex": "FDD",
+   "line": "29                  N/A                     717 MHz   –   728 MHz       FDD2"
+  },
+  "B3": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1710.0,
+    1785.0
+   ],
+   "dl": [
+    1805.0,
+    1880.0
+   ],
+   "duplex": "FDD",
+   "line": "3          1710 MHz       –   1785 MHz           1805 MHz – 1880 MHz                FDD"
+  },
+  "B30": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    2305.0,
+    2315.0
+   ],
+   "dl": [
+    2350.0,
+    2360.0
+   ],
+   "duplex": "FDD",
+   "line": "3015      2305 MHz    –     2315 MHz       2350 MHz    –   2360 MHz       FDD"
+  },
+  "B31": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    452.5,
+    457.5
+   ],
+   "dl": [
+    462.5,
+    467.5
+   ],
+   "duplex": "FDD",
+   "line": "31       452.5 MHz   –     457.5 MHz      462.5 MHz   –   467.5 MHz      FDD"
+  },
+  "B32": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": null,
+   "dl": [
+    1452.0,
+    1496.0
+   ],
+   "duplex": "FDD",
+   "line": "32                  N/A                    1452 MHz   –   1496 MHz      FDD2"
+  },
+  "B33": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1900.0,
+    1920.0
+   ],
+   "dl": [
+    1900.0,
+    1920.0
+   ],
+   "duplex": "TDD",
+   "line": "33        1900 MHz   –     1920 MHz       1900 MHz    –   1920 MHz       TDD"
+  },
+  "B34": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    2010.0,
+    2025.0
+   ],
+   "dl": [
+    2010.0,
+    2025.0
+   ],
+   "duplex": "TDD",
+   "line": "34       2010 MHz    –     2025 MHz       2010 MHz    –   2025 MHz       TDD"
+  },
+  "B35": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1850.0,
+    1910.0
+   ],
+   "dl": [
+    1850.0,
+    1910.0
+   ],
+   "duplex": "TDD",
+   "line": "35        1850 MHz   –     1910 MHz       1850 MHz    –   1910 MHz       TDD"
+  },
+  "B36": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1930.0,
+    1990.0
+   ],
+   "dl": [
+    1930.0,
+    1990.0
+   ],
+   "duplex": "TDD",
+   "line": "36        1930 MHz   –     1990 MHz       1930 MHz    –   1990 MHz       TDD"
+  },
+  "B37": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1910.0,
+    1930.0
+   ],
+   "dl": [
+    1910.0,
+    1930.0
+   ],
+   "duplex": "TDD",
+   "line": "37        1910 MHz   –     1930 MHz       1910 MHz    –   1930 MHz       TDD"
+  },
+  "B38": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    2570.0,
+    2620.0
+   ],
+   "dl": [
+    2570.0,
+    2620.0
+   ],
+   "duplex": "TDD",
+   "line": "38        2570 MHz   –     2620 MHz       2570 MHz    –   2620 MHz       TDD"
+  },
+  "B39": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1880.0,
+    1920.0
+   ],
+   "dl": [
+    1880.0,
+    1920.0
+   ],
+   "duplex": "TDD",
+   "line": "39        1880 MHz   –     1920 MHz       1880 MHz    –   1920 MHz       TDD"
+  },
+  "B4": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1710.0,
+    1755.0
+   ],
+   "dl": [
+    2110.0,
+    2155.0
+   ],
+   "duplex": "FDD",
+   "line": "4          1710 MHz       –   1755 MHz           2110 MHz – 2155 MHz                FDD"
+  },
+  "B40": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    2300.0,
+    2400.0
+   ],
+   "dl": [
+    2300.0,
+    2400.0
+   ],
+   "duplex": "TDD",
+   "line": "40        2300 MHz   –     2400 MHz       2300 MHz    –   2400 MHz       TDD"
+  },
+  "B41": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    2496.0,
+    2690.0
+   ],
+   "dl": [
+    2496.0,
+    2690.0
+   ],
+   "duplex": "TDD",
+   "line": "41       2496 MHz          2690 MHz       2496 MHz        2690 MHz       TDD"
+  },
+  "B42": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    3400.0,
+    3600.0
+   ],
+   "dl": [
+    3400.0,
+    3600.0
+   ],
+   "duplex": "TDD",
+   "line": "42        3400 MHz   –     3600 MHz       3400 MHz    –   3600 MHz       TDD"
+  },
+  "B43": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    3600.0,
+    3800.0
+   ],
+   "dl": [
+    3600.0,
+    3800.0
+   ],
+   "duplex": "TDD",
+   "line": "43        3600 MHz   –     3800 MHz       3600 MHz    –   3800 MHz       TDD"
+  },
+  "B44": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    703.0,
+    803.0
+   ],
+   "dl": [
+    703.0,
+    803.0
+   ],
+   "duplex": "TDD",
+   "line": "44         703 MHz   –     803 MHz          703 MHz   –   803 MHz        TDD"
+  },
+  "B45": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1447.0,
+    1467.0
+   ],
+   "dl": [
+    1447.0,
+    1467.0
+   ],
+   "duplex": "TDD",
+   "line": "45        1447 MHz   –     1467 MHz       1447 MHz    –   1467 MHz       TDD"
+  },
+  "B46": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    5150.0,
+    5925.0
+   ],
+   "dl": [
+    5150.0,
+    5925.0
+   ],
+   "duplex": "TDD",
+   "line": "46        5150 MHz   –     5925 MHz       5150 MHz    –   5925 MHz      TDD8"
+  },
+  "B47": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    5855.0,
+    5925.0
+   ],
+   "dl": [
+    5855.0,
+    5925.0
+   ],
+   "duplex": "TDD",
+   "line": "47        5855 MHz   –     5925 MHz       5855 MHz    –   5925 MHz      TDD11"
+  },
+  "B48": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    3550.0,
+    3700.0
+   ],
+   "dl": [
+    3550.0,
+    3700.0
+   ],
+   "duplex": "TDD",
+   "line": "48        3550 MHz   –     3700 MHz       3550 MHz    –   3700 MHz       TDD"
+  },
+  "B49": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    3550.0,
+    3700.0
+   ],
+   "dl": [
+    3550.0,
+    3700.0
+   ],
+   "duplex": "TDD",
+   "line": "49        3550 MHz   –     3700 MHz       3550 MHz    –   3700 MHz      TDD16"
+  },
+  "B5": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    824.0,
+    849.0
+   ],
+   "dl": [
+    869.0,
+    894.0
+   ],
+   "duplex": "FDD",
+   "line": "5           824 MHz       –   849 MHz             869 MHz – 894MHz                  FDD"
+  },
+  "B50": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1432.0,
+    1517.0
+   ],
+   "dl": [
+    1432.0,
+    1517.0
+   ],
+   "duplex": "TDD",
+   "line": "50       1432 MHz     -    1517 MHz       1432 MHz    -   1517 MHz      TDD13"
+  },
+  "B51": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1427.0,
+    1432.0
+   ],
+   "dl": [
+    1427.0,
+    1432.0
+   ],
+   "duplex": "TDD",
+   "line": "51       1427 MHz     -    1432 MHz       1427 MHz    -   1432 MHz      TDD13"
+  },
+  "B52": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    3300.0,
+    3400.0
+   ],
+   "dl": [
+    3300.0,
+    3400.0
+   ],
+   "duplex": "TDD",
+   "line": "52       3300 MHz     -    3400 MHz       3300 MHz    -   3400 MHz       TDD"
+  },
+  "B53": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    2483.5,
+    2495.0
+   ],
+   "dl": [
+    2483.5,
+    2495.0
+   ],
+   "duplex": "TDD",
+   "line": "53      2483.5 MHz    -    2495 MHz      2483.5 MHz   -   2495 MHz       TDD"
+  },
+  "B54": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1670.0,
+    1675.0
+   ],
+   "dl": [
+    1670.0,
+    1675.0
+   ],
+   "duplex": "TDD",
+   "line": "54       1670 MHz     -    1675 MHz       1670 MHz    -   1675 MHz       TDD"
+  },
+  "B6": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    830.0,
+    840.0
+   ],
+   "dl": [
+    875.0,
+    885.0
+   ],
+   "duplex": "FDD",
+   "line": "61         830 MHz    –    840 MHz         875 MHz    –   885 MHz        FDD"
+  },
+  "B65": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1920.0,
+    2010.0
+   ],
+   "dl": [
+    2110.0,
+    2200.0
+   ],
+   "duplex": "FDD",
+   "line": "65       1920 MHz     –    2010 MHz       2110 MHz    –   2200 MHz       FDD"
+  },
+  "B66": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1710.0,
+    1780.0
+   ],
+   "dl": [
+    2110.0,
+    2200.0
+   ],
+   "duplex": "FDD",
+   "line": "66       1710 MHz     –    1780 MHz       2110 MHz    –   2200 MHz      FDD4"
+  },
+  "B67": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": null,
+   "dl": [
+    738.0,
+    758.0
+   ],
+   "duplex": "FDD",
+   "line": "67                   N/A                   738 MHz    –   758 MHz       FDD2"
+  },
+  "B68": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    698.0,
+    728.0
+   ],
+   "dl": [
+    753.0,
+    783.0
+   ],
+   "duplex": "FDD",
+   "line": "68         698 MHz    –    728 MHz         753 MHz    –   783 MHz        FDD"
+  },
+  "B69": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": null,
+   "dl": [
+    2570.0,
+    2620.0
+   ],
+   "duplex": "FDD",
+   "line": "69                   N/A                  2570 MHz    –   2620 MHz      FDD2"
+  },
+  "B7": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    2500.0,
+    2570.0
+   ],
+   "dl": [
+    2620.0,
+    2690.0
+   ],
+   "duplex": "FDD",
+   "line": "7         2500 MHz    –    2570 MHz       2620 MHz    –   2690 MHz       FDD"
+  },
+  "B70": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1695.0,
+    1710.0
+   ],
+   "dl": [
+    1995.0,
+    2020.0
+   ],
+   "duplex": "FDD",
+   "line": "70       1695 MHz     –    1710 MHz       1995 MHz    –   2020 MHz      FDD10"
+  },
+  "B71": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    663.0,
+    698.0
+   ],
+   "dl": [
+    617.0,
+    652.0
+   ],
+   "duplex": "FDD",
+   "line": "71        663 MHz     –    698 MHz         617 MHz    –   652 MHz        FDD"
+  },
+  "B72": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    451.0,
+    456.0
+   ],
+   "dl": [
+    461.0,
+    466.0
+   ],
+   "duplex": "FDD",
+   "line": "72        451 MHz     –    456 MHz         461 MHz    –   466 MHz        FDD"
+  },
+  "B73": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    450.0,
+    455.0
+   ],
+   "dl": [
+    460.0,
+    465.0
+   ],
+   "duplex": "FDD",
+   "line": "73        450 MHz     –    455 MHz         460 MHz    –   465 MHz        FDD"
+  },
+  "B74": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1427.0,
+    1470.0
+   ],
+   "dl": [
+    1475.0,
+    1518.0
+   ],
+   "duplex": "FDD",
+   "line": "74       1427 MHz     –    1470 MHz       1475 MHz    –   1518 MHz       FDD"
+  },
+  "B75": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": null,
+   "dl": [
+    1432.0,
+    1517.0
+   ],
+   "duplex": "FDD",
+   "line": "75                        N/A                       1432 MHz – 1517 MHz             FDD2"
+  },
+  "B76": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": null,
+   "dl": [
+    1427.0,
+    1432.0
+   ],
+   "duplex": "FDD",
+   "line": "76                        N/A                       1427 MHz – 1432 MHz             FDD2"
+  },
+  "B8": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    880.0,
+    915.0
+   ],
+   "dl": [
+    925.0,
+    960.0
+   ],
+   "duplex": "FDD",
+   "line": "8          880 MHz    –    915 MHz         925 MHz    –   960 MHz        FDD"
+  },
+  "B85": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    698.0,
+    716.0
+   ],
+   "dl": [
+    728.0,
+    746.0
+   ],
+   "duplex": "FDD",
+   "line": "85           698 MHz       –    716 MHz              728 MHz – 746 MHz              FDD"
+  },
+  "B87": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    410.0,
+    415.0
+   ],
+   "dl": [
+    420.0,
+    425.0
+   ],
+   "duplex": "FDD",
+   "line": "87           410 MHz       –    415 MHz              420 MHz – 425 MHz              FDD"
+  },
+  "B88": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    412.0,
+    417.0
+   ],
+   "dl": [
+    422.0,
+    427.0
+   ],
+   "duplex": "FDD",
+   "line": "88           412 MHz       –    417 MHz              422 MHz – 427 MHz              FDD"
+  },
+  "B9": {
+   "spec": "36.101",
+   "table": "5.5-1",
+   "ul": [
+    1749.9,
+    1784.9
+   ],
+   "dl": [
+    1844.9,
+    1879.9
+   ],
+   "duplex": "FDD",
+   "line": "(wrapped row, typed from the printed table)"
+  },
+  "n1": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1920.0,
+    1980.0
+   ],
+   "dl": [
+    2110.0,
+    2170.0
+   ],
+   "duplex": "FDD",
+   "line": "n1                 1920 MHz – 1980 MHz                        2110 MHz – 2170 MHz                      FDD"
+  },
+  "n100": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    874.4,
+    880.0
+   ],
+   "dl": [
+    919.4,
+    925.0
+   ],
+   "duplex": "FDD",
+   "line": "n10021                  874.4 MHz – 880 MHz                         919.4 MHz – 925 MHz                    FDD"
+  },
+  "n101": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1900.0,
+    1910.0
+   ],
+   "dl": [
+    1900.0,
+    1910.0
+   ],
+   "duplex": "TDD",
+   "line": "n10121                  1900 MHz – 1910 MHz                        1900 MHz – 1910 MHz                     TDD"
+  },
+  "n102": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    5925.0,
+    6425.0
+   ],
+   "dl": [
+    5925.0,
+    6425.0
+   ],
+   "duplex": "TDD",
+   "line": "n10213,14                5925 MHz – 6425 MHz                        5925 MHz – 6425 MHz                     TDD"
+  },
+  "n104": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    6425.0,
+    7125.0
+   ],
+   "dl": [
+    6425.0,
+    7125.0
+   ],
+   "duplex": "TDD",
+   "line": "n10417                  6425 MHz – 7125 MHz                        6425 MHz – 7125 MHz                     TDD"
+  },
+  "n105": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    663.0,
+    703.0
+   ],
+   "dl": [
+    612.0,
+    652.0
+   ],
+   "duplex": "FDD",
+   "line": "n105                    663 MHz – 703 MHz                           612 MHz – 652 MHz                     FDD"
+  },
+  "n106": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    896.0,
+    901.0
+   ],
+   "dl": [
+    935.0,
+    940.0
+   ],
+   "duplex": "FDD",
+   "line": "n106                    896 MHz – 901 MHz                           935 MHz – 940 MHz                     FDD"
+  },
+  "n109": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    703.0,
+    733.0
+   ],
+   "dl": [
+    1432.0,
+    1517.0
+   ],
+   "duplex": "FDD",
+   "line": "n1099                   703 MHz – 733 MHz                         1432 MHz – 1517 MHz                     FDD"
+  },
+  "n110": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1390.0,
+    1395.0
+   ],
+   "dl": [
+    1432.0,
+    1435.0
+   ],
+   "duplex": "FDD",
+   "line": "n110                   1390 MHz – 1395 MHz                        1432 MHz – 1435 MHz                     FDD"
+  },
+  "n12": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    699.0,
+    716.0
+   ],
+   "dl": [
+    729.0,
+    746.0
+   ],
+   "duplex": "FDD",
+   "line": "n12                  699 MHz – 716 MHz                          729 MHz – 746 MHz                      FDD"
+  },
+  "n13": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    777.0,
+    787.0
+   ],
+   "dl": [
+    746.0,
+    756.0
+   ],
+   "duplex": "FDD",
+   "line": "n13                  777 MHz – 787 MHz                          746 MHz – 756 MHz                      FDD"
+  },
+  "n14": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    788.0,
+    798.0
+   ],
+   "dl": [
+    758.0,
+    768.0
+   ],
+   "duplex": "FDD",
+   "line": "n14                  788 MHz – 798 MHz                          758 MHz – 768 MHz                      FDD"
+  },
+  "n18": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    815.0,
+    830.0
+   ],
+   "dl": [
+    860.0,
+    875.0
+   ],
+   "duplex": "FDD",
+   "line": "n18                  815 MHz – 830 MHz                          860 MHz – 875 MHz                      FDD"
+  },
+  "n2": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1850.0,
+    1910.0
+   ],
+   "dl": [
+    1930.0,
+    1990.0
+   ],
+   "duplex": "FDD",
+   "line": "n2                 1850 MHz – 1910 MHz                        1930 MHz – 1990 MHz                      FDD"
+  },
+  "n20": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    832.0,
+    862.0
+   ],
+   "dl": [
+    791.0,
+    821.0
+   ],
+   "duplex": "FDD",
+   "line": "n20                  832 MHz – 862 MHz                          791 MHz – 821 MHz                      FDD"
+  },
+  "n24": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1626.5,
+    1660.5
+   ],
+   "dl": [
+    1525.0,
+    1559.0
+   ],
+   "duplex": "FDD",
+   "line": "n2416              1626.5 MHz – 1660.5 MHz                      1525 MHz – 1559 MHz                     FDD"
+  },
+  "n25": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1850.0,
+    1915.0
+   ],
+   "dl": [
+    1930.0,
+    1995.0
+   ],
+   "duplex": "FDD",
+   "line": "n25                 1850 MHz – 1915 MHz                       1930 MHz – 1995 MHz                      FDD"
+  },
+  "n250": {
+   "spec": "38.101-5",
+   "table": "5.2.2-1",
+   "ul": [
+    1668.0,
+    1675.0
+   ],
+   "dl": [
+    1518.0,
+    1559.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "n251": {
+   "spec": "38.101-5",
+   "table": "5.2.2-1",
+   "ul": [
+    1626.5,
+    1660.5
+   ],
+   "dl": [
+    1518.0,
+    1559.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "n252": {
+   "spec": "38.101-5",
+   "table": "5.2.2-1",
+   "ul": [
+    2000.0,
+    2020.0
+   ],
+   "dl": [
+    2180.0,
+    2200.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "n253": {
+   "spec": "38.101-5",
+   "table": "5.2.2-1",
+   "ul": [
+    1668.0,
+    1675.0
+   ],
+   "dl": [
+    1518.0,
+    1525.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "n254": {
+   "spec": "38.101-5",
+   "table": "5.2.2-1",
+   "ul": [
+    1610.0,
+    1626.5
+   ],
+   "dl": [
+    2483.5,
+    2500.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "n255": {
+   "spec": "38.101-5",
+   "table": "5.2.2-1",
+   "ul": [
+    1626.5,
+    1660.5
+   ],
+   "dl": [
+    1525.0,
+    1559.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "n256": {
+   "spec": "38.101-5",
+   "table": "5.2.2-1",
+   "ul": [
+    1980.0,
+    2010.0
+   ],
+   "dl": [
+    2170.0,
+    2200.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "n257": {
+   "spec": "38.101-2",
+   "table": "5.2-1",
+   "ul": [
+    26500.0,
+    29500.0
+   ],
+   "dl": [
+    26500.0,
+    29500.0
+   ],
+   "duplex": "TDD",
+   "line": "n257         26500 MHz – 29500 MHz            26500 MHz – 29500 MHz                  TDD"
+  },
+  "n258": {
+   "spec": "38.101-2",
+   "table": "5.2-1",
+   "ul": [
+    24250.0,
+    27500.0
+   ],
+   "dl": [
+    24250.0,
+    27500.0
+   ],
+   "duplex": "TDD",
+   "line": "n258         24250 MHz – 27500 MHz            24250 MHz – 27500 MHz                  TDD"
+  },
+  "n259": {
+   "spec": "38.101-2",
+   "table": "5.2-1",
+   "ul": [
+    39500.0,
+    43500.0
+   ],
+   "dl": [
+    39500.0,
+    43500.0
+   ],
+   "duplex": "TDD",
+   "line": "n259         39500 MHz – 43500 MHz            39500 MHz – 43500 MHz                  TDD"
+  },
+  "n26": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    814.0,
+    849.0
+   ],
+   "dl": [
+    859.0,
+    894.0
+   ],
+   "duplex": "FDD",
+   "line": "n26                  814 MHz – 849 MHz                          859 MHz – 894 MHz                      FDD"
+  },
+  "n260": {
+   "spec": "38.101-2",
+   "table": "5.2-1",
+   "ul": [
+    37000.0,
+    40000.0
+   ],
+   "dl": [
+    37000.0,
+    40000.0
+   ],
+   "duplex": "TDD",
+   "line": "n260         37000 MHz – 40000 MHz            37000 MHz – 40000 MHz                  TDD"
+  },
+  "n261": {
+   "spec": "38.101-2",
+   "table": "5.2-1",
+   "ul": [
+    27500.0,
+    28350.0
+   ],
+   "dl": [
+    27500.0,
+    28350.0
+   ],
+   "duplex": "TDD",
+   "line": "n261         27500 MHz – 28350 MHz            27500 MHz – 28350 MHz                  TDD"
+  },
+  "n262": {
+   "spec": "38.101-2",
+   "table": "5.2-1",
+   "ul": [
+    47200.0,
+    48200.0
+   ],
+   "dl": [
+    47200.0,
+    48200.0
+   ],
+   "duplex": "TDD",
+   "line": "n262         47200 MHz – 48200 MHz            47200 MHz – 48200 MHz                  TDD"
+  },
+  "n263": {
+   "spec": "38.101-2",
+   "table": "5.2-1",
+   "ul": [
+    57000.0,
+    71000.0
+   ],
+   "dl": [
+    57000.0,
+    71000.0
+   ],
+   "duplex": "TDD",
+   "line": "n263         57000 MHz – 71000 MHz            57000 MHz – 71000 MHz                  TDD1"
+  },
+  "n28": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    703.0,
+    748.0
+   ],
+   "dl": [
+    758.0,
+    803.0
+   ],
+   "duplex": "FDD",
+   "line": "n28                  703 MHz – 748 MHz                          758 MHz – 803 MHz                      FDD"
+  },
+  "n29": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": null,
+   "dl": [
+    717.0,
+    728.0
+   ],
+   "duplex": "SDL",
+   "line": "n2919                         N/A                                717 MHz – 728 MHz                      SDL"
+  },
+  "n3": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1710.0,
+    1785.0
+   ],
+   "dl": [
+    1805.0,
+    1880.0
+   ],
+   "duplex": "FDD",
+   "line": "n3                 1710 MHz – 1785 MHz                        1805 MHz – 1880 MHz                      FDD"
+  },
+  "n30": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    2305.0,
+    2315.0
+   ],
+   "dl": [
+    2350.0,
+    2360.0
+   ],
+   "duplex": "FDD",
+   "line": "n303                 2305 MHz – 2315 MHz                       2350 MHz – 2360 MHz                      FDD"
+  },
+  "n31": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    452.5,
+    457.5
+   ],
+   "dl": [
+    462.5,
+    467.5
+   ],
+   "duplex": "FDD",
+   "line": "n31                452.5 MHz – 457.5 MHz                      462.5 MHz – 467.5 MHz                    FDD"
+  },
+  "n34": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    2010.0,
+    2025.0
+   ],
+   "dl": [
+    2010.0,
+    2025.0
+   ],
+   "duplex": "TDD",
+   "line": "n34                 2010 MHz – 2025 MHz                       2010 MHz – 2025 MHz                      TDD"
+  },
+  "n38": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    2570.0,
+    2620.0
+   ],
+   "dl": [
+    2570.0,
+    2620.0
+   ],
+   "duplex": "TDD",
+   "line": "n3810               2570 MHz – 2620 MHz                        2570 MHz – 2620 MHz                      TDD"
+  },
+  "n39": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1880.0,
+    1920.0
+   ],
+   "dl": [
+    1880.0,
+    1920.0
+   ],
+   "duplex": "TDD",
+   "line": "n39                 1880 MHz – 1920 MHz                        1880 MHz – 1920 MHz                     TDD"
+  },
+  "n40": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    2300.0,
+    2400.0
+   ],
+   "dl": [
+    2300.0,
+    2400.0
+   ],
+   "duplex": "TDD",
+   "line": "n40                 2300 MHz – 2400 MHz                        2300 MHz – 2400 MHz                     TDD"
+  },
+  "n41": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    2496.0,
+    2690.0
+   ],
+   "dl": [
+    2496.0,
+    2690.0
+   ],
+   "duplex": "TDD",
+   "line": "n41                 2496 MHz – 2690 MHz                        2496 MHz – 2690 MHz                     TDD"
+  },
+  "n46": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    5150.0,
+    5925.0
+   ],
+   "dl": [
+    5150.0,
+    5925.0
+   ],
+   "duplex": "TDD",
+   "line": "n4613               5150 MHz – 5925 MHz                        5150 MHz – 5925 MHz                      TDD"
+  },
+  "n47": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    5855.0,
+    5925.0
+   ],
+   "dl": [
+    5855.0,
+    5925.0
+   ],
+   "duplex": "TDD",
+   "line": "n4711               5855 MHz – 5925 MHz                        5855 MHz – 5925 MHz                      TDD"
+  },
+  "n48": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    3550.0,
+    3700.0
+   ],
+   "dl": [
+    3550.0,
+    3700.0
+   ],
+   "duplex": "TDD",
+   "line": "n48                 3550 MHz – 3700 MHz                        3550 MHz – 3700 MHz                     TDD"
+  },
+  "n5": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    824.0,
+    849.0
+   ],
+   "dl": [
+    869.0,
+    894.0
+   ],
+   "duplex": "FDD",
+   "line": "n5                   824 MHz – 849 MHz                          869 MHz – 894 MHz                      FDD"
+  },
+  "n50": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1432.0,
+    1517.0
+   ],
+   "dl": [
+    1432.0,
+    1517.0
+   ],
+   "duplex": "TDD",
+   "line": "n501                 1432 MHz – 1517 MHz                        1432 MHz – 1517 MHz                     TDD"
+  },
+  "n51": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1427.0,
+    1432.0
+   ],
+   "dl": [
+    1427.0,
+    1432.0
+   ],
+   "duplex": "TDD",
+   "line": "n51                   1427 MHz – 1432 MHz                        1427 MHz – 1432 MHz                     TDD"
+  },
+  "n510": {
+   "spec": "38.101-5",
+   "table": "5.2.3-1",
+   "ul": [
+    27500.0,
+    28350.0
+   ],
+   "dl": [
+    17300.0,
+    20200.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "n511": {
+   "spec": "38.101-5",
+   "table": "5.2.3-1",
+   "ul": [
+    28350.0,
+    30000.0
+   ],
+   "dl": [
+    17300.0,
+    20200.0
+   ],
+   "duplex": "FDD",
+   "line": "(typed from the printed table)"
+  },
+  "n53": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    2483.5,
+    2495.0
+   ],
+   "dl": [
+    2483.5,
+    2495.0
+   ],
+   "duplex": "TDD",
+   "line": "n53                  2483.5 MHz – 2495 MHz                      2483.5 MHz – 2495 MHz                    TDD"
+  },
+  "n54": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1670.0,
+    1675.0
+   ],
+   "dl": [
+    1670.0,
+    1675.0
+   ],
+   "duplex": "TDD",
+   "line": "n54                   1670 MHz – 1675 MHz                        1670 MHz – 1675 MHz                     TDD"
+  },
+  "n65": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1920.0,
+    2010.0
+   ],
+   "dl": [
+    2110.0,
+    2200.0
+   ],
+   "duplex": "FDD",
+   "line": "n654                   1920 MHz – 2010 MHz                        2110 MHz – 2200 MHz                     FDD"
+  },
+  "n66": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1710.0,
+    1780.0
+   ],
+   "dl": [
+    2110.0,
+    2200.0
+   ],
+   "duplex": "FDD",
+   "line": "n666,7                 1710 MHz – 1780 MHz                        2110 MHz – 2200 MHz                     FDD"
+  },
+  "n67": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": null,
+   "dl": [
+    738.0,
+    758.0
+   ],
+   "duplex": "SDL",
+   "line": "n6719                           N/A                                 738 MHz – 758 MHz                     SDL"
+  },
+  "n68": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    698.0,
+    728.0
+   ],
+   "dl": [
+    753.0,
+    783.0
+   ],
+   "duplex": "FDD",
+   "line": "n68                    698 MHz – 728 MHz                           753 MHz – 783 MHz                     FDD"
+  },
+  "n7": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    2500.0,
+    2570.0
+   ],
+   "dl": [
+    2620.0,
+    2690.0
+   ],
+   "duplex": "FDD",
+   "line": "n7                 2500 MHz – 2570 MHz                        2620 MHz – 2690 MHz                      FDD"
+  },
+  "n70": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1695.0,
+    1710.0
+   ],
+   "dl": [
+    1995.0,
+    2020.0
+   ],
+   "duplex": "FDD",
+   "line": "n70                   1695 MHz – 1710 MHz                        1995 MHz – 2020 MHz                     FDD"
+  },
+  "n71": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    663.0,
+    698.0
+   ],
+   "dl": [
+    617.0,
+    652.0
+   ],
+   "duplex": "FDD",
+   "line": "n71                    663 MHz – 698 MHz                           617 MHz – 652 MHz                     FDD"
+  },
+  "n72": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    451.0,
+    456.0
+   ],
+   "dl": [
+    461.0,
+    466.0
+   ],
+   "duplex": "FDD",
+   "line": "n72                    451 MHz – 456 MHz                           461 MHz – 466 MHz                     FDD"
+  },
+  "n74": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1427.0,
+    1470.0
+   ],
+   "dl": [
+    1475.0,
+    1518.0
+   ],
+   "duplex": "FDD",
+   "line": "n74                   1427 MHz – 1470 MHz                        1475 MHz – 1518 MHz                     FDD"
+  },
+  "n75": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": null,
+   "dl": [
+    1432.0,
+    1517.0
+   ],
+   "duplex": "SDL",
+   "line": "n752,19                          N/A                               1432 MHz – 1517 MHz                     SDL"
+  },
+  "n76": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": null,
+   "dl": [
+    1427.0,
+    1432.0
+   ],
+   "duplex": "SDL",
+   "line": "n7619                           N/A                               1427 MHz – 1432 MHz                     SDL"
+  },
+  "n77": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    3300.0,
+    4200.0
+   ],
+   "dl": [
+    3300.0,
+    4200.0
+   ],
+   "duplex": "TDD",
+   "line": "n7712                  3300 MHz – 4200 MHz                        3300 MHz – 4200 MHz                     TDD"
+  },
+  "n78": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    3300.0,
+    3800.0
+   ],
+   "dl": [
+    3300.0,
+    3800.0
+   ],
+   "duplex": "TDD",
+   "line": "n78                   3300 MHz – 3800 MHz                        3300 MHz – 3800 MHz                     TDD"
+  },
+  "n79": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    4400.0,
+    5000.0
+   ],
+   "dl": [
+    4400.0,
+    5000.0
+   ],
+   "duplex": "TDD",
+   "line": "n7917                  4400 MHz – 5000 MHz                        4400 MHz – 5000 MHz                     TDD"
+  },
+  "n8": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    880.0,
+    915.0
+   ],
+   "dl": [
+    925.0,
+    960.0
+   ],
+   "duplex": "FDD",
+   "line": "n8                   880 MHz – 915 MHz                          925 MHz – 960 MHz                      FDD"
+  },
+  "n80": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1710.0,
+    1785.0
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n80                   1710 MHz – 1785 MHz                                  N/A                           SUL"
+  },
+  "n81": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    880.0,
+    915.0
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n81                    880 MHz – 915 MHz                                   N/A                           SUL"
+  },
+  "n82": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    832.0,
+    862.0
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n82                    832 MHz – 862 MHz                                   N/A                           SUL"
+  },
+  "n83": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    703.0,
+    748.0
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n83                    703 MHz – 748 MHz                                   N/A                           SUL"
+  },
+  "n84": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1920.0,
+    1980.0
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n84                   1920 MHz – 1980 MHz                                  N/A                           SUL"
+  },
+  "n85": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    698.0,
+    716.0
+   ],
+   "dl": [
+    728.0,
+    746.0
+   ],
+   "duplex": "FDD",
+   "line": "n85                    698 MHz – 716 MHz                           728 MHz – 746 MHz                     FDD"
+  },
+  "n86": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1710.0,
+    1780.0
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n86                   1710 MHz – 1780 MHz                                  N/A                           SUL"
+  },
+  "n87": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    410.0,
+    415.0
+   ],
+   "dl": [
+    420.0,
+    425.0
+   ],
+   "duplex": "FDD",
+   "line": "n87                    410 MHz – 415 MHz                           420 MHz – 425 MHz                     FDD"
+  },
+  "n88": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    412.0,
+    417.0
+   ],
+   "dl": [
+    422.0,
+    427.0
+   ],
+   "duplex": "FDD",
+   "line": "n88                    412 MHz – 417 MHz                           422 MHz – 427 MHz                     FDD"
+  },
+  "n89": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    824.0,
+    849.0
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n89                    824 MHz – 849 MHz                                   N/A                           SUL"
+  },
+  "n90": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    2496.0,
+    2690.0
+   ],
+   "dl": [
+    2496.0,
+    2690.0
+   ],
+   "duplex": "TDD",
+   "line": "n905                   2496 MHz – 2690 MHz                        2496 MHz – 2690 MHz                     TDD"
+  },
+  "n91": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    832.0,
+    862.0
+   ],
+   "dl": [
+    1427.0,
+    1432.0
+   ],
+   "duplex": "FDD",
+   "line": "n919                    832 MHz – 862 MHz                         1427 MHz – 1432 MHz                     FDD"
+  },
+  "n92": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    832.0,
+    862.0
+   ],
+   "dl": [
+    1432.0,
+    1517.0
+   ],
+   "duplex": "FDD",
+   "line": "n929                    832 MHz – 862 MHz                         1432 MHz – 1517 MHz                     FDD"
+  },
+  "n93": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    880.0,
+    915.0
+   ],
+   "dl": [
+    1427.0,
+    1432.0
+   ],
+   "duplex": "FDD",
+   "line": "n939                    880 MHz – 915 MHz                         1427 MHz – 1432 MHz                     FDD"
+  },
+  "n94": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    880.0,
+    915.0
+   ],
+   "dl": [
+    1432.0,
+    1517.0
+   ],
+   "duplex": "FDD",
+   "line": "n949                    880 MHz – 915 MHz                         1432 MHz – 1517 MHz                     FDD"
+  },
+  "n95": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    2010.0,
+    2025.0
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n958                   2010 MHz – 2025 MHz                                  N/A                           SUL"
+  },
+  "n96": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    5925.0,
+    7125.0
+   ],
+   "dl": [
+    5925.0,
+    7125.0
+   ],
+   "duplex": "TDD",
+   "line": "n9613,14                5925 MHz – 7125 MHz                        5925 MHz – 7125 MHz                     TDD"
+  },
+  "n97": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    2300.0,
+    2400.0
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n9715                  2300 MHz – 2400 MHz                                  N/A                           SUL"
+  },
+  "n98": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1880.0,
+    1920.0
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n9815                  1880 MHz – 1920 MHz                                  N/A                           SUL"
+  },
+  "n99": {
+   "spec": "38.101-1",
+   "table": "5.2-1",
+   "ul": [
+    1626.5,
+    1660.5
+   ],
+   "dl": null,
+   "duplex": "SUL",
+   "line": "n9922                1626.5 MHz – 1660.5 MHz                                N/A                           SUL"
+  }
+ },
+ "earfcn_lte": {
+  "B1": {
+   "fdl_low_mhz": 2110.0,
+   "noffs_dl": 0,
+   "n_dl_low": 0,
+   "n_dl_high": 599
+  },
+  "B2": {
+   "fdl_low_mhz": 1930.0,
+   "noffs_dl": 600,
+   "n_dl_low": 600,
+   "n_dl_high": 1199
+  },
+  "B3": {
+   "fdl_low_mhz": 1805.0,
+   "noffs_dl": 1200,
+   "n_dl_low": 1200,
+   "n_dl_high": 1949
+  },
+  "B4": {
+   "fdl_low_mhz": 2110.0,
+   "noffs_dl": 1950,
+   "n_dl_low": 1950,
+   "n_dl_high": 2399
+  },
+  "B5": {
+   "fdl_low_mhz": 869.0,
+   "noffs_dl": 2400,
+   "n_dl_low": 2400,
+   "n_dl_high": 2649
+  },
+  "B6": {
+   "fdl_low_mhz": 875.0,
+   "noffs_dl": 2650,
+   "n_dl_low": 2650,
+   "n_dl_high": 2749
+  },
+  "B7": {
+   "fdl_low_mhz": 2620.0,
+   "noffs_dl": 2750,
+   "n_dl_low": 2750,
+   "n_dl_high": 3449
+  },
+  "B8": {
+   "fdl_low_mhz": 925.0,
+   "noffs_dl": 3450,
+   "n_dl_low": 3450,
+   "n_dl_high": 3799
+  },
+  "B9": {
+   "fdl_low_mhz": 1844.9,
+   "noffs_dl": 3800,
+   "n_dl_low": 3800,
+   "n_dl_high": 4149
+  },
+  "B10": {
+   "fdl_low_mhz": 2110.0,
+   "noffs_dl": 4150,
+   "n_dl_low": 4150,
+   "n_dl_high": 4749
+  },
+  "B11": {
+   "fdl_low_mhz": 1475.9,
+   "noffs_dl": 4750,
+   "n_dl_low": 4750,
+   "n_dl_high": 4949
+  },
+  "B12": {
+   "fdl_low_mhz": 729.0,
+   "noffs_dl": 5010,
+   "n_dl_low": 5010,
+   "n_dl_high": 5179
+  },
+  "B13": {
+   "fdl_low_mhz": 746.0,
+   "noffs_dl": 5180,
+   "n_dl_low": 5180,
+   "n_dl_high": 5279
+  },
+  "B14": {
+   "fdl_low_mhz": 758.0,
+   "noffs_dl": 5280,
+   "n_dl_low": 5280,
+   "n_dl_high": 5379
+  },
+  "B17": {
+   "fdl_low_mhz": 734.0,
+   "noffs_dl": 5730,
+   "n_dl_low": 5730,
+   "n_dl_high": 5849
+  },
+  "B18": {
+   "fdl_low_mhz": 860.0,
+   "noffs_dl": 5850,
+   "n_dl_low": 5850,
+   "n_dl_high": 5999
+  },
+  "B19": {
+   "fdl_low_mhz": 875.0,
+   "noffs_dl": 6000,
+   "n_dl_low": 6000,
+   "n_dl_high": 6149
+  },
+  "B20": {
+   "fdl_low_mhz": 791.0,
+   "noffs_dl": 6150,
+   "n_dl_low": 6150,
+   "n_dl_high": 6449
+  },
+  "B21": {
+   "fdl_low_mhz": 1495.9,
+   "noffs_dl": 6450,
+   "n_dl_low": 6450,
+   "n_dl_high": 6599
+  },
+  "B22": {
+   "fdl_low_mhz": 3510.0,
+   "noffs_dl": 6600,
+   "n_dl_low": 6600,
+   "n_dl_high": 7399
+  },
+  "B23": {
+   "fdl_low_mhz": 2180.0,
+   "noffs_dl": 7500,
+   "n_dl_low": 7500,
+   "n_dl_high": 7699
+  },
+  "B24": {
+   "fdl_low_mhz": 1525.0,
+   "noffs_dl": 7700,
+   "n_dl_low": 7700,
+   "n_dl_high": 8039
+  },
+  "B25": {
+   "fdl_low_mhz": 1930.0,
+   "noffs_dl": 8040,
+   "n_dl_low": 8040,
+   "n_dl_high": 8689
+  },
+  "B26": {
+   "fdl_low_mhz": 859.0,
+   "noffs_dl": 8690,
+   "n_dl_low": 8690,
+   "n_dl_high": 9039
+  },
+  "B27": {
+   "fdl_low_mhz": 852.0,
+   "noffs_dl": 9040,
+   "n_dl_low": 9040,
+   "n_dl_high": 9209
+  },
+  "B28": {
+   "fdl_low_mhz": 758.0,
+   "noffs_dl": 9210,
+   "n_dl_low": 9210,
+   "n_dl_high": 9659
+  },
+  "B29": {
+   "fdl_low_mhz": 717.0,
+   "noffs_dl": 9660,
+   "n_dl_low": 9660,
+   "n_dl_high": 9769
+  },
+  "B30": {
+   "fdl_low_mhz": 2350.0,
+   "noffs_dl": 9770,
+   "n_dl_low": 9770,
+   "n_dl_high": 9869
+  },
+  "B31": {
+   "fdl_low_mhz": 462.5,
+   "noffs_dl": 9870,
+   "n_dl_low": 9870,
+   "n_dl_high": 9919
+  },
+  "B32": {
+   "fdl_low_mhz": 1452.0,
+   "noffs_dl": 9920,
+   "n_dl_low": 9920,
+   "n_dl_high": 10359
+  },
+  "B33": {
+   "fdl_low_mhz": 1900.0,
+   "noffs_dl": 36000,
+   "n_dl_low": 36000,
+   "n_dl_high": 36199
+  },
+  "B34": {
+   "fdl_low_mhz": 2010.0,
+   "noffs_dl": 36200,
+   "n_dl_low": 36200,
+   "n_dl_high": 36349
+  },
+  "B35": {
+   "fdl_low_mhz": 1850.0,
+   "noffs_dl": 36350,
+   "n_dl_low": 36350,
+   "n_dl_high": 36949
+  },
+  "B36": {
+   "fdl_low_mhz": 1930.0,
+   "noffs_dl": 36950,
+   "n_dl_low": 36950,
+   "n_dl_high": 37549
+  },
+  "B37": {
+   "fdl_low_mhz": 1910.0,
+   "noffs_dl": 37550,
+   "n_dl_low": 37550,
+   "n_dl_high": 37749
+  },
+  "B38": {
+   "fdl_low_mhz": 2570.0,
+   "noffs_dl": 37750,
+   "n_dl_low": 37750,
+   "n_dl_high": 38249
+  },
+  "B39": {
+   "fdl_low_mhz": 1880.0,
+   "noffs_dl": 38250,
+   "n_dl_low": 38250,
+   "n_dl_high": 38649
+  },
+  "B40": {
+   "fdl_low_mhz": 2300.0,
+   "noffs_dl": 38650,
+   "n_dl_low": 38650,
+   "n_dl_high": 39649
+  },
+  "B41": {
+   "fdl_low_mhz": 2496.0,
+   "noffs_dl": 39650,
+   "n_dl_low": 39650,
+   "n_dl_high": 41589
+  },
+  "B42": {
+   "fdl_low_mhz": 3400.0,
+   "noffs_dl": 41590,
+   "n_dl_low": 41590,
+   "n_dl_high": 43589
+  },
+  "B43": {
+   "fdl_low_mhz": 3600.0,
+   "noffs_dl": 43590,
+   "n_dl_low": 43590,
+   "n_dl_high": 45589
+  },
+  "B44": {
+   "fdl_low_mhz": 703.0,
+   "noffs_dl": 45590,
+   "n_dl_low": 45590,
+   "n_dl_high": 46589
+  },
+  "B45": {
+   "fdl_low_mhz": 1447.0,
+   "noffs_dl": 46590,
+   "n_dl_low": 46590,
+   "n_dl_high": 46789
+  },
+  "B46": {
+   "fdl_low_mhz": 5150.0,
+   "noffs_dl": 46790,
+   "n_dl_low": 46790,
+   "n_dl_high": 54539
+  },
+  "B47": {
+   "fdl_low_mhz": 5855.0,
+   "noffs_dl": 54540,
+   "n_dl_low": 54540,
+   "n_dl_high": 55239
+  },
+  "B48": {
+   "fdl_low_mhz": 3550.0,
+   "noffs_dl": 55240,
+   "n_dl_low": 55240,
+   "n_dl_high": 56739
+  },
+  "B49": {
+   "fdl_low_mhz": 3550.0,
+   "noffs_dl": 56740,
+   "n_dl_low": 56740,
+   "n_dl_high": 58239
+  },
+  "B50": {
+   "fdl_low_mhz": 1432.0,
+   "noffs_dl": 58240,
+   "n_dl_low": 58240,
+   "n_dl_high": 59089
+  },
+  "B51": {
+   "fdl_low_mhz": 1427.0,
+   "noffs_dl": 59090,
+   "n_dl_low": 59090,
+   "n_dl_high": 59139
+  },
+  "B52": {
+   "fdl_low_mhz": 3300.0,
+   "noffs_dl": 59140,
+   "n_dl_low": 59140,
+   "n_dl_high": 60139
+  },
+  "B53": {
+   "fdl_low_mhz": 2483.5,
+   "noffs_dl": 60140,
+   "n_dl_low": 60140,
+   "n_dl_high": 60254
+  },
+  "B54": {
+   "fdl_low_mhz": 1670.0,
+   "noffs_dl": 60255,
+   "n_dl_low": 60255,
+   "n_dl_high": 60304
+  },
+  "B65": {
+   "fdl_low_mhz": 2110.0,
+   "noffs_dl": 65536,
+   "n_dl_low": 65536,
+   "n_dl_high": 66435
+  },
+  "B66": {
+   "fdl_low_mhz": 2110.0,
+   "noffs_dl": 66436,
+   "n_dl_low": 66436,
+   "n_dl_high": 67335
+  },
+  "B67": {
+   "fdl_low_mhz": 738.0,
+   "noffs_dl": 67336,
+   "n_dl_low": 67336,
+   "n_dl_high": 67535
+  },
+  "B68": {
+   "fdl_low_mhz": 753.0,
+   "noffs_dl": 67536,
+   "n_dl_low": 67536,
+   "n_dl_high": 67835
+  },
+  "B69": {
+   "fdl_low_mhz": 2570.0,
+   "noffs_dl": 67836,
+   "n_dl_low": 67836,
+   "n_dl_high": 68335
+  },
+  "B70": {
+   "fdl_low_mhz": 1995.0,
+   "noffs_dl": 68336,
+   "n_dl_low": 68336,
+   "n_dl_high": 68585
+  },
+  "B71": {
+   "fdl_low_mhz": 617.0,
+   "noffs_dl": 68586,
+   "n_dl_low": 68586,
+   "n_dl_high": 68935
+  },
+  "B72": {
+   "fdl_low_mhz": 461.0,
+   "noffs_dl": 68936,
+   "n_dl_low": 68936,
+   "n_dl_high": 68985
+  },
+  "B73": {
+   "fdl_low_mhz": 460.0,
+   "noffs_dl": 68986,
+   "n_dl_low": 68986,
+   "n_dl_high": 69035
+  },
+  "B74": {
+   "fdl_low_mhz": 1475.0,
+   "noffs_dl": 69036,
+   "n_dl_low": 69036,
+   "n_dl_high": 69465
+  },
+  "B75": {
+   "fdl_low_mhz": 1432.0,
+   "noffs_dl": 69466,
+   "n_dl_low": 69466,
+   "n_dl_high": 70315
+  },
+  "B76": {
+   "fdl_low_mhz": 1427.0,
+   "noffs_dl": 70316,
+   "n_dl_low": 70316,
+   "n_dl_high": 70365
+  },
+  "B85": {
+   "fdl_low_mhz": 728.0,
+   "noffs_dl": 70366,
+   "n_dl_low": 70366,
+   "n_dl_high": 70545
+  },
+  "B87": {
+   "fdl_low_mhz": 420.0,
+   "noffs_dl": 70546,
+   "n_dl_low": 70546,
+   "n_dl_high": 70595
+  },
+  "B88": {
+   "fdl_low_mhz": 422.0,
+   "noffs_dl": 70596,
+   "n_dl_low": 70596,
+   "n_dl_high": 70645
+  },
+  "B103": {
+   "fdl_low_mhz": 757.0,
+   "noffs_dl": 70646,
+   "n_dl_low": 70646,
+   "n_dl_high": 70655
+  },
+  "B106": {
+   "fdl_low_mhz": 935.0,
+   "noffs_dl": 70656,
+   "n_dl_low": 70656,
+   "n_dl_high": 70705
+  },
+  "B111": {
+   "fdl_low_mhz": 1820.0,
+   "noffs_dl": 73386,
+   "n_dl_low": 73386,
+   "n_dl_high": 73485
+  }
+ },
+ "frequency_ranges": {
+  "FR1": [
+   410.0,
+   7125.0
+  ],
+  "FR2-1": [
+   24250.0,
+   52600.0
+  ],
+  "FR2-2": [
+   52600.0,
+   71000.0
+  ]
+ },
+ "identity_facts": {
+  "lte_pci_count": {
+   "spec": "36.211",
+   "clause": "6.11",
+   "value": 504,
+   "proof": "There are 504 unique physical-layer cell identities"
+  },
+  "nr_pci_count": {
+   "spec": "38.211",
+   "clause": "7.4.2.1",
+   "value": 1008,
+   "proof": "There are 1008 unique physical-layer cell identities"
+  },
+  "eci_bits": {
+   "spec": "23.003",
+   "clause": "19.6",
+   "value": 28,
+   "proof": "The ECI shall be of fixed length of 28 bits"
+  },
+  "nci_bits": {
+   "spec": "23.003",
+   "clause": "19.6A",
+   "value": 36,
+   "proof": "The NCI shall be of fixed length of 36 bits"
+  },
+  "macro_enb_id_bits": {
+   "spec": "36.413",
+   "clause": "9.2.1.37",
+   "value": 20,
+   "proof": "Equal to the 20 leftmost bits of"
+  },
+  "home_enb_id_bits": {
+   "spec": "36.413",
+   "clause": "9.2.1.37",
+   "value": 28,
+   "proof": "Home eNB ID"
+  },
+  "short_macro_enb_id_bits": {
+   "spec": "36.413",
+   "clause": "9.2.1.37",
+   "value": 18,
+   "proof": "Equal to the 18 leftmost bits of"
+  },
+  "long_macro_enb_id_bits": {
+   "spec": "36.413",
+   "clause": "9.2.1.37",
+   "value": 21,
+   "proof": "Equal to the 21 leftmost bits of"
+  },
+  "gnb_id_bits_low_high": {
+   "spec": "38.413",
+   "clause": "9.3.1.6",
+   "value": [
+    22,
+    32
+   ],
+   "proof": "(SIZE(22..32))"
+  }
+ },
+ "notes": {
+  "n77": "TS 38.101-1 Table 5.2-1 note 12: in the USA this band is restricted to 3450-3550 MHz and 3700-3980 MHz (Canada: 3450-3650 and 3650-3980 MHz).",
+  "B29": "TS 36.101 Table 5.5-1 note 2: restricted to E-UTRA operation when carrier aggregation is configured (it is a downlink-only band; the table prints 'FDD', 'SDL' is the common name).",
+  "B66": "TS 36.101 Table 5.5-1 note 4: the range 2180-2200 MHz of the downlink band is restricted to operation when carrier aggregation is configured.",
+  "B70": "TS 36.101 Table 5.6.1-1 note 4: the 20 MHz channel is restricted to operation when carrier aggregation is configured. TS 36.101 Table 5.5-1 note 10: parts of the downlink band are restricted to carrier aggregation.",
+  "B46": "TS 36.101 Table 5.5-1 note 8: an unlicensed band, restricted to licensed-assisted operation (Frame Structure Type 3).",
+  "B49": "TS 36.101 Table 5.5-1 note 16: restricted to licensed-assisted operation (Frame Structure Type 3).",
+  "B103": "TS 36.101 Table 5.6.1-1 note 7: this band is for standalone NB-IoT operation only; none of the standard E-UTRA channel bandwidths applies.",
+  "B23": "TS 36.101 Table 5.5-1 note 1: 'Band 6, 23 is not applicable'."
+ }
+}

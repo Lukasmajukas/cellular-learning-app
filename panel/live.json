@@ -1,15 +1,15 @@
 {
-  "asOf": "2026-12-01",
+  "asOf": "2026-12-05",
   "robot": {
     "on": true,
     "next": "at about half past every hour. The redesign part is PAUSED at your request (Nov 10); the robot's other jobs carry on",
-    "last": "T79 on Dec 1 (checking the review timing against the real library, in a robot run); T78, T77, T75 and T76 were finished earlier the same day"
+    "last": "T07 on Dec 5 (every band number checked against the official 3GPP documents, in a robot run); T79, T78, T77, T75 and T76 were finished on Dec 1"
   },
   "light": "green",
-  "working": "T79 is done: the app's review-timing formula was a hand-made copy, so a new test now gives the same answers to it and to the real library (ts-fsrs). They didn't match (new questions came back too late: 23 days instead of 4), so the copy was fixed; 540 made-up cases and five whole runs now match. (T78, the Test out per unit, was finished earlier the same day.)",
+  "working": "T07 is done: etsi.org answers now, so the robot read the official 3GPP rule books and compared all 83 bands with our file. Every band matches; nothing was wrong. New checked facts: mmWave's two halves (FR2-1, FR2-2), the US limit on n77, channel numbers for nine more US bands and the 5G PCI range. A check program now repeats the comparison. Next for the robot: T82 (put these facts into lessons).",
   "limit": {
     "state": "fine",
-    "resets": "on Dec 1 the limit shows as allowed and no paid extra usage is being used"
+    "resets": "on Dec 5 the limit shows as allowed and no paid extra usage is being used"
   },
-  "last": "T79 on Dec 1 (the review timing checked against the real library and fixed, in a robot run); T78, T77, T75 and T76 were finished earlier the same day"
+  "last": "T07 on Dec 5 (every band number checked against the official 3GPP documents, in a robot run); T79, T78, T77, T75 and T76 were finished on Dec 1"
 }

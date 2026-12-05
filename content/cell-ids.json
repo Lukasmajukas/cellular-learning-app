@@ -25,8 +25,8 @@
    "grade": "P",
    "text": "An LTE cell number (the ECI) is 28 bits: 20 bits are the tower (eNB) number and 8 bits are the cell number. So ECI = eNB x 256 + cell, and eNB = ECI divided by 256 (rounded down).",
    "status": "CURRENT",
-   "as_of": "2026-11-02",
-   "source": "docs/research/notes/vendors_and_cells.md question 5: US Patent 8346280 (20-bit eNB ID, 8-bit cell), HowardForums 'LTE sectors' (ECI = eNB x 256 + sector); pages not opened here",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 23.003 V19.8.0 (2026-10, ETSI copy, https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/19.08.00_60/ts_123003v190800p.pdf), clause 19.6 (the ECI is 28 bits); 3GPP TS 36.413 V19.2.0 (2026-07, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136400_136499/136413/19.02.00_60/ts_136413v190200p.pdf), clause 9.2.1.37 (a macro eNB ID is the 20 leftmost bits of the ECI, so the cell part is 8 bits); checked 2026-12-05 (T07). The standard also defines 18-bit, 21-bit and 28-bit eNB IDs, and says each operator codes its own ECI; earlier research: docs/research/notes/vendors_and_cells.md question 5",
    "values": {
     "eci_bits": 28,
     "enb_bits": 20,
@@ -40,8 +40,8 @@
    "grade": "P",
    "text": "An LTE PCI (physical cell ID) is a number from 0 to 503. Cells reuse PCIs, so a PCI tells you neither the site nor the band.",
    "status": "CURRENT",
-   "as_of": "2026-11-02",
-   "source": "docs/research/notes/vendors_and_cells.md question 5: MIT cellular numerology page, Cellfire app on GitHub (PCI 0 to 503); pages not opened here",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.211 V19.3.0 (2026-04, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136200_136299/136211/19.03.00_60/ts_136211v190300p.pdf), clause 6.11: 504 unique physical-layer cell identities (168 groups of 3), so 0 to 503; checked 2026-12-05 (T07); earlier research: docs/research/notes/vendors_and_cells.md question 5",
    "values": {
     "pci_low": 0,
     "pci_high": 503
@@ -53,8 +53,8 @@
    "grade": "P",
    "text": "A channel number (EARFCN) gives the exact frequency: the downlink frequency in MHz = the band's lowest downlink frequency + 0.1 x (channel number - the band's first channel number).",
    "status": "CURRENT",
-   "as_of": "2026-11-02",
-   "source": "docs/research/notes/vendors_and_cells.md question 5: 3GPP TS 36.101 Table 5.7.3-1 as copied by Halberd Bastion, Electronics Notes, CableFree, Wikipedia LTE frequency bands, celltowers.ca; the ranges also match content/bands.json (a test checks); not yet compared with 3GPP itself (T07)"
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed"
   },
   {
    "id": "lte:earfcn-b12",
@@ -62,8 +62,8 @@
    "grade": "P",
    "text": "Band 12 downlink channel numbers run from 5010 to 5179 (729 to 746 MHz).",
    "status": "CURRENT",
-   "as_of": "2026-11-02",
-   "source": "docs/research/notes/vendors_and_cells.md question 5: 3GPP TS 36.101 Table 5.7.3-1 as copied by Halberd Bastion, Electronics Notes, CableFree, Wikipedia LTE frequency bands, celltowers.ca; the ranges also match content/bands.json (a test checks); not yet compared with 3GPP itself (T07)",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
    "values": {
     "band": "B12",
     "n_low": 5010,
@@ -76,8 +76,8 @@
    "grade": "P",
    "text": "Band 13 downlink channel numbers run from 5180 to 5279 (746 to 756 MHz).",
    "status": "CURRENT",
-   "as_of": "2026-11-02",
-   "source": "docs/research/notes/vendors_and_cells.md question 5: 3GPP TS 36.101 Table 5.7.3-1 as copied by Halberd Bastion, Electronics Notes, CableFree, Wikipedia LTE frequency bands, celltowers.ca; the ranges also match content/bands.json (a test checks); not yet compared with 3GPP itself (T07)",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
    "values": {
     "band": "B13",
     "n_low": 5180,
@@ -90,8 +90,8 @@
    "grade": "P",
    "text": "Band 66 downlink channel numbers run from 66436 to 67335 (2110 to 2200 MHz).",
    "status": "CURRENT",
-   "as_of": "2026-11-02",
-   "source": "docs/research/notes/vendors_and_cells.md question 5: 3GPP TS 36.101 Table 5.7.3-1 as copied by Halberd Bastion, Electronics Notes, CableFree, Wikipedia LTE frequency bands, celltowers.ca; the ranges also match content/bands.json (a test checks); not yet compared with 3GPP itself (T07)",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
    "values": {
     "band": "B66",
     "n_low": 66436,
@@ -104,8 +104,8 @@
    "grade": "P",
    "text": "Band 71 downlink channel numbers run from 68586 to 68935 (617 to 652 MHz).",
    "status": "CURRENT",
-   "as_of": "2026-11-02",
-   "source": "docs/research/notes/vendors_and_cells.md question 5: 3GPP TS 36.101 Table 5.7.3-1 as copied by Halberd Bastion, Electronics Notes, CableFree, Wikipedia LTE frequency bands, celltowers.ca; the ranges also match content/bands.json (a test checks); not yet compared with 3GPP itself (T07)",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
    "values": {
     "band": "B71",
     "n_low": 68586,
@@ -113,13 +113,130 @@
    }
   },
   {
-   "id": "lte:earfcn-other",
+   "id": "lte:earfcn-b2",
    "kind": "lte",
-   "grade": "gap",
-   "text": "Channel number ranges for the other US LTE bands (B2, B4, B5, B14, B17, B25, B30, B41, B48).",
-   "status": "UNVERIFIED",
-   "as_of": "2026-11-02",
-   "source": "docs/research/notes/vendors_and_cells.md question 5 gaps: EARFCN ranges for B2, B4, B5, B14, B17, B25, B30, B41 and B48 were not sourced; verify against 3GPP (T07)"
+   "grade": "P",
+   "text": "Band 2 downlink channel numbers run from 600 to 1199 (1930 to 1990 MHz).",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
+   "values": {
+    "band": "B2",
+    "n_low": 600,
+    "n_high": 1199
+   }
+  },
+  {
+   "id": "lte:earfcn-b4",
+   "kind": "lte",
+   "grade": "P",
+   "text": "Band 4 downlink channel numbers run from 1950 to 2399 (2110 to 2155 MHz).",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
+   "values": {
+    "band": "B4",
+    "n_low": 1950,
+    "n_high": 2399
+   }
+  },
+  {
+   "id": "lte:earfcn-b5",
+   "kind": "lte",
+   "grade": "P",
+   "text": "Band 5 downlink channel numbers run from 2400 to 2649 (869 to 894 MHz).",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
+   "values": {
+    "band": "B5",
+    "n_low": 2400,
+    "n_high": 2649
+   }
+  },
+  {
+   "id": "lte:earfcn-b14",
+   "kind": "lte",
+   "grade": "P",
+   "text": "Band 14 downlink channel numbers run from 5280 to 5379 (758 to 768 MHz).",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
+   "values": {
+    "band": "B14",
+    "n_low": 5280,
+    "n_high": 5379
+   }
+  },
+  {
+   "id": "lte:earfcn-b17",
+   "kind": "lte",
+   "grade": "P",
+   "text": "Band 17 downlink channel numbers run from 5730 to 5849 (734 to 746 MHz).",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
+   "values": {
+    "band": "B17",
+    "n_low": 5730,
+    "n_high": 5849
+   }
+  },
+  {
+   "id": "lte:earfcn-b25",
+   "kind": "lte",
+   "grade": "P",
+   "text": "Band 25 downlink channel numbers run from 8040 to 8689 (1930 to 1995 MHz).",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
+   "values": {
+    "band": "B25",
+    "n_low": 8040,
+    "n_high": 8689
+   }
+  },
+  {
+   "id": "lte:earfcn-b30",
+   "kind": "lte",
+   "grade": "P",
+   "text": "Band 30 downlink channel numbers run from 9770 to 9869 (2350 to 2360 MHz).",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
+   "values": {
+    "band": "B30",
+    "n_low": 9770,
+    "n_high": 9869
+   }
+  },
+  {
+   "id": "lte:earfcn-b41",
+   "kind": "lte",
+   "grade": "P",
+   "text": "Band 41 channel numbers run from 39650 to 41589 (2496 to 2690 MHz). It is a TDD band, so the same numbers serve both directions.",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
+   "values": {
+    "band": "B41",
+    "n_low": 39650,
+    "n_high": 41589
+   }
+  },
+  {
+   "id": "lte:earfcn-b48",
+   "kind": "lte",
+   "grade": "P",
+   "text": "Band 48 channel numbers run from 55240 to 56739 (3550 to 3700 MHz). It is a TDD band, so the same numbers serve both directions.",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 36.101 V19.6.0 (2026-08, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/19.06.00_60/ts_136101v190600p.pdf), Table 5.7.3-1 (E-UTRA channel numbers); read by content/tools/extract_3gpp_official.py and compared by content/tools/check_bands_3gpp.py on 2026-12-05 (T07); the earlier research note docs/research/notes/vendors_and_cells.md question 5 agreed",
+   "values": {
+    "band": "B48",
+    "n_low": 55240,
+    "n_high": 56739
+   }
   },
   {
    "id": "nr:nci",
@@ -127,8 +244,8 @@
    "grade": "P",
    "text": "A 5G cell number (the NCI) is 36 bits. The first 22 to 32 bits are the tower (gNB) number and the rest are the cell number. The screen does not say where the split is, so a drill always states the bit length.",
    "status": "CURRENT",
-   "as_of": "2026-11-02",
-   "source": "docs/research/notes/vendors_and_cells.md question 5: Techplayon NR cell global identity planning, 5G-Tools NCI calculator, arXiv 2506.12461; pages not opened here",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 23.003 V19.8.0 (2026-10, ETSI copy, https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/19.08.00_60/ts_123003v190800p.pdf), clause 19.6A (the NCI is 36 bits); 3GPP TS 38.413 V19.4.0 (2026-09, ETSI copy, https://www.etsi.org/deliver/etsi_ts/138400_138499/138413/19.04.00_60/ts_138413v190400p.pdf), clause 9.3.1.6 and 9.3.1.7 (the gNB ID is the leftmost 22 to 32 bits of the NCI); checked 2026-12-05 (T07); earlier research: docs/research/notes/vendors_and_cells.md question 5",
    "values": {
     "nci_bits": 36,
     "gnb_bits_low": 22,
@@ -147,11 +264,15 @@
   {
    "id": "nr:pci",
    "kind": "nr",
-   "grade": "gap",
-   "text": "A 5G PCI is a number from 0 to 1007.",
-   "status": "UNVERIFIED",
-   "as_of": "2026-11-02",
-   "source": "docs/research/notes/vendors_and_cells.md question 5 (PCI range for 5G not covered); the value 0 to 1007 is a 3GPP standard figure we recalled and did not source, so it stays UNVERIFIED until T07"
+   "grade": "P",
+   "text": "A 5G PCI is a number from 0 to 1007 (1008 in all).",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 38.211 V19.5.0 (2026-09, ETSI copy, https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/19.05.00_60/ts_138211v190500p.pdf), clause 7.4.2.1: there are 1008 unique physical-layer cell identities, so 0 to 1007; checked 2026-12-05 (T07). The earlier research note did not cover it",
+   "values": {
+    "pci_low": 0,
+    "pci_high": 1007
+   }
   },
   {
    "id": "nr:arfcn",
@@ -200,6 +321,22 @@
    "status": "CURRENT",
    "as_of": "2026-11-02",
    "source": "docs/research/notes/vendors_and_cells.md question 6: iTechGuides, FindCellID, UberSignal, Wilson (iPhone Field Test); web guides, not tried on a real phone by us"
+  },
+  {
+   "id": "lte:enb-id-sizes",
+   "kind": "lte",
+   "grade": "P",
+   "text": "The LTE standard defines four tower-number (eNB ID) sizes: 20 bits (macro), 18 bits (short macro), 21 bits (long macro) and 28 bits (home cell, the whole cell number). It also says each operator codes its own cell numbers, so the 20 + 8 split is the standard macro layout, not a promise that every site follows it.",
+   "status": "CURRENT",
+   "as_of": "2026-12-05",
+   "source": "3GPP TS 23.003 V19.8.0 (2026-10, ETSI copy, https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/19.08.00_60/ts_123003v190800p.pdf), clause 19.6 (the ECI is 28 bits); 3GPP TS 36.413 V19.2.0 (2026-07, ETSI copy, https://www.etsi.org/deliver/etsi_ts/136400_136499/136413/19.02.00_60/ts_136413v190200p.pdf), clause 9.2.1.37 (a macro eNB ID is the 20 leftmost bits of the ECI, so the cell part is 8 bits); checked 2026-12-05 (T07). The standard also defines 18-bit, 21-bit and 28-bit eNB IDs, and says each operator codes its own ECI; earlier research: docs/research/notes/vendors_and_cells.md question 5",
+   "quiz": false,
+   "values": {
+    "enb_bits_macro": 20,
+    "enb_bits_short": 18,
+    "enb_bits_long": 21,
+    "enb_bits_home": 28
+   }
   },
   {
    "id": "tool:android-4636",

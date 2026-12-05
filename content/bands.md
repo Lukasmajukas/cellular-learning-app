@@ -1,8 +1,8 @@
 # US bands data file: DRAFT v2
 
-**As of:** 2026-10-31 · **Built by:** the robot, tasks T06 and T43 · **Made by:** `python3 content/tools/build_bands.py` (don't edit by hand; edit the script or the research notes)
+**As of:** carrier rows 2026-10-31; band rows 2026-12-05 · **Built by:** the robot, tasks T06, T43 and T07 · **Made by:** `python3 content/tools/build_bands.py` (don't edit by hand; edit the script or the research notes)
 
-**Status of the whole file:** DRAFT. Band numbers and frequencies are copied from Wikipedia's band pages, which copy the official 3GPP documents (Release 19). Nobody has yet compared them to the 3GPP documents themselves (task T07). Carrier facts come from search-result summaries and are mostly UNVERIFIED.
+**Status of the file:** the band numbers and frequencies (section 1) and the frequency ranges (section 4) were compared with the official 3GPP documents on 2026-12-05 (task T07, ETSI's copies of Release 19): all 83 bands match. A check program repeats it: `python3 content/tools/check_bands_3gpp.py`. Which carrier uses which band (section 2) is still DRAFT: it comes from search-result summaries and is mostly UNVERIFIED (task T47).
 
 **What this is (simple words):** A table of every phone band the research found that matters in the US: its band number, the frequencies it uses, and which companies use it. Every row says how sure we are, when we checked, and where the fact came from. The app reads `bands.json`; this page is the same data for people.
 
@@ -10,115 +10,115 @@
 
 ## 1. Band definitions (frequencies)
 
-Every row: status CURRENT (the band exists in the standard), as of 2026-10-31. `Rows` = some carrier row mentions this band; `Active` = a CURRENT or PLANNED carrier claim (not the same as trusted). The rest are 'defined by 3GPP' only. Source column is in `bands.json` (one source per table). Frequencies in MHz unless a row says GHz.
+Every row: status CURRENT (the band exists in the standard), as of 2026-12-05, when it was compared with the official 3GPP table. `Rows` = some carrier row mentions this band; `Active` = a CURRENT or PLANNED carrier claim (not the same as trusted). The rest are 'defined by 3GPP' only. The exact spec, version and table of each row are in `bands.json` (`source`); the old Wikipedia check is kept there as `wikipedia_check`. Frequencies in MHz unless a row says GHz.
 
 ### LTE bands
 
 | Band | Rows | Active | Name | Uplink | Downlink | Duplex | Spacing | Relations | Checked how |
 |---|---|---|---|---|---|---|---|---|---|
-| B2 | yes | yes | PCS (1900) | 1850–1910 | 1930–1990 | FDD | 80 | ⊂ B25 | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B4 | yes | yes | AWS‑1 (1700) | 1710–1755 | 2110–2155 | FDD | 400 | ⊂ B10, ⊂ B66 | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B5 | yes | yes | Cellular (850) | 824–849 | 869–894 | FDD | 45 | ⊂ B26 | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B10 |  |  | Extended AWS (1700) | 1710–1770 | 2110–2170 | FDD | 400 | ⊂ B66; ⊃ B4 | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B12 | yes | yes | Lower SMH (700) | 699–716 | 729–746 | FDD | 30 | ⊂ B85; ⊃ B17 | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B13 | yes | yes | Upper SMH (700) | 777–787 | 746–756 | FDD, UL above DL | −31 | — | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B14 | yes | yes | Upper SMH (700) | 788–798 | 758–768 | FDD, UL above DL | −30 | — | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B17 | yes | yes | Lower SMH (700) | 704–716 | 734–746 | FDD | 30 | ⊂ B12, ⊂ B85 | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B23 |  |  | AWS-4 (2000) | 2000–2020 | 2180–2200 | FDD | 180 | same frequencies as satellite B252 (derived) | values verified against Wikipedia (cites 3GPP TS 36.101); band marked "not applicable"; was U |
-| B24 |  |  | Upper L‑Band (1600) | 1626.5–1660.5 ("Uplink restricted to 1627.5–1637.5 MHz and 1646.5–1656.5 MHz") | 1525–1559 ("Downlink restricted to 1526–1536 MHz") | FDD, UL above DL | −101.5 or −120.5 | same frequencies as satellite B255 (derived) | verified against Wikipedia (cites 3GPP TS 36.101) |
-| B25 | yes | yes | Extended PCS (1900) | 1850–1915 | 1930–1995 | FDD | 80 | ⊃ B2 | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B26 | yes |  | Extended Cellular (850) | 814–849 | 859–894 | FDD | 45 | ⊃ B5 (also ⊃ B18/B19, Japan) | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B27 |  |  | SMR (800) | 807–824 | 852–869 | FDD | 45 | overlaps B26 at 814–824 / 859–869 (derived) | verified against Wikipedia (cites 3GPP TS 36.101) |
-| B29 | yes | yes | Lower SMH (700) | — | 717–728 | SDL | — | ⊂ B44 (APT TDD 703–803; not a US band) | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B30 | yes | yes | WCS (2300) | 2305–2315 | 2350–2360 | FDD | 45 | — | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B35 |  |  | PCS TDD (uplink part) | 1850–1910 | (TDD) | TDD | — | — | verified against Wikipedia (cites 3GPP TS 36.101); definition only, not in the deployments table |
-| B36 |  |  | PCS TDD (downlink part) | 1930–1990 | (TDD) | TDD | — | — | verified against Wikipedia (cites 3GPP TS 36.101); definition only, not in the deployments table |
-| B37 |  |  | PCS TDD (duplex gap) | 1910–1930 | (TDD) | TDD | — | — | verified against Wikipedia (cites 3GPP TS 36.101); definition only, not in the deployments table |
-| B41 | yes | yes | BRS (2500) | 2496–2690 | (TDD) | TDD | — | ⊃ B38 (non-US) | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B46 | yes | yes | U-NII-1–4 (5200) | 5150–5925 | (TDD) | TDD | — | ⊃ B47 | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B47 |  |  | U-NII-4 (5900) | 5855–5925 | (TDD) | TDD | — | ⊂ B46 | verified against Wikipedia (cites 3GPP TS 36.101) |
-| B48 | yes | yes | CBRS (3500) | 3550–3700 | (TDD) | TDD | — | ⊃ B49 | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B49 |  |  | C-Band (3500) | 3550–3700 | (TDD) | TDD | — | ⊂ B48 | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B53 |  |  | S-Band (2400) | 2483.5–2495 | (TDD) | TDD | — | — | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B66 | yes | yes | Extended AWS (1700) | 1710–1780 | 2110–2200 ("Downlink between 2180–2200 MHz restricted to intra-band Supplemental Downlink") | FDD (asymmetric) | 400 | ⊃ B4, ⊃ B10 | verified against Wikipedia (cites 3GPP TS 36.101) and ETSI-verified (us_bands.md: ETSI TS 136 101 V15.9.0) |
-| B70 | yes |  | Supplementary AWS (1700) | 1695–1710 | 1995–2020 | FDD (asymmetric) | 300 or 295 ("depends on whether the Uplink is paired with the lower or the upper part of the Downlink, with the remainder of the Downlink available for use as intra-band Supplemental Downlink") | — | ranges and spacing verified against Wikipedia (cites 3GPP TS 36.101); BW footnote scope unresolved; was U |
-| B71 | yes | yes | Digital Dividend (600) | 663–698 | 617–652 | FDD, UL above DL | −46 | inside NR n105's ranges (derived) | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B74 |  |  | Lower L‑Band (1500) | 1427–1470 | 1475–1518 | FDD | 48 | — | verified against Wikipedia (cites 3GPP TS 36.101) |
-| B85 |  |  | Extended Lower SMH (700) | 698–716 | 728–746 | FDD | 30 | ⊃ B12, ⊃ B17, per the B12 and B17 rows and the numbers. B85's own "Subset of band" cell reads "12", a Wikipedia error | ranges verified against Wikipedia (cites 3GPP TS 36.101); relation per numbers; was U |
-| B103 |  |  | Upper SMH (700) | 787–788 | 757–758 | FDD, UL above DL | −30 (printed "-30") | — | verified against Wikipedia (cites 3GPP TS 36.101); was U |
-| B106 |  |  | LMR (900) | 896–901 | 935–940 | FDD | 39 | — | verified against Wikipedia (cites 3GPP TS 36.101); was U |
+| B2 | yes | yes | PCS (1900) | 1850–1910 | 1930–1990 | FDD | 80 | ⊂ B25 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B4 | yes | yes | AWS‑1 (1700) | 1710–1755 | 2110–2155 | FDD | 400 | ⊂ B10, ⊂ B66 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B5 | yes | yes | Cellular (850) | 824–849 | 869–894 | FDD | 45 | ⊂ B26 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B10 |  |  | Extended AWS (1700) | 1710–1770 | 2110–2170 | FDD | 400 | ⊂ B66; ⊃ B4 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B12 | yes | yes | Lower SMH (700) | 699–716 | 729–746 | FDD | 30 | ⊂ B85; ⊃ B17 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B13 | yes | yes | Upper SMH (700) | 777–787 | 746–756 | FDD, UL above DL | −31 | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B14 | yes | yes | Upper SMH (700) | 788–798 | 758–768 | FDD, UL above DL | −30 | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B17 | yes | yes | Lower SMH (700) | 704–716 | 734–746 | FDD | 30 | ⊂ B12, ⊂ B85 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B23 |  |  | AWS-4 (2000) | 2000–2020 | 2180–2200 | FDD | 180 | same frequencies as satellite B252 (derived) | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B24 |  |  | Upper L‑Band (1600) | 1626.5–1660.5 ("Uplink restricted to 1627.5–1637.5 MHz and 1646.5–1656.5 MHz") | 1525–1559 ("Downlink restricted to 1526–1536 MHz") | FDD, UL above DL | −101.5 or −120.5 | same frequencies as satellite B255 (derived) | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B25 | yes | yes | Extended PCS (1900) | 1850–1915 | 1930–1995 | FDD | 80 | ⊃ B2 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B26 | yes |  | Extended Cellular (850) | 814–849 | 859–894 | FDD | 45 | ⊃ B5 (also ⊃ B18/B19, Japan) | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B27 |  |  | SMR (800) | 807–824 | 852–869 | FDD | 45 | overlaps B26 at 814–824 / 859–869 (derived) | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B29 | yes | yes | Lower SMH (700) | — | 717–728 | SDL | — | ⊂ B44 (APT TDD 703–803; not a US band) | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B30 | yes | yes | WCS (2300) | 2305–2315 | 2350–2360 | FDD | 45 | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B35 |  |  | PCS TDD (uplink part) | 1850–1910 | (TDD) | TDD | — | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B36 |  |  | PCS TDD (downlink part) | 1930–1990 | (TDD) | TDD | — | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B37 |  |  | PCS TDD (duplex gap) | 1910–1930 | (TDD) | TDD | — | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B41 | yes | yes | BRS (2500) | 2496–2690 | (TDD) | TDD | — | ⊃ B38 (non-US) | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B46 | yes | yes | U-NII-1–4 (5200) | 5150–5925 | (TDD) | TDD | — | ⊃ B47 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B47 |  |  | U-NII-4 (5900) | 5855–5925 | (TDD) | TDD | — | ⊂ B46 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B48 | yes | yes | CBRS (3500) | 3550–3700 | (TDD) | TDD | — | ⊃ B49 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B49 |  |  | C-Band (3500) | 3550–3700 | (TDD) | TDD | — | ⊂ B48 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B53 |  |  | S-Band (2400) | 2483.5–2495 | (TDD) | TDD | — | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B66 | yes | yes | Extended AWS (1700) | 1710–1780 | 2110–2200 ("Downlink between 2180–2200 MHz restricted to intra-band Supplemental Downlink") | FDD (asymmetric) | 400 | ⊃ B4, ⊃ B10 | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B70 | yes |  | Supplementary AWS (1700) | 1695–1710 | 1995–2020 | FDD (asymmetric) | 300 or 295 ("depends on whether the Uplink is paired with the lower or the upper part of the Downlink, with the remainder of the Downlink available for use as intra-band Supplemental Downlink") | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B71 | yes | yes | Digital Dividend (600) | 663–698 | 617–652 | FDD, UL above DL | −46 | inside NR n105's ranges (derived) | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B74 |  |  | Lower L‑Band (1500) | 1427–1470 | 1475–1518 | FDD | 48 | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B85 |  |  | Extended Lower SMH (700) | 698–716 | 728–746 | FDD | 30 | ⊃ B12, ⊃ B17, per the B12 and B17 rows and the numbers. B85's own "Subset of band" cell reads "12", a Wikipedia error | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B103 |  |  | Upper SMH (700) | 787–788 | 757–758 | FDD, UL above DL | −30 (printed "-30") | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
+| B106 |  |  | LMR (900) | 896–901 | 935–940 | FDD | 39 | — | checked against 3GPP TS 36.101 V19.6.0 Table 5.5-1 (ETSI copy, 2026-08) on 2026-12-05: uplink, downlink and duplex mode match |
 
 ### LTE satellite bands (B252 etc. are satellite bands, not LTE-U)
 
 | Band | Rows | Active | Name | Uplink | Downlink | Duplex | Spacing | Relations | Checked how |
 |---|---|---|---|---|---|---|---|---|---|
-| B252 |  |  | AWS-4 (2100) | 2000–2020 | 2180–2200 | FDD | 180 |  | verified against Wikipedia (cites 3GPP TS 36.102 / TS 36.108); replaces the LTE-U meaning in us_bands.md |
-| B253 |  |  | L-band (US) (1600) | 1668–1675 | 1518–1525 | FDD, UL above DL | −150 |  | verified against Wikipedia (cites 3GPP TS 36.102 / TS 36.108) |
-| B255 |  |  | L-band (US) (1600) | 1626.5–1660.5 | 1525–1559 | FDD, UL above DL | −101.5 |  | verified against Wikipedia (cites 3GPP TS 36.102 / TS 36.108); replaces the LTE-U meaning in us_bands.md |
-| B249 |  |  | L-band (US) (1600) | 1616–1626.5 (TDD) | (TDD) | TDD | — |  | verified against Wikipedia (cites 3GPP TS 36.102 / TS 36.108) |
-| B254 |  |  | S-band (2400) | 1610–1626.5 | 2483.5–2500 | FDD | 873.5 |  | verified against Wikipedia (cites 3GPP TS 36.102 / TS 36.108); US relevance unresolved |
-| B256 |  |  | S-band (2100) | 1980–2010 | 2170–2200 | FDD | 190 |  | verified against Wikipedia (cites 3GPP TS 36.102 / TS 36.108); US relevance unresolved (see Inferences) |
+| B252 |  |  | AWS-4 (2100) | 2000–2020 | 2180–2200 | FDD | 180 |  | checked against 3GPP TS 36.102 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| B253 |  |  | L-band (US) (1600) | 1668–1675 | 1518–1525 | FDD, UL above DL | −150 |  | checked against 3GPP TS 36.102 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| B255 |  |  | L-band (US) (1600) | 1626.5–1660.5 | 1525–1559 | FDD, UL above DL | −101.5 |  | checked against 3GPP TS 36.102 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| B249 |  |  | L-band (US) (1600) | 1616–1626.5 (TDD) | (TDD) | TDD | — |  | checked against 3GPP TS 36.102 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| B254 |  |  | S-band (2400) | 1610–1626.5 | 2483.5–2500 | FDD | 873.5 |  | checked against 3GPP TS 36.102 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| B256 |  |  | S-band (2100) | 1980–2010 | 2170–2200 | FDD | 190 |  | checked against 3GPP TS 36.102 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
 
 ### 5G NR bands, FR1 (below 7.125 GHz)
 
 | Band | Rows | Active | Name | Uplink | Downlink | Duplex | Spacing | Relations | Checked how |
 |---|---|---|---|---|---|---|---|---|---|
-| n2 | yes | yes | PCS (1900) | 1850–1910 | 1930–1990 | FDD | 80 | ⊂ n25 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was S (from a Wikipedia search snippet) |
-| n5 | yes | yes | CLR (850) | 824–849 | 869–894 | FDD | 45 | ⊂ n26 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n12 | yes | yes | Lower SMH (700) | 699–716 | 729–746 | FDD | 30 | ⊂ n85 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n13 |  |  | Upper SMH (700) | 777–787 | 746–756 | FDD, UL above DL | −31 | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n14 |  |  | Upper SMH (700) | 788–798 | 758–768 | FDD, UL above DL | −30 | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n24 |  |  | Upper L-band (1600) | 1626.5–1660.5 (restricted to 1627.5–1637.5 and 1646.5–1656.5) | 1525–1559 (restricted to 1526–1536) | FDD, UL above DL | −101.5 | same frequencies as NTN n255 (derived) | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19) |
-| n25 | yes | yes | Extended PCS (1900) | 1850–1915 | 1930–1995 | FDD | 80 | ⊃ n2 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n26 |  |  | Extended CLR (850) | 814–849 | 859–894 | FDD | 45 | ⊃ n5 (also ⊃ n18, Japan) | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n29 |  |  | Lower SMH (700) | — | 717–728 | SDL | — | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n30 |  |  | WCS (2300) | 2305–2315 | 2350–2360 | FDD | 45 | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n41 | yes | yes | BRS (2500) | 2496–2690 | (TDD) | TDD | — | ⊃ n38 (non-US); same range as n90 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n46 |  |  | U-NII-1–4 (5200) | 5150–5925 | (TDD) | TDD | — | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n47 |  |  | U-NII-4 (5900) | 5855–5925 | (TDD) | TDD | — | inside n46 (derived; not stated) | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19) |
-| n48 | yes | yes | CBRS (3500) | 3550–3700 | (TDD) | TDD | — | ⊂ n77, ⊂ n78 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n53 |  |  | S band (2400) | 2483.5–2495 | (TDD) | TDD | — | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19) |
-| n66 | yes | yes | Extended AWS (1700 / 2100) | 1710–1780 | 2110–2200 ("Downlink between 2180–2200 MHz restricted to intra-band Supplemental Downlink") | FDD (asymmetric) | 400 | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n70 | yes |  | Supplementary AWS (2000) | 1695–1710 | 1995–2020 | FDD (asymmetric) | 300 | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19) and ETSI-verified (us_bands.md: ETSI TS 138 101-1 V15.14.0) |
-| n71 | yes | yes | Digital Dividend (600) | 663–698 | 617–652 | FDD, UL above DL | −46 | ⊂ n105 (derived; Wikipedia does not state it) | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n74 |  |  | Lower L-Band (1500) | 1427–1470 | 1475–1518 | FDD | 48 | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19) |
-| n77 | yes | yes | C-Band (3700) | 3300–4200 | (TDD) | TDD | — | ⊃ n78, ⊃ n48 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19) and ETSI-verified (us_bands.md: ETSI TS 138 101-1 V15.14.0, V16.5.0, V15.24.0) |
-| n78 |  |  | C-Band (3500) | 3300–3800 | (TDD) | TDD | — | ⊂ n77; ⊃ n48 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n79 |  |  | C-Band (4500) | 4400–5000 | (TDD) | TDD | — | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n85 |  |  | Extended Lower SMH (700) | 698–716 | 728–746 | FDD | 30 | ⊃ n12 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n90 |  |  | BRS (2500) | 2496–2690 | (TDD) | TDD | — | ⊃ n38 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); US relevance inferred from "BRS" |
-| n96 |  |  | U-NII-5–8 (6000) | 5925–7125 | (TDD) | TDD | — | ⊃ n102 (stated); ⊃ n104 (derived) | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n99 |  |  | Upper L-band (1600) | 1626.5–1660.5 (restricted as for n24) | — | SUL | — | same as n24's UL (derived) | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19) |
-| n102 |  |  | U-NII-5 (6200) | 5925–6425 | (TDD) | TDD | — | ⊂ n96 | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19) |
-| n104 |  |  | U-NII-6–8 (6700) | 6425–7125 | (TDD) | TDD | — | ⊂ n96 (derived; not stated) | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19) |
-| n105 |  |  | Digital Dividend (600) | 663–703 | 612–652 | FDD, UL above DL | −51 | ⊃ n71 (derived) | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
-| n106 |  |  | LMRS (900) | 896–901 | 935–940 | FDD | 39 | — | verified against Wikipedia (cites 3GPP TS 38.101-1 / 38.104, Rel-19); was U |
+| n2 | yes | yes | PCS (1900) | 1850–1910 | 1930–1990 | FDD | 80 | ⊂ n25 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n5 | yes | yes | CLR (850) | 824–849 | 869–894 | FDD | 45 | ⊂ n26 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n12 | yes | yes | Lower SMH (700) | 699–716 | 729–746 | FDD | 30 | ⊂ n85 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n13 |  |  | Upper SMH (700) | 777–787 | 746–756 | FDD, UL above DL | −31 | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n14 |  |  | Upper SMH (700) | 788–798 | 758–768 | FDD, UL above DL | −30 | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n24 |  |  | Upper L-band (1600) | 1626.5–1660.5 (restricted to 1627.5–1637.5 and 1646.5–1656.5) | 1525–1559 (restricted to 1526–1536) | FDD, UL above DL | −101.5 | same frequencies as NTN n255 (derived) | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n25 | yes | yes | Extended PCS (1900) | 1850–1915 | 1930–1995 | FDD | 80 | ⊃ n2 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n26 |  |  | Extended CLR (850) | 814–849 | 859–894 | FDD | 45 | ⊃ n5 (also ⊃ n18, Japan) | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n29 |  |  | Lower SMH (700) | — | 717–728 | SDL | — | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n30 |  |  | WCS (2300) | 2305–2315 | 2350–2360 | FDD | 45 | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n41 | yes | yes | BRS (2500) | 2496–2690 | (TDD) | TDD | — | ⊃ n38 (non-US); same range as n90 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n46 |  |  | U-NII-1–4 (5200) | 5150–5925 | (TDD) | TDD | — | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n47 |  |  | U-NII-4 (5900) | 5855–5925 | (TDD) | TDD | — | inside n46 (derived; not stated) | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n48 | yes | yes | CBRS (3500) | 3550–3700 | (TDD) | TDD | — | ⊂ n77, ⊂ n78 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n53 |  |  | S band (2400) | 2483.5–2495 | (TDD) | TDD | — | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n66 | yes | yes | Extended AWS (1700 / 2100) | 1710–1780 | 2110–2200 ("Downlink between 2180–2200 MHz restricted to intra-band Supplemental Downlink") | FDD (asymmetric) | 400 | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n70 | yes |  | Supplementary AWS (2000) | 1695–1710 | 1995–2020 | FDD (asymmetric) | 300 | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n71 | yes | yes | Digital Dividend (600) | 663–698 | 617–652 | FDD, UL above DL | −46 | ⊂ n105 (derived; Wikipedia does not state it) | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n74 |  |  | Lower L-Band (1500) | 1427–1470 | 1475–1518 | FDD | 48 | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n77 | yes | yes | C-Band (3700) | 3300–4200 | (TDD) | TDD | — | ⊃ n78, ⊃ n48 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n78 |  |  | C-Band (3500) | 3300–3800 | (TDD) | TDD | — | ⊂ n77; ⊃ n48 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n79 |  |  | C-Band (4500) | 4400–5000 | (TDD) | TDD | — | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n85 |  |  | Extended Lower SMH (700) | 698–716 | 728–746 | FDD | 30 | ⊃ n12 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n90 |  |  | BRS (2500) | 2496–2690 | (TDD) | TDD | — | ⊃ n38 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n96 |  |  | U-NII-5–8 (6000) | 5925–7125 | (TDD) | TDD | — | ⊃ n102 (stated); ⊃ n104 (derived) | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n99 |  |  | Upper L-band (1600) | 1626.5–1660.5 (restricted as for n24) | — | SUL | — | same as n24's UL (derived) | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n102 |  |  | U-NII-5 (6200) | 5925–6425 | (TDD) | TDD | — | ⊂ n96 | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n104 |  |  | U-NII-6–8 (6700) | 6425–7125 | (TDD) | TDD | — | ⊂ n96 (derived; not stated) | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n105 |  |  | Digital Dividend (600) | 663–703 | 612–652 | FDD, UL above DL | −51 | ⊃ n71 (derived) | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
+| n106 |  |  | LMRS (900) | 896–901 | 935–940 | FDD | 39 | — | checked against 3GPP TS 38.101-1 V19.7.0 Table 5.2-1 (ETSI copy, 2026-10) on 2026-12-05: uplink, downlink and duplex mode match |
 
 ### 5G NR bands, FR2 (mmWave, GHz)
 
 | Band | Rows | Active | Name | Uplink | Downlink | Duplex | Spacing | Relations | Checked how |
 |---|---|---|---|---|---|---|---|---|---|
-| n257 |  |  | LMDS (28) | 26.50–29.50 |  | TDD |  | ⊃ n261 | verified against Wikipedia (cites 3GPP TS 38.101-2 / 38.104, Rel-19); was S (secondary tables) |
-| n258 | yes | yes | K-band (26) | 24.25–27.50 |  | TDD |  | — | verified against Wikipedia (cites 3GPP TS 38.101-2 / 38.104, Rel-19); was S |
-| n259 |  |  | V-band (41) | 39.50–43.50 |  | TDD |  | — | verified against Wikipedia (cites 3GPP TS 38.101-2 / 38.104, Rel-19); was S |
-| n260 | yes | yes | Ka-band (39) | 37.00–40.00 |  | TDD |  | — | verified against Wikipedia (cites 3GPP TS 38.101-2 / 38.104, Rel-19); was S |
-| n261 | yes | yes | Ka-band (28) | 27.50–28.35 |  | TDD |  | ⊂ n257 | verified against Wikipedia (cites 3GPP TS 38.101-2 / 38.104, Rel-19); was S |
-| n262 |  |  | V-band (47) | 47.20–48.20 |  | TDD |  | — | verified against Wikipedia (cites 3GPP TS 38.101-2 / 38.104, Rel-19); was S |
-| n263 |  |  | V-band (60) | 57.00–71.00 |  | TDD |  | — | verified against Wikipedia (cites 3GPP TS 38.101-2 / 38.104, Rel-19); US relevance unresolved |
+| n257 |  |  | LMDS (28) | 26.50–29.50 |  | TDD |  | ⊃ n261 | checked against 3GPP TS 38.101-2 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n258 | yes | yes | K-band (26) | 24.25–27.50 |  | TDD |  | — | checked against 3GPP TS 38.101-2 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n259 |  |  | V-band (41) | 39.50–43.50 |  | TDD |  | — | checked against 3GPP TS 38.101-2 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n260 | yes | yes | Ka-band (39) | 37.00–40.00 |  | TDD |  | — | checked against 3GPP TS 38.101-2 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n261 | yes | yes | Ka-band (28) | 27.50–28.35 |  | TDD |  | ⊂ n257 | checked against 3GPP TS 38.101-2 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n262 |  |  | V-band (47) | 47.20–48.20 |  | TDD |  | — | checked against 3GPP TS 38.101-2 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n263 |  |  | V-band (60) | 57.00–71.00 |  | TDD |  | — | checked against 3GPP TS 38.101-2 V19.5.0 Table 5.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
 
 ### 5G NR satellite bands
 
 | Band | Rows | Active | Name | Uplink | Downlink | Duplex | Spacing | Relations | Checked how |
 |---|---|---|---|---|---|---|---|---|---|
-| n252 |  |  | AWS-4 (2100 MHz) | 2000–2020 MHz | 2180–2200 MHz | FDD | 180 |  | verified against Wikipedia (cites 3GPP TS 38.101-5 / 38.108, Rel-19) |
-| n255 |  |  | L-band (1600 MHz) | 1626.5–1660.5 MHz | 1525–1559 MHz | FDD, UL above DL | −101.5 |  | verified against Wikipedia (cites 3GPP TS 38.101-5 / 38.108, Rel-19) |
-| n253 |  |  | L-band (1600 MHz) | 1668–1675 MHz | 1518–1525 MHz | FDD, UL above DL | −150 |  | verified against Wikipedia (cites 3GPP TS 38.101-5 / 38.108, Rel-19) |
-| n251 |  |  | L-band (1600 MHz) | 1626.5–1660.5 MHz | 1518–1559 MHz | FDD, UL above DL | −108.5 |  | verified against Wikipedia (cites 3GPP TS 38.101-5 / 38.108, Rel-19); no US label |
-| n250 |  |  | L-band (1600 MHz) | 1668–1675 MHz | 1518–1559 MHz | FDD, UL above DL | −150 |  | verified against Wikipedia (cites 3GPP TS 38.101-5 / 38.108, Rel-19); no US label |
-| n254 |  |  | S-band (downlink) / L-band (uplink) (2400 MHz) | 1610–1626.5 MHz | 2483.5–2500 MHz | FDD | 873.5 |  | verified against Wikipedia (cites 3GPP TS 38.101-5 / 38.108, Rel-19); no US label |
-| n256 |  |  | S-band (2100 MHz) | 1980–2010 MHz | 2170–2200 MHz | FDD | 190 |  | verified against Wikipedia (cites 3GPP TS 38.101-5 / 38.108, Rel-19); no US label (see Inferences) |
-| n510 |  |  | Ka-band (28 GHz) | 27.50–28.35 GHz | 17.30–20.20 GHz | FDD | — |  | verified against Wikipedia (cites 3GPP TS 38.101-5 / 38.108, Rel-19) |
-| n511 |  |  | Ka-band (28 GHz) | 28.35–30.00 GHz | 17.30–20.20 GHz | FDD | — |  | verified against Wikipedia (cites 3GPP TS 38.101-5 / 38.108, Rel-19) |
+| n252 |  |  | AWS-4 (2100 MHz) | 2000–2020 MHz | 2180–2200 MHz | FDD | 180 |  | checked against 3GPP TS 38.101-5 V19.6.0 Table 5.2.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n255 |  |  | L-band (1600 MHz) | 1626.5–1660.5 MHz | 1525–1559 MHz | FDD, UL above DL | −101.5 |  | checked against 3GPP TS 38.101-5 V19.6.0 Table 5.2.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n253 |  |  | L-band (1600 MHz) | 1668–1675 MHz | 1518–1525 MHz | FDD, UL above DL | −150 |  | checked against 3GPP TS 38.101-5 V19.6.0 Table 5.2.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n251 |  |  | L-band (1600 MHz) | 1626.5–1660.5 MHz | 1518–1559 MHz | FDD, UL above DL | −108.5 |  | checked against 3GPP TS 38.101-5 V19.6.0 Table 5.2.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n250 |  |  | L-band (1600 MHz) | 1668–1675 MHz | 1518–1559 MHz | FDD, UL above DL | −150 |  | checked against 3GPP TS 38.101-5 V19.6.0 Table 5.2.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n254 |  |  | S-band (downlink) / L-band (uplink) (2400 MHz) | 1610–1626.5 MHz | 2483.5–2500 MHz | FDD | 873.5 |  | checked against 3GPP TS 38.101-5 V19.6.0 Table 5.2.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n256 |  |  | S-band (2100 MHz) | 1980–2010 MHz | 2170–2200 MHz | FDD | 190 |  | checked against 3GPP TS 38.101-5 V19.6.0 Table 5.2.2-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n510 |  |  | Ka-band (28 GHz) | 27.50–28.35 GHz | 17.30–20.20 GHz | FDD | — |  | checked against 3GPP TS 38.101-5 V19.6.0 Table 5.2.3-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
+| n511 |  |  | Ka-band (28 GHz) | 28.35–30.00 GHz | 17.30–20.20 GHz | FDD | — |  | checked against 3GPP TS 38.101-5 V19.6.0 Table 5.2.3-1 (ETSI copy, 2026-09) on 2026-12-05: uplink, downlink and duplex mode match |
 
 ## 2. Which carrier uses which band
 
@@ -226,18 +226,36 @@ Sources for each row are in `bands.json` (`spectrum_changes`). Same caveat as se
 | Id | Name | Range | Status |
 |---|---|---|---|
 | FR1 | Frequency Range 1 (below 7.125 GHz) | 410 to 7125 MHz | CURRENT |
-| FR2 | Frequency Range 2 (mmWave) | 24.25 to 71 GHz | CURRENT |
+| FR2 | Frequency Range 2 (mmWave): FR2-1 and FR2-2 together | 24.25 to 71 GHz | CURRENT |
+| FR2-1 | FR2-1 (the lower part of mmWave) | 24.25 to 52.6 GHz | CURRENT |
+| FR2-2 | FR2-2 (the upper part of mmWave) | 52.6 to 71 GHz | CURRENT |
 
-As of 2026-10-31. Source: docs/research/notes/band_verification.md section C; Wikipedia 5G NR frequency bands (oldid 1382980478), citing 3GPP TS 38.101-1 V19.3.1 and TS 38.101-2 V19.2.0; not yet compared with the 3GPP documents themselves (T07). The FR2-1 / FR2-2 split is not included because the research could not verify it.
+As of 2026-12-05. Source: 3GPP TS 38.101-1 V19.7.0 (2026-10), Table 5.1-1 (ETSI copy), https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/19.07.00_60/ts_13810101v190700p.pdf; checked 2026-12-05. FR2 is split by the standard into FR2-1 and FR2-2; the two parts together are the old 'FR2'.
 
 ## 5. Known problems (from the research and the T42 review)
 
 - B252 and B255 are satellite bands in the current standard. The older notes called them LTE-U; that meaning is dropped.
 - B23 is marked 'not applicable' by Wikipedia, so it is HISTORICAL with `not_applicable: true`; the app must not quiz it as live. B70's channel-size note is unclear (the 25 MHz size is an NR thing, not LTE).
-- n250, n251, n510, n511 have different uplink and downlink widths but plain 'FDD'. Probably right (that is how Wikipedia prints them); check in T07.
+- n250, n251, n510 and n511 have different uplink and downlink widths but plain 'FDD'. Checked in T07: the official satellite tables print them exactly so.
 - Twin bands can disagree on 'Rows' (B13 has carrier rows, n13 has none) because the research matrix only lists some NR bands.
 - Left out on purpose (all unverified): B48 private/cable [U], B13 Appalachian [U], legacy UScellular NR rows [W]. UScellular's network is now T-Mobile's.
 - AST SpaceMobile direct-to-cell on AT&T/Verizon 700/850 MHz is satellite service, not a carrier row; not modelled yet.
 - Wikipedia's carrier lists are older than the 2026 spectrum sales (T-Mobile 800 MHz, UScellular, EchoStar), so they are not used for status.
 - C Spire's band list is unsettled (weak sources only). The NR carrier table has no cited source for most rows.
-- Not yet checked against the 3GPP documents: task T07. Carrier-code list: `content/carrier-codes.md`.
+- B29 is called 'SDL' (downlink only) here. TS 36.101 prints it as 'FDD' with a note that it is restricted to carrier aggregation, so the duplex label is a common name, not a different number (T07).
+- Checked against the 3GPP documents in T07 (2026-12-05); carrier-code list: `content/carrier-codes.md` (not covered by T07).
+
+## 6. Official footnotes worth knowing (T07)
+
+The official tables carry notes that are teachable facts. They come word for word from the spec's tables, shortened. Each belongs to the band's row in `bands.json` (`official_notes`).
+
+| Band | Official note |
+|---|---|
+| B23 | TS 36.101 Table 5.5-1 note 1: 'Band 6, 23 is not applicable'. |
+| B29 | TS 36.101 Table 5.5-1 note 2: restricted to E-UTRA operation when carrier aggregation is configured (it is a downlink-only band; the table prints 'FDD', 'SDL' is the common name). |
+| B46 | TS 36.101 Table 5.5-1 note 8: an unlicensed band, restricted to licensed-assisted operation (Frame Structure Type 3). |
+| B49 | TS 36.101 Table 5.5-1 note 16: restricted to licensed-assisted operation (Frame Structure Type 3). |
+| B66 | TS 36.101 Table 5.5-1 note 4: the range 2180-2200 MHz of the downlink band is restricted to operation when carrier aggregation is configured. |
+| B70 | TS 36.101 Table 5.6.1-1 note 4: the 20 MHz channel is restricted to operation when carrier aggregation is configured. TS 36.101 Table 5.5-1 note 10: parts of the downlink band are restricted to carrier aggregation. |
+| B103 | TS 36.101 Table 5.6.1-1 note 7: this band is for standalone NB-IoT operation only; none of the standard E-UTRA channel bandwidths applies. |
+| n77 | TS 38.101-1 Table 5.2-1 note 12: in the USA this band is restricted to 3450-3550 MHz and 3700-3980 MHz (Canada: 3450-3650 and 3650-3980 MHz). |

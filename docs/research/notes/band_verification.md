@@ -1,5 +1,7 @@
 # Verification of US LTE and 5G NR band facts against Wikipedia's band pages (PDF printouts, checked 2026-10-31)
 
+> **Update 2026-12-05 (T07):** the numbers below were later compared with the official 3GPP documents; all 83 bands match. See `3gpp_check_2026-12-05.md`.
+
 *Method note, read first.*
 - *Inputs.* Two PDF printouts uploaded by the user, 7 pages each:
   - Wikipedia "LTE frequency bands", printed revision [oldid 1363024101](https://en.wikipedia.org/w/index.php?title=LTE_frequency_bands&oldid=1363024101).

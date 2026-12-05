@@ -244,13 +244,14 @@ class HardwareAndCellIds(unittest.TestCase):
     def test_earfcn_ranges_match_bands_file(self):
         bands = {b["id"]: b for b in self.load("bands.json")["bands"]}
         rows = [r for r in self.load("cell-ids.json")["cell_ids"] if r["id"].startswith("lte:earfcn-b")]
-        self.assertEqual(len(rows), 4)
+        self.assertEqual(len(rows), 13)   # B12, B13, B66, B71 and (T07) B2, B4, B5, B14, B17, B25, B30, B41, B48
         for r in rows:
             v = r["values"]
             b = bands[v["band"]]
             channels = v["n_high"] - v["n_low"] + 1
             self.assertAlmostEqual(channels * 0.1, b["dl_high_mhz"] - b["dl_low_mhz"], places=6, msg=r["id"])
             self.assertIn(f"{b['dl_low_mhz']:g} to {b['dl_high_mhz']:g} MHz", r["text"], r["id"])
+            self.assertEqual(r["status"], "CURRENT", r["id"])
             self.assertIn(f"{v['n_low']} to {v['n_high']}", r["text"], r["id"])
 
     def test_panel_band_letters_match_bands_file(self):
@@ -278,8 +279,8 @@ class HardwareAndCellIds(unittest.TestCase):
 
     def test_uncertain_rows_are_marked(self):
         rows = {r["id"]: r for r in self.load("cell-ids.json")["cell_ids"]}
-        self.assertEqual(rows["lte:earfcn-other"]["status"], "UNVERIFIED")
-        self.assertEqual(rows["nr:pci"]["status"], "UNVERIFIED")
+        self.assertNotIn("lte:earfcn-other", rows)    # T07 filled it in with nine real rows
+        self.assertEqual(rows["nr:pci"]["status"], "CURRENT")   # T07 checked it in TS 38.211
         hw = {r["id"]: r for r in self.load("hardware.json")["hardware"]}
         self.assertEqual(hw["model:samsung-suffix"]["status"], "UNVERIFIED")
         self.assertIs(hw["weight:massive-mimo"].get("quiz"), False)
@@ -353,3 +354,56 @@ class MadeUpNumbers(unittest.TestCase):
                     self.assertTrue(lo <= n <= hi, f"{q['id']}: {n} is not in {right}")
                     seen += 1
         self.assertGreaterEqual(seen, 6)
+
+
+class OfficialBands(unittest.TestCase):
+    """T07 (2026-12-05): our band facts against the official 3GPP tables (see check_bands_3gpp.py)."""
+    ROOT = Path(__file__).resolve().parents[2]
+
+    def files(self):
+        import check_bands_3gpp as cb
+        j = lambda p: json.loads((self.ROOT / p).read_text(encoding="utf-8"))
+        return cb, j("docs/research/notes/3gpp_official_bands.json"), j("content/bands.json"), j("content/cell-ids.json")
+
+    def test_every_band_matches_the_official_tables(self):
+        cb, official, bands, ids = self.files()
+        self.assertEqual(cb.compare(official, bands, ids), [])
+        self.assertEqual(len(bands["bands"]), 83)
+
+    def test_known_official_numbers(self):
+        _, official, _, _ = self.files()
+        b = official["bands"]
+        self.assertEqual(b["B71"]["dl"], [617.0, 652.0])          # 600 MHz
+        self.assertEqual(b["n71"]["ul"], [663.0, 698.0])
+        self.assertEqual(b["n77"]["dl"], [3300.0, 4200.0])
+        self.assertEqual(b["n41"]["duplex"], "TDD")
+        self.assertIsNone(b["B29"]["ul"])                         # downlink only
+        self.assertEqual(b["B13"]["ul"][0] > b["B13"]["dl"][0], True)   # upside down: uplink above downlink
+        self.assertEqual(official["frequency_ranges"], {"FR1": [410.0, 7125.0], "FR2-1": [24250.0, 52600.0], "FR2-2": [52600.0, 71000.0]})
+        self.assertEqual(official["identity_facts"]["nr_pci_count"]["value"], 1008)
+        self.assertEqual(official["identity_facts"]["lte_pci_count"]["value"], 504)
+        self.assertIn("3450-3550 MHz and 3700-3980 MHz", official["notes"]["n77"])
+
+    def test_a_wrong_number_is_caught(self):
+        cb, official, bands, ids = self.files()
+        bad = json.loads(json.dumps(bands))
+        next(x for x in bad["bands"] if x["id"] == "B71")["dl_low_mhz"] = 616.0
+        problems = cb.compare(official, bad, ids)
+        self.assertTrue(any(p.startswith("B71: downlink") for p in problems), problems)
+        bad = json.loads(json.dumps(ids))
+        next(r for r in bad["cell_ids"] if r["id"] == "lte:earfcn-b12")["values"]["n_high"] = 5180
+        self.assertTrue(any("lte:earfcn-b12" in p for p in cb.compare(official, bands, bad)))
+        bad = json.loads(json.dumps(ids))
+        next(r for r in bad["cell_ids"] if r["id"] == "nr:pci")["values"]["pci_high"] = 1008
+        self.assertTrue(any(p.startswith("nr:pci") for p in cb.compare(official, bands, bad)))
+
+    def test_band_rows_say_how_they_were_checked(self):
+        _, official, bands, _ = self.files()
+        for b in bands["bands"]:
+            self.assertEqual(b["as_of"], official["checked_on"], b["id"])
+            self.assertTrue(b["verification"].startswith("checked against 3GPP TS "), b["id"])
+            self.assertIn("etsi.org", b["source"], b["id"])
+            self.assertTrue(b["wikipedia_check"], b["id"])
+        n77 = next(b for b in bands["bands"] if b["id"] == "n77")
+        self.assertIn("restricted to 3450-3550 MHz and 3700-3980 MHz", n77["official_notes"])
+        self.assertEqual({r["id"] for r in bands["frequency_ranges"]}, {"FR1", "FR2", "FR2-1", "FR2-2"})
