@@ -7,7 +7,8 @@ import { LessonPlayer, type LessonResult } from './LessonPlayer';
 import { finishLesson, finishReview, finishTestOut } from './finish';
 import { buildTestOut, testOutId, testOutUnitId } from './testout';
 import { buildReview, dueCount, reviewOutlook, REVIEW_ID } from './dailyReview';
-import { liveStreak, dayKey, doneToday, repairable, repairStreak } from './gamify';
+import { liveStreak, dayKey, doneToday, repairable, repairStreak, bestStreak, bestDayXp } from './gamify';
+import { badges } from './badges';
 import { SettingsScreen } from './SettingsScreen';
 import { loadState, createSaver, backupWhen, volumeOf, EMPTY_STATE, type SaveState } from './storage';
 import { play, prepareSounds } from './sound';
@@ -127,7 +128,7 @@ function App() {
   const screen = tab === 'review' ? <ReviewScreen outlook={reviewOutlook(PATH, s.reviews, Date.now())} onStart={startReview} onPath={() => go('path')} />
     : tab === 'heatmap' ? <HeatMap cells={buildHeatmap(DATA.bands as unknown as BandRow[], RAW_LESSONS, s.reviews, Date.now())} onStart={setPlaying}
         lessonsOf={band => (BAND_LESSONS[band] ?? []).map(l => ({ ...l, status: IN_PATH.has(l.id) ? lessonStatus(PATH, s.progress, l.id) : 'missing' }))}
-        onPath={() => go('path')} />
+        onPath={() => go('path')} records={{ bestStreak: bestStreak(s.game), bestDayXp: bestDayXp(s.game), badges: badges(PATH, s.progress) }} />
     : tab === 'settings' ? <SettingsScreen settings={s.settings} update={update} onChange={settings => setState(p => p && { ...p, settings })} />
     : <>
         {repair > 0 && <div style={{ maxWidth: COLUMN, margin: '0 auto', padding: '12px 20px 0', boxSizing: 'border-box' }}>

@@ -3,13 +3,13 @@
  "robot": {
   "on": true,
   "next": "at about half past every hour. The redesign part is PAUSED at your request (Nov 10); the robot's other jobs carry on",
-  "last": "T83 on Dec 5 (the checked carrier facts are now in the lessons of units 2 and 3, in a robot run); T47, T82 and T07 on Dec 5; T79, T78, T77, T75 and T76 on Dec 1"
+  "last": "T54 on Dec 5 (badges and personal bests: a small trophy card at the bottom of the Heatmap tab, in a robot run); T83, T47, T82 and T07 on Dec 5; T79, T78, T77, T75 and T76 on Dec 1"
  },
  "light": "green",
- "working": "T83 is done: the carrier facts checked in T47 are in the lessons of units 2 and 3 (12 new steps; B17, B30 and AT&T's B5 and B66 stay out until their rows are checked). Next for the robot: T54 (badges and personal bests; app code, signed off). Open rows that need you: T47's AT&T page links, T60, T68 to T71, T74 and T81.",
+ "working": "T54 is done: a \"Badges and bests\" card on the Heatmap tab (longest streak, best day of XP, a badge for each finished unit and for the final exam). What is left for the robot is small leftovers (for example the photo work in T26, which waits for Wikimedia to answer) and the redesign, which stays paused. Open rows that need you: T47's AT&T page links, T60, T68 to T71, T74 and T81.",
  "limit": {
   "state": "fine",
   "resets": "on Dec 5 the limit shows as allowed and no paid extra usage is being used"
  },
- "last": "T83 on Dec 5 (the checked carrier facts are now in the lessons of units 2 and 3, in a robot run); T47, T82 and T07 on Dec 5; T79, T78, T77, T75 and T76 on Dec 1"
+ "last": "T54 on Dec 5 (badges and personal bests: a small trophy card at the bottom of the Heatmap tab, in a robot run); T83, T47, T82 and T07 on Dec 5; T79, T78, T77, T75 and T76 on Dec 1"
 }

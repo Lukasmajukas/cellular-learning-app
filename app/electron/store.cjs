@@ -49,7 +49,9 @@ function normalize(raw) {
   const nn = v => (Number.isInteger(v) && v >= 0 ? v : 0);
   const day = v => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '');
   const game = { streak: nn(g.streak), lastDay: day(g.lastDay), xp: nn(g.xp), xpToday: nn(g.xpToday), xpDay: day(g.xpDay),
-    doneToday: nn(g.doneToday), doneDay: day(g.doneDay), freezes: Math.min(2, nn(g.freezes)), lost: nn(g.lost), lostDay: day(g.lostDay) };
+    doneToday: nn(g.doneToday), doneDay: day(g.doneDay), freezes: Math.min(2, nn(g.freezes)), lost: nn(g.lost), lostDay: day(g.lostDay),
+    // T54: personal bests. Left out when missing, so a save from before T54 stays exactly as it was.
+    ...(nn(g.bestStreak) > 0 ? { bestStreak: nn(g.bestStreak) } : {}), ...(nn(g.bestDayXp) > 0 ? { bestDayXp: nn(g.bestDayXp) } : {}) };
   const seenChanges = Array.isArray(raw.seenChanges) ? raw.seenChanges.filter(x => typeof x === 'string') : null;
   // R21: a save from before the welcome existed counts as welcomed if anything was ever played (so the owner never sees it).
   const welcomed = typeof raw.welcomed === 'boolean' ? raw.welcomed

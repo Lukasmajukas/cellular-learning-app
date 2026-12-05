@@ -200,6 +200,8 @@ Claude adds new words here whenever they come up.
 | **Small cell** | A small radio on a street pole or building, with a canister up high and a box below. |
 | **Daily review (drive test)** | The purple button on the path map, or the Review tab at the bottom. It replays the questions the memory schedule says are due today, so you see them just before you'd forget. |
 | **Streak freeze (🧊)** | A spare day off. You earn one every 7 days in a row. If you miss one day, it is used up and your streak keeps going. |
+| **Badge** | A small mark you earn once: one for each unit when all its lessons are done, and one for the final exam. They sit on the "Badges and bests" card at the bottom of the Heatmap tab. |
+| **Personal best** | Your record so far: your longest streak, and the most XP you earned in one day. It only goes up, so it stays even after a streak breaks. |
 | **"This changed" card** | A blue card that appears once when a carrier fact changes (for example, a sale closes). Pressing "Got it" makes the related questions come back for review as if new. |
 | **Building blocks (components)** | The app's ready-made parts, like LEGO bricks: a button, a card, a switch, an answer tile. Every screen is put together from the same bricks, so it all looks and moves alike. They live in `app/src/ui/`. |
 | **Slider** | A bar with a knob you slide left or right to pick an amount, like the volume knob on a radio but straight. The app's volume is one. |
