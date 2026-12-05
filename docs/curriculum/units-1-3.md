@@ -329,6 +329,8 @@ About 15 items, no hints: 3 nesting, 2 twins, 3 "which band" spot-the-clue items
 
 ## 7. Every fact units 1–3 use, and how
 
+> **Update 2026-12-05 (T47):** the carrier rows in the last-but-one table row below are no longer all UNVERIFIED. T-Mobile B12/B5/B4/B66/B71/n2/n25/n258, Verizon B2/B5/B13/B48/B66/n2/n5/n66 and AT&T B2/B4/B12/B14/n5/n260 are CURRENT (as of 2026-12-05); still UNVERIFIED: AT&T B5/B17/B29/B30/B66, Verizon B4, T-Mobile B2/B25/B41/n66, all C Spire and Cellcom rows. See `docs/research/notes/carrier_pages_check_2026-12-05.md`. Task T83 writes the lesson changes.
+
 | Fact reference | Status today | Used as |
 |---|---|---|
 | band:B71, n71, B12, B17, B85, B29, B13, B14, B5, n5, B26, B2, n2, B25, n25, B4, B66, n66, B30, B70, n70, n41, n77, n258, n260, n261 | CURRENT (DRAFT until T07) | Normal questions |
