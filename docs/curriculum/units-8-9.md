@@ -84,10 +84,10 @@ Same fields as `sites.json`: `id`, `kind`, `text`, `status`, `as_of`, `source`, 
 | `lte:pci` | PCI is 0–503 (168 groups × 3); reused, so it tells neither site nor band | P/C | CURRENT |
 | `lte:earfcn-formula` | F_DL = F_DL_low + 0.1 × (N_DL − N_offset) | P | CURRENT (rechecked by T07 later) |
 | `lte:earfcn-b12/b13/b66/b71` | the four downlink ranges in the research | P | CURRENT (B71 uplink excluded: sources disagree) |
-| `lte:earfcn-other` | B2, B4, B5, B14, B17, B25, B30, B41, B48 ranges | none | **UNVERIFIED until T07** |
+| `lte:earfcn-b2/b4/b5/b14/b17/b25/b30/b41/b48` | the other US ranges (replaced `lte:earfcn-other`) | 3GPP TS 36.101 Table 5.7.3-1 | CURRENT since T07 (2026-12-05); not in lessons yet (T82) |
 | `nr:nci` | NCI is 36 bits; gNB ID is the leftmost 22–32 bits; the rest is the cell ID | P | CURRENT |
 | `nr:gnb-length-unknown` | US carriers' gNB ID bit lengths were not found; the length must be given | gap | CURRENT (as a stated gap) |
-| `nr:pci` | NR PCI 0–1007 | none (standard, not sourced here) | **UNVERIFIED until T07** |
+| `nr:pci` | NR PCI 0–1007 | 3GPP TS 38.211 clause 7.4.2.1 | CURRENT since T07 (2026-12-05) |
 | `nr:arfcn` | NR-ARFCN maps to frequency by a global raster formula | P | CURRENT, concept only (no formula drills) |
 | `us:verizon-pattern` | Verizon: tens digit = sector, ones digit = layer (community) | C (medium, 2 sources) | CURRENT, grade C, **never quizzed on numbers** |
 | `us:tmobile-pattern` | T-Mobile: B66 1–10, B2 11–20, B71 61–70 (community, with exceptions) | C | same |
@@ -240,7 +240,7 @@ About 15 items, no hints: 4 sector/cell/size; 4 decode ECI or NCI (stated bit le
 | `weight:*` | to be added (grade T) | Never quizzed |
 | `cls:*`, `lte:eci`, `lte:pci`, `nr:nci` | to be added (CURRENT) | Normal questions and maths drills with made-up numbers |
 | `lte:earfcn-b12/b13/b66/b71` | to be added (CURRENT) | Questions; **must match** `bands.json` frequency ranges (test) |
-| `lte:earfcn-other`, `nr:pci` | to be added (**UNVERIFIED until T07**) | Not quizzed until T07 |
+| `lte:earfcn-b2` … `b48` (nine rows), `nr:pci` | CURRENT since T07; to be added (T82) | Questions; must match the official table (`check_bands_3gpp.py`) |
 | `us:*-pattern` | to be added (CURRENT, grade C) | One learn card each; **never quizzed** (rule G3) |
 | `tool:*` | to be added (CURRENT, "may differ") | Learn cards and the practice screen; labelled |
 | band and carrier rows | `content/bands.json` | Mixed review only; B13/B14/B12/B17/B5 carrier rows are UNVERIFIED, so excluded until T47 |

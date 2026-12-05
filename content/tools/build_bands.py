@@ -194,24 +194,44 @@ for d in defs:
     r = rows_by_band.get(d["id"], [])
     d["has_carrier_rows"] = bool(r)
     d["us_active_claim"] = any(x["claim"] in ("CURRENT","PLANNED") for x in r)
-# T33: FR1/FR2 edges (band_verification.md, table C "Other block/frequency facts"; Wikipedia 5G NR page citing 3GPP TS 38.101-1/-2).
-# The FR2-1/FR2-2 split is NOT included: the research could not verify it.
-FRSRC = "docs/research/notes/band_verification.md section C; Wikipedia 5G NR frequency bands (oldid 1382980478), citing 3GPP TS 38.101-1 V19.3.1 and TS 38.101-2 V19.2.0; not yet compared with the 3GPP documents themselves (T07)"
+# T07 (2026-12-05): every band row was compared with the official 3GPP tables (ETSI's copies of the specs, Release 19).
+# The official numbers are in docs/research/notes/3gpp_official_bands.json (made by content/tools/extract_3gpp_official.py);
+# content/tools/check_bands_3gpp.py repeats the comparison and a unit test runs it, so the "checked" text below is backed by a test.
+# The old Wikipedia text is kept in wikipedia_check / wikipedia_source.
+OFFICIAL = json.load(open("docs/research/notes/3gpp_official_bands.json", encoding="utf-8"))
+T07 = OFFICIAL["checked_on"]
+# Two channel-width notes the Wikipedia copy could not settle; the official tables settle them (T07).
+BW_FIX = {"B70": "5, 10, 15, 20 (20 only when carrier aggregation is used)", "B103": "none (narrowband IoT only; no standard LTE width applies)"}
+for d in defs:
+    o = OFFICIAL["bands"][d["id"]]            # a band that is not in the official tables stops the build
+    sp = OFFICIAL["specs"][o["spec"]]
+    d["wikipedia_check"], d["wikipedia_source"] = d["verification"], d["source"]
+    d["verification"] = f"checked against 3GPP TS {o['spec']} V{sp['version']} Table {o['table']} (ETSI copy, {sp['etsi_date']}) on {T07}: uplink, downlink and duplex mode match"
+    d["source"] = f"3GPP TS {o['spec']} V{sp['version']} ({sp['etsi_date']}), Table {o['table']}, {sp['url']}"
+    d["as_of"] = T07
+    d["official_notes"] = OFFICIAL["notes"].get(d["id"], "")
+    if d["id"] in BW_FIX:
+        d["channel_bandwidths_mhz"] = BW_FIX[d["id"]]
+# T33: FR1/FR2 edges. T07 (2026-12-05): now read from the official table, 3GPP TS 38.101-1 Table 5.1-1, which also splits FR2 in two.
+_FR = OFFICIAL["specs"]["38.101-1"]
+FRSRC = f"3GPP TS 38.101-1 V{_FR['version']} ({_FR['etsi_date']}), Table 5.1-1 (ETSI copy), {_FR['url']}; checked {T07}"
 RANGES = [
  {"id":"FR1","name":"Frequency Range 1 (below 7.125 GHz)","low_mhz":410,"high_mhz":7125,"text":"410 to 7125 MHz"},
- {"id":"FR2","name":"Frequency Range 2 (mmWave)","low_mhz":24250,"high_mhz":71000,"text":"24.25 to 71 GHz"},
+ {"id":"FR2","name":"Frequency Range 2 (mmWave): FR2-1 and FR2-2 together","low_mhz":24250,"high_mhz":71000,"text":"24.25 to 71 GHz"},
+ {"id":"FR2-1","name":"FR2-1 (the lower part of mmWave)","low_mhz":24250,"high_mhz":52600,"text":"24.25 to 52.6 GHz"},
+ {"id":"FR2-2","name":"FR2-2 (the upper part of mmWave)","low_mhz":52600,"high_mhz":71000,"text":"52.6 to 71 GHz"},
 ]
-ranges = [dict(r, status="CURRENT", as_of=AS_OF, source=FRSRC) for r in RANGES]
+ranges = [dict(r, status="CURRENT", as_of=T07, source=FRSRC) for r in RANGES]
 json.dump({"as_of":AS_OF,"carriers":CARRIERS,"bands":defs,"carrier_use":use,"spectrum_changes":spectrum,"frequency_ranges":ranges,"carrier_codes":codes}, open("content/bands.json","w"), indent=1, ensure_ascii=False)
 open("content/bands.json","a").write("\n")
 
 o = ["# US bands data file: DRAFT v2","",
- f"**As of:** {AS_OF} · **Built by:** the robot, tasks T06 and T43 · **Made by:** `python3 content/tools/build_bands.py` (don't edit by hand; edit the script or the research notes)","",
- "**Status of the whole file:** DRAFT. Band numbers and frequencies are copied from Wikipedia's band pages, which copy the official 3GPP documents (Release 19). Nobody has yet compared them to the 3GPP documents themselves (task T07). Carrier facts come from search-result summaries and are mostly UNVERIFIED.","",
+ f"**As of:** carrier rows {AS_OF}; band rows {T07} · **Built by:** the robot, tasks T06, T43 and T07 · **Made by:** `python3 content/tools/build_bands.py` (don't edit by hand; edit the script or the research notes)","",
+ f"**Status of the file:** the band numbers and frequencies (section 1) and the frequency ranges (section 4) were compared with the official 3GPP documents on {T07} (task T07, ETSI's copies of Release 19): all {len(defs)} bands match. A check program repeats it: `python3 content/tools/check_bands_3gpp.py`. Which carrier uses which band (section 2) is still DRAFT: it comes from search-result summaries and is mostly UNVERIFIED (task T47).","",
  "**What this is (simple words):** A table of every phone band the research found that matters in the US: its band number, the frequencies it uses, and which companies use it. Every row says how sure we are, when we checked, and where the fact came from. The app reads `bands.json`; this page is the same data for people.","",
  "**Status words:** CURRENT (in use now) · HISTORICAL (used before, not now) · PENDING (a sale or change is in progress) · PLANNED (not built yet) · UNVERIFIED (a claim nobody has checked; the app must never quiz on it).","",
  "## 1. Band definitions (frequencies)","",
- f"Every row: status CURRENT (the band exists in the standard), as of {AS_OF}. `Rows` = some carrier row mentions this band; `Active` = a CURRENT or PLANNED carrier claim (not the same as trusted). The rest are 'defined by 3GPP' only. Source column is in `bands.json` (one source per table). Frequencies in MHz unless a row says GHz.",""]
+ f"Every row: status CURRENT (the band exists in the standard), as of {T07}, when it was compared with the official 3GPP table. `Rows` = some carrier row mentions this band; `Active` = a CURRENT or PLANNED carrier claim (not the same as trusted). The rest are 'defined by 3GPP' only. The exact spec, version and table of each row are in `bands.json` (`source`); the old Wikipedia check is kept there as `wikipedia_check`. Frequencies in MHz unless a row says GHz.",""]
 for kind,title in [("LTE","LTE bands"),("LTE-satellite","LTE satellite bands (B252 etc. are satellite bands, not LTE-U)"),("NR-FR1","5G NR bands, FR1 (below 7.125 GHz)"),("NR-FR2","5G NR bands, FR2 (mmWave, GHz)"),("NR-satellite","5G NR satellite bands")]:
     o += [f"### {title}","","| Band | Rows | Active | Name | Uplink | Downlink | Duplex | Spacing | Relations | Checked how |","|---|---|---|---|---|---|---|---|---|---|"]
     for d in defs:
@@ -232,17 +252,21 @@ o += [f"| {x['date']} | {x['bands']} | {x['from']} | {x['to']} | {x['status']} |
 o += ["","Sources for each row are in `bands.json` (`spectrum_changes`). Same caveat as section 2: they come from search summaries, and the pages themselves were not opened.","",
  "## 4. Frequency ranges (FR1 and FR2)","",
  "| Id | Name | Range | Status |","|---|---|---|---|"] + [f"| {r['id']} | {r['name']} | {r['text']} | {r['status']} |" for r in ranges] + ["",
- f"As of {AS_OF}. Source: {FRSRC}. The FR2-1 / FR2-2 split is not included because the research could not verify it.","",
+ f"As of {T07}. Source: {FRSRC}. FR2 is split by the standard into FR2-1 and FR2-2; the two parts together are the old 'FR2'.","",
  "## 5. Known problems (from the research and the T42 review)","",
  "- B252 and B255 are satellite bands in the current standard. The older notes called them LTE-U; that meaning is dropped.",
  "- B23 is marked 'not applicable' by Wikipedia, so it is HISTORICAL with `not_applicable: true`; the app must not quiz it as live. B70's channel-size note is unclear (the 25 MHz size is an NR thing, not LTE).",
- "- n250, n251, n510, n511 have different uplink and downlink widths but plain 'FDD'. Probably right (that is how Wikipedia prints them); check in T07.",
+ "- n250, n251, n510 and n511 have different uplink and downlink widths but plain 'FDD'. Checked in T07: the official satellite tables print them exactly so.",
  "- Twin bands can disagree on 'Rows' (B13 has carrier rows, n13 has none) because the research matrix only lists some NR bands.",
  "- Left out on purpose (all unverified): B48 private/cable [U], B13 Appalachian [U], legacy UScellular NR rows [W]. UScellular's network is now T-Mobile's.",
  "- AST SpaceMobile direct-to-cell on AT&T/Verizon 700/850 MHz is satellite service, not a carrier row; not modelled yet.",
  "- Wikipedia's carrier lists are older than the 2026 spectrum sales (T-Mobile 800 MHz, UScellular, EchoStar), so they are not used for status.",
  "- C Spire's band list is unsettled (weak sources only). The NR carrier table has no cited source for most rows.",
- "- Not yet checked against the 3GPP documents: task T07. Carrier-code list: `content/carrier-codes.md`.",""]
+ "- B29 is called 'SDL' (downlink only) here. TS 36.101 prints it as 'FDD' with a note that it is restricted to carrier aggregation, so the duplex label is a common name, not a different number (T07).",
+ "- Checked against the 3GPP documents in T07 (2026-12-05); carrier-code list: `content/carrier-codes.md` (not covered by T07).","",
+ "## 6. Official footnotes worth knowing (T07)","",
+ "The official tables carry notes that are teachable facts. They come word for word from the spec's tables, shortened. Each belongs to the band's row in `bands.json` (`official_notes`).","",
+ "| Band | Official note |","|---|---|"] + [f"| {d['id']} | {d['official_notes'].replace('|','/')} |" for d in defs if d["official_notes"]] + [""]
 open("content/bands.md","w").write("\n".join(o))
 print(len(codes),"carrier codes (",sum(c['status']=='CURRENT' for c in codes),"CURRENT; skipped:",skipped_codes,")")
 print(len(defs),"bands,",len(use),"carrier rows,",sum(u['status']!='UNVERIFIED' for u in use),"with a trusted status")
