@@ -1,15 +1,15 @@
 {
-  "asOf": "2026-12-05",
-  "robot": {
-    "on": true,
-    "next": "at about half past every hour. The redesign part is PAUSED at your request (Nov 10); the robot's other jobs carry on",
-    "last": "T26 on Dec 5 (two more small-cell photos, in a robot run); T54 on Dec 5 (badges and personal bests: a small trophy card at the bottom of the Heatmap tab, in a robot run); T83, T47, T82 and T07 on Dec 5; T79, T78, T77, T75 and T76 on Dec 1"
-  },
-  "light": "green",
-  "working": "T26 got two more small-cell photos (a street pole and a lamp post, both checked by eye). Nothing is being worked on right now. What is left for the robot is small optional leftovers (Flickr photos, one fake-tree picture) and the redesign, which stays paused at your request.",
-  "limit": {
-    "state": "fine",
-    "resets": "on Dec 5 the limit shows as allowed and no paid extra usage is being used"
-  },
-  "last": "T26 on Dec 5 (two more small-cell photos, in a robot run); T54 on Dec 5 (badges and personal bests: a small trophy card at the bottom of the Heatmap tab, in a robot run); T83, T47, T82 and T07 on Dec 5; T79, T78, T77, T75 and T76 on Dec 1"
+ "asOf": "2026-12-06",
+ "robot": {
+  "on": true,
+  "next": "at about half past every hour. The redesign part is PAUSED at your request (Nov 10); the robot's other jobs carry on",
+  "last": "T35 on Dec 6 (the two new small-cell photos are now in unit 6 lesson 3, in a robot run); T26 on Dec 5 (two more small-cell photos, in a robot run); T54 on Dec 5 (badges and personal bests: a small trophy card at the bottom of the Heatmap tab, in a robot run); T83, T47, T82 and T07 on Dec 5; T79, T78, T77, T75 and T76 on Dec 1"
+ },
+ "light": "green",
+ "working": "T35 put the two new small-cell pictures (a street pole and a lamp post) into unit 6 lesson 3. Nothing is being worked on right now. What is left for the robot is small optional leftovers (Flickr photos, one fake-tree picture) and the redesign, which stays paused at your request.",
+ "limit": {
+  "state": "fine",
+  "resets": "on Dec 6 the limit shows as allowed and no paid extra usage is being used"
+ },
+ "last": "T35 on Dec 6 (the two new small-cell photos are now in unit 6 lesson 3, in a robot run); T26 on Dec 5 (two more small-cell photos, in a robot run); T54 on Dec 5 (badges and personal bests: a small trophy card at the bottom of the Heatmap tab, in a robot run); T83, T47, T82 and T07 on Dec 5; T79, T78, T77, T75 and T76 on Dec 1"
 }

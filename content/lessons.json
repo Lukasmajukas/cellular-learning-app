@@ -6871,6 +6871,23 @@
        "why": "A monopole is a tall tower. The small cell is the little radio on a street pole."
       },
       {
+       "id": "u6-small-photo-05",
+       "kind": "photo-choice",
+       "facts": [
+        "site:type:small-cell"
+       ],
+       "photo": "small-cell-pole-04",
+       "alt": "A slim brown street pole against a blue sky, with a dark round canister on top and two small grey radio boxes just below it",
+       "prompt": "Which clue in this picture says \"small cell\"?",
+       "choices": [
+        "A canister on top of a slim street pole with small radio boxes under it",
+        "A tall open frame of steel bars",
+        "A big dish on a roof"
+       ],
+       "answer": 0,
+       "why": "A small cell has a canister or shroud up high on a street pole, with small radio boxes fitted close by. This one stands on a slim pole in Texas."
+      },
+      {
        "id": "u6-small-match-01",
        "kind": "match",
        "facts": [
@@ -6936,6 +6953,38 @@
        "choices": [
         "On a street pole",
         "Inside a fake tree"
+       ],
+       "answer": 0,
+       "why": "{site:type:small-cell.text}"
+      },
+      {
+       "id": "u6-small-photo-06",
+       "kind": "photo-choice",
+       "facts": [
+        "site:type:small-cell"
+       ],
+       "photo": "small-cell-pole-05",
+       "alt": "A street lamp post with a light on a curved arm, and antennas and a radio box fitted to the pole below the lamp, between tall glass buildings",
+       "prompt": "What does this small cell share its pole with?",
+       "choices": [
+        "A street lamp",
+        "A flag",
+        "A water tank"
+       ],
+       "answer": 0,
+       "why": "Small cells often ride on street light poles. The lamp still lights the street, and the antennas and radio box are fitted to the same pole."
+      },
+      {
+       "id": "u6-small-pick-04",
+       "kind": "choice",
+       "facts": [
+        "site:type:small-cell"
+       ],
+       "prompt": "Which one is a small cell?",
+       "choices": [
+        "A street lamp pole with a small radio box fitted to it",
+        "A tall open frame of steel bars",
+        "A guyed mast held up by wires"
        ],
        "answer": 0,
        "why": "{site:type:small-cell.text}"
