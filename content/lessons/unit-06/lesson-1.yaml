@@ -46,6 +46,34 @@ questions:
     choices: [Monopole, Guyed mast, Lattice tower]
     answer: 1
     why: A thin mast with long cables slanting to the ground is a guyed mast.
+  - id: u6-tall-real-01
+    kind: photo-choice
+    facts: [site:type:lattice]
+    photo: site-lattice-01
+    alt: A very tall open steel tower seen from below against a blue sky, with antennas at the top and a wooden utility pole beside it
+    outline: {x: 0.57, y: 0.23, w: 0.19, h: 0.77}
+    prompt: What type of tower is in this photo?
+    choices: [Guyed mast, Lattice tower, Monopole]
+    answer: 1
+    why: "An open criss-cross steel frame, wide at the bottom and narrowing up, is a lattice tower. The wooden pole beside it is only a utility pole."
+  - id: u6-tall-real-02
+    kind: photo-choice
+    facts: [site:type:lattice]
+    photo: site-lattice-02
+    alt: Two dark open steel towers with antennas near the top, standing on a hill inside a fence, against a blue sky
+    prompt: What type of towers are these two?
+    choices: [Lattice towers, Monopoles, Fake trees]
+    answer: 0
+    why: "Both are open steel frames, so they are lattice towers. The photo was taken into the light, so they look like dark shapes."
+  - id: u6-tall-tap-01
+    kind: tap-clue
+    facts: [site:type:lattice]
+    photo: site-lattice-01
+    alt: A very tall open steel tower seen from below against a blue sky, with a wooden utility pole beside it
+    prompt: Tap the lattice tower. The other tall thing is only a wooden utility pole.
+    clue: the open criss-cross steel frame
+    target: {x: 0.58, y: 0.30, w: 0.16, h: 0.65}
+    why: The open steel frame is the clue. A utility pole is one solid pole.
   - id: u6-tall-cable-01
     kind: choice
     facts: [site:type:guyed]
