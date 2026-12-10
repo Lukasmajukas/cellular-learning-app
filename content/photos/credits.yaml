@@ -1,5 +1,6 @@
 # Photo credits (T26, PARTIAL). Licences read from each file's own Commons data on 2026-11-01.
 # 'looked at by eye' in a note = a robot opened the picture and saw no faces or readable plates.
+# Dec 10 2026: first photos from Flickr (found with Flickr's public tag feed, licence read on each photo's own page): site-lattice-01, site-lattice-02, small-cell-pole-06, small-cell-pole-07.
 # Dec 5 2026: two more small-cell photos added (small-cell-pole-04, -05). Downloaded so far (2026-11-02): 17 of 18 into app/public/photos/ (webp, max 1200 px). Still to download: site-fake-tree-02 (429 on Commons). site-fake-tree-03 and site-monopole-01 are small originals (232x350, 157x306), fine for a quick look but low detail.
 # 'file' is the file name (or the planned name where not yet downloaded). Picked from titles + licence data;
 # a person or the next task must look at each picture before a lesson uses it (check no faces, no readable plates).
@@ -148,6 +149,42 @@
   date_checked: 2026-12-05
   ai_made: false
   note: "(CC BY-SA 2.0) Antennas and a radio box fixed to a street lamp post, downtown Minneapolis (unit 6, small cells); a clear small-cell-on-a-lamp-post example; looked at by eye, no faces or plates; from Flickr via Commons; file is a 1280x834 copy"
+- id: site-lattice-01
+  file: site-lattice-01.webp
+  source_url: https://www.flickr.com/photos/diversey/55489867304/
+  title: "Antenna in Jeffrey City, Wyoming"
+  author: "Tony Webster (Flickr: diversey)"
+  licence: CC BY-SA
+  date_checked: 2026-12-10
+  ai_made: false
+  note: "(CC BY-SA 4.0, read on the photo's own Flickr page on 2026-12-10) A tall four-legged lattice tower with antennas at the top, Jeffrey City, Wyoming, seen from below against the sky, with a wooden utility pole beside it (unit 6, lattice towers: the first REAL lattice photo; before it only a drawing). Looked at by eye: no faces, no plates, no readable signs. Downloaded from Flickr's 1024 px size and saved as WebP, 721x1024. The carrier is not shown or claimed."
+- id: site-lattice-02
+  file: site-lattice-02.webp
+  source_url: https://www.flickr.com/photos/diversey/55690685880/
+  title: "Cell Towers Near Lander, Wyoming (Union Telephone/Wireless)"
+  author: "Tony Webster (Flickr: diversey)"
+  licence: CC BY-SA
+  date_checked: 2026-12-10
+  ai_made: false
+  note: "(CC BY-SA 4.0, read on the photo's own Flickr page on 2026-12-10) Two lattice towers on a hill in a fenced compound with a small equipment shelter at their foot, near Lander, Wyoming, shot into the light so they are dark shapes (unit 6 lattice towers; unit 7 'reading a site': fence and shelter). Looked at by eye: no faces, no plates. The photographer's title names Union Telephone (a regional carrier); that name is NOT visible in the picture, so do not use it in an identify question. Saved as WebP from Flickr's 1024 px size."
+- id: small-cell-pole-06
+  file: small-cell-pole-06.webp
+  source_url: https://www.flickr.com/photos/diversey/54858588456/
+  title: "5G Cellular Verizon Antenna, Washington, DC"
+  author: "Tony Webster (Flickr: diversey)"
+  licence: CC BY
+  date_checked: 2026-12-10
+  ai_made: false
+  note: "(CC BY 4.0, read on the photo's own Flickr page on 2026-12-10) A small cell on a street pole in front of a glass-and-stone office building, Washington DC: a radio box with two antenna panels, and a blue 'NOTICE' sign with the radio-waves symbol lower on the pole (unit 6 small cells; unit 7 signs). Looked at by eye: no faces, no plates; the building windows only show reflections. The photographer's title says Verizon; the carrier is NOT visible in the picture, so do not use it in an identify question. The sign's small print is not readable at this size. Saved as WebP from Flickr's 1024 px size."
+- id: small-cell-pole-07
+  file: small-cell-pole-07.webp
+  source_url: https://www.flickr.com/photos/taedc/50995583618/
+  title: "2021.02.28 DC Street, Washington, DC USA 058 18213-Edit"
+  author: "Ted Eytan (Flickr: tedeytan)"
+  licence: CC BY-SA
+  date_checked: 2026-12-10
+  ai_made: false
+  note: "(CC BY-SA 2.0, read on the photo's own Flickr page on 2026-12-10) A close-up of the top of a street pole with a small cell: one tall radio box in the middle and an antenna panel with its own radio on each side, against a warm sky (unit 6 small cells; unit 8 'how the parts look'). Looked at by eye: no faces, no plates, no readable logo. The photographer's tags say Nokia and Verizon, but NO brand is visible in the picture, so the vendor and the carrier are UNVERIFIED: do not use this photo for brand or carrier questions. Saved as WebP from Flickr's 1024 px size."
 - id: site-5g-equipment-01
   file: site-5g-equipment-01.webp
   source_url: https://commons.wikimedia.org/wiki/File:Cellular_5G_Equipment_-_Cell_Tower_Antennas.jpg

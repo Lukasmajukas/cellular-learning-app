@@ -255,3 +255,4 @@ Claude adds new words here whenever they come up.
 | **Test-only add** | A tool (a `devDependency`) that helps the tests but is not packed into the app you install. Like a ruler you use to check a drawing: it never goes in the drawing. |
 | **Weights (FSRS)** | The 17 fixed numbers that tune how fast the memory schedule stretches the gaps. We use the ones the library's makers chose. |
 | **Difficulty (FSRS)** | A number from 1 to 10 for how hard a question is for you. Harder questions grow their gaps more slowly. |
+| **Tag feed** | A list a website hands out for free: "the newest 20 pictures with the tags ericsson and antenna". We use Flickr's to find photos, then check each photo's own page for its licence, like reading the price sticker on the item itself, not on the shelf label. |
