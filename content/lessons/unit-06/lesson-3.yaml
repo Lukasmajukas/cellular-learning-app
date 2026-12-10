@@ -113,6 +113,15 @@ questions:
     choices: [A street lamp, A flag, A water tank]
     answer: 0
     why: Small cells often ride on street light poles. The lamp still lights the street, and the antennas and radio box are fitted to the same pole.
+  - id: u6-small-photo-07
+    kind: photo-choice
+    facts: [site:type:small-cell]
+    photo: small-cell-pole-07
+    alt: A close-up of the top of a dark street pole with one tall radio box in the middle and an antenna panel on each side, against a warm yellow-orange sky
+    prompt: Which site type is fitted to the top of this street pole?
+    choices: [Rooftop site, Guyed mast, Small cell]
+    answer: 2
+    why: "A small radio on a street pole, with its box and antenna panels bunched together, is a small cell. No brand name can be read in this photo, so you cannot tell who runs it from the picture."
   - id: u6-small-pick-04
     kind: choice
     facts: [site:type:small-cell]

@@ -42,6 +42,24 @@ questions:
     clue: the no-trespassing sign
     target: {x: 0.45, y: 0.20, w: 0.16, h: 0.09}
     why: The black-and-white sign at the top says "Posted, no trespassing, keep out".
+  - id: u7-sign-tap-05
+    kind: tap-clue
+    facts: [site:sign:rf-warning]
+    photo: small-cell-pole-06
+    alt: A dark street pole in front of a glass-and-stone office building, with a small cell near the top and a small blue sign lower down
+    prompt: This small cell has a sign with a radio-wave symbol on its pole. Tap that sign.
+    clue: the small blue sign with the radio-wave symbol
+    target: {x: 0.39, y: 0.82, w: 0.13, h: 0.13}
+    why: The small blue sign low on the pole says NOTICE and has a radio-wave symbol. It tells people that radio waves are near the antennas. Its small print is too small to read here.
+  - id: u7-sign-photo-01
+    kind: photo-choice
+    facts: [site:sign:rf-warning]
+    photo: small-cell-pole-06
+    alt: A dark street pole in front of a glass-and-stone office building, with a small cell near the top and a small blue sign lower down
+    prompt: What is the small blue sign on this pole for?
+    choices: [To tell people radio waves are near the antennas, To name the carrier that runs the site, To give the name of the street]
+    answer: 0
+    why: "A sign with a radio-wave symbol is a radio-wave (RF) warning. It is a safety sign, so it does not name a carrier."
   - id: u7-sign-rf-01
     kind: choice
     facts: [site:sign:rf-warning]

@@ -113,6 +113,34 @@
    "licence": "CC BY-SA"
   },
   {
+   "id": "site-lattice-01",
+   "file": "site-lattice-01.webp",
+   "title": "Antenna in Jeffrey City, Wyoming",
+   "author": "Tony Webster (Flickr: diversey)",
+   "licence": "CC BY-SA"
+  },
+  {
+   "id": "site-lattice-02",
+   "file": "site-lattice-02.webp",
+   "title": "Cell Towers Near Lander, Wyoming (Union Telephone/Wireless)",
+   "author": "Tony Webster (Flickr: diversey)",
+   "licence": "CC BY-SA"
+  },
+  {
+   "id": "small-cell-pole-06",
+   "file": "small-cell-pole-06.webp",
+   "title": "5G Cellular Verizon Antenna, Washington, DC",
+   "author": "Tony Webster (Flickr: diversey)",
+   "licence": "CC BY"
+  },
+  {
+   "id": "small-cell-pole-07",
+   "file": "small-cell-pole-07.webp",
+   "title": "2021.02.28 DC Street, Washington, DC USA 058 18213-Edit",
+   "author": "Ted Eytan (Flickr: tedeytan)",
+   "licence": "CC BY-SA"
+  },
+  {
    "id": "site-5g-equipment-01",
    "file": "site-5g-equipment-01.webp",
    "title": "Cellular 5G Equipment - Cell Tower Antennas.jpg",
@@ -6343,6 +6371,64 @@
        "why": "A thin mast with long cables slanting to the ground is a guyed mast."
       },
       {
+       "id": "u6-tall-real-01",
+       "kind": "photo-choice",
+       "facts": [
+        "site:type:lattice"
+       ],
+       "photo": "site-lattice-01",
+       "alt": "A very tall open steel tower seen from below against a blue sky, with antennas at the top and a wooden utility pole beside it",
+       "outline": {
+        "x": 0.57,
+        "y": 0.23,
+        "w": 0.19,
+        "h": 0.77
+       },
+       "prompt": "What type of tower is in this photo?",
+       "choices": [
+        "Guyed mast",
+        "Lattice tower",
+        "Monopole"
+       ],
+       "answer": 1,
+       "why": "An open criss-cross steel frame, wide at the bottom and narrowing up, is a lattice tower. The wooden pole beside it is only a utility pole."
+      },
+      {
+       "id": "u6-tall-real-02",
+       "kind": "photo-choice",
+       "facts": [
+        "site:type:lattice"
+       ],
+       "photo": "site-lattice-02",
+       "alt": "Two dark open steel towers with antennas near the top, standing on a hill inside a fence, against a blue sky",
+       "prompt": "What type of towers are these two?",
+       "choices": [
+        "Lattice towers",
+        "Monopoles",
+        "Fake trees"
+       ],
+       "answer": 0,
+       "why": "Both are open steel frames, so they are lattice towers. The photo was taken into the light, so they look like dark shapes."
+      },
+      {
+       "id": "u6-tall-tap-01",
+       "kind": "tap-clue",
+       "facts": [
+        "site:type:lattice"
+       ],
+       "photo": "site-lattice-01",
+       "alt": "A very tall open steel tower seen from below against a blue sky, with a wooden utility pole beside it",
+       "prompt": "Tap the lattice tower. The other tall thing is only a wooden utility pole.",
+       "clue": "the open criss-cross steel frame",
+       "target": {
+        "x": 0.58,
+        "y": 0.3,
+        "w": 0.16,
+        "h": 0.65
+       },
+       "why": "The open steel frame is the clue. A utility pole is one solid pole."
+      },
+      {
        "id": "u6-tall-cable-01",
        "kind": "choice",
        "facts": [
@@ -6973,6 +7059,23 @@
        ],
        "answer": 0,
        "why": "Small cells often ride on street light poles. The lamp still lights the street, and the antennas and radio box are fitted to the same pole."
+      },
+      {
+       "id": "u6-small-photo-07",
+       "kind": "photo-choice",
+       "facts": [
+        "site:type:small-cell"
+       ],
+       "photo": "small-cell-pole-07",
+       "alt": "A close-up of the top of a dark street pole with one tall radio box in the middle and an antenna panel on each side, against a warm yellow-orange sky",
+       "prompt": "Which site type is fitted to the top of this street pole?",
+       "choices": [
+        "Rooftop site",
+        "Guyed mast",
+        "Small cell"
+       ],
+       "answer": 2,
+       "why": "A small radio on a street pole, with its box and antenna panels bunched together, is a small cell. No brand name can be read in this photo, so you cannot tell who runs it from the picture."
       },
       {
        "id": "u6-small-pick-04",
@@ -7795,6 +7898,41 @@
         "h": 0.09
        },
        "why": "The black-and-white sign at the top says \"Posted, no trespassing, keep out\"."
+      },
+      {
+       "id": "u7-sign-tap-05",
+       "kind": "tap-clue",
+       "facts": [
+        "site:sign:rf-warning"
+       ],
+       "photo": "small-cell-pole-06",
+       "alt": "A dark street pole in front of a glass-and-stone office building, with a small cell near the top and a small blue sign lower down",
+       "prompt": "This small cell has a sign with a radio-wave symbol on its pole. Tap that sign.",
+       "clue": "the small blue sign with the radio-wave symbol",
+       "target": {
+        "x": 0.39,
+        "y": 0.82,
+        "w": 0.13,
+        "h": 0.13
+       },
+       "why": "The small blue sign low on the pole says NOTICE and has a radio-wave symbol. It tells people that radio waves are near the antennas. Its small print is too small to read here."
+      },
+      {
+       "id": "u7-sign-photo-01",
+       "kind": "photo-choice",
+       "facts": [
+        "site:sign:rf-warning"
+       ],
+       "photo": "small-cell-pole-06",
+       "alt": "A dark street pole in front of a glass-and-stone office building, with a small cell near the top and a small blue sign lower down",
+       "prompt": "What is the small blue sign on this pole for?",
+       "choices": [
+        "To tell people radio waves are near the antennas",
+        "To name the carrier that runs the site",
+        "To give the name of the street"
+       ],
+       "answer": 0,
+       "why": "A sign with a radio-wave symbol is a radio-wave (RF) warning. It is a safety sign, so it does not name a carrier."
       },
       {
        "id": "u7-sign-rf-01",
